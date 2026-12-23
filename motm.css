@@ -1,0 +1,7 @@
+/* Orbit — 🎖️ Member of the Month (motm.js). Reuses .sc-modal/.sc-box. */
+.mm-vbox { max-width: 440px; }
+.mm-vbox input { width: 100%; box-sizing: border-box; padding: 9px 11px; border-radius: 9px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.25); color: inherit; font: inherit; margin-bottom: 10px; }
+.mm-people { display: flex; flex-direction: column; gap: 5px; max-height: 50vh; overflow-y: auto; }
+.mm-vote { text-align: left; font: inherit; font-size: 14px; cursor: pointer; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); color: inherit; }
+.mm-vote:hover { background: rgba(255,255,255,.1); }
+.mm-vote.voted { border-color: #ffd166; background: rgba(255,209,102,.15); color: #ffd166; font-weight: 700; }
