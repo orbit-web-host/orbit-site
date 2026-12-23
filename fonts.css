@@ -1,0 +1,38 @@
+/* Dec 23 2026 — "less AI" pass: real typefaces (self-hosted on jsDelivr via @fontsource), flatter surfaces, no neon/gradient text. Loaded LAST. */
+html#tots, html#tots body {
+  --tt-font: 'Bricolage Grotesque', system-ui, sans-serif;
+  --ios-font: 'Bricolage Grotesque', system-ui, sans-serif;
+  --fx-serif: 'Fraunces', Georgia, serif;
+  --fx-mono: 'Space Mono', ui-monospace, Menlo, monospace;
+  --fx-hand: 'Caveat', 'Segoe Script', cursive;
+}
+/* headings = serif */
+html#tots h1, html#tots h2, html#tots h3,
+html#tots .settings-card-title, html#tots .card-title, html#tots .page-title, html#tots .ad-card h3,
+html#tots .tab-content > h1, html#tots .tab-content > h2, html#tots .neo-card h3, html#tots .modal h2, html#tots .modal h3 {
+  font-family: var(--fx-serif) !important; font-weight: 700 !important; letter-spacing: -.01em !important;
+}
+/* home wordmark + greeting = handwriting */
+html#tots .or-word, html#tots .neo-hero h1, html#tots .neo-greet, html#tots .neo-hero h2 {
+  font-family: var(--fx-hand) !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: 0 !important;
+}
+html#tots .or-word { font-size: clamp(64px, 9vw, 120px) !important; line-height: 1 !important; }
+/* little labels, counts, kickers, times = mono */
+html#tots .or-navh, html#tots .or-kicker, html#tots .or-count, html#tots .tt-hub span, html#tots .nav-section-title,
+html#tots .message-time, html#tots .dc-time, html#tots kbd, html#tots .badge, html#tots .stat-number, html#tots .ad-kicker, html#tots code {
+  font-family: var(--fx-mono) !important; letter-spacing: .02em !important;
+}
+/* chat usernames get character */
+html#tots .message-author, html#tots .dc-name { font-family: var(--fx-serif) !important; font-weight: 700 !important; }
+/* flatten: no gradient text, no glow, no text-shadow neon */
+html#tots h1, html#tots h2, html#tots h3, html#tots .or-word, html#tots .neo-hero * {
+  background-image: none; text-shadow: none !important;
+}
+html#tots .or-word, html#tots .neo-hero h1 { -webkit-text-fill-color: currentColor !important; color: var(--tt-text) !important; }
+html#tots .neo-card, html#tots .ad-card, html#tots .settings-card, html#tots .game-card, html#tots .modal,
+html#tots .tt-rail, html#tots .sidebar, html#tots #orPanel, html#tots .or-addr {
+  box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html#tots .neo-card, html#tots .settings-card, html#tots .ad-card, html#tots .game-card { border-radius: 10px !important; }
+html#tots button, html#tots .btn, html#tots .or-pill { border-radius: 8px !important; }
+html#tots button[class*="primary"], html#tots .btn-primary, html#tots .send-btn { background-image: none !important; box-shadow: none !important; }

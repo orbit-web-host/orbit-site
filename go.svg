@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<rect width="100%" height="100%" fill="#000"/>
+<text id="t" x="50%" y="50%" fill="#888" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">Connecting…</text>
+<script><![CDATA[
+(function(){
+var P='/gh/orbit-web-host/orbit-site@latest/';
+var H=[['cdn','cdn.jsdelivr.net','index.svg'],['fastly','fastly.jsdelivr.net','m-fastly.svg'],['gcore','gcore.jsdelivr.net','m-gcore.svg'],['testingcf','testingcf.jsdelivr.net','m-testingcf.svg'],['quantil','quantil.jsdelivr.net','m-quantil.svg']];
+var t=document.getElementById('t');
+function url(h){return 'https://'+h[1]+P+h[2];}
+function probe(h){var c=new AbortController();var to=setTimeout(function(){c.abort();},8000);
+ return fetch(url(h),{cache:'no-store',credentials:'omit',signal:c.signal}).then(function(r){clearTimeout(to);if(!r.ok)throw 0;return r.text();}).then(function(x){if(x.indexOf('foreignObject')<0)throw 0;return h;});}
+function any(list){return new Promise(function(ok,no){var n=list.length;list.forEach(function(h){probe(h).then(ok,function(){if(--n===0)no();});});});}
+var last=null;try{last=localStorage.getItem('orbit_mirror');}catch(e){}
+H.sort(function(a,b){return (b[0]===last)-(a[0]===last);});
+any(H).then(function(h){try{localStorage.setItem('orbit_mirror',h[0]);}catch(e){} location.replace(url(h)+location.hash);},
+ function(){t.textContent='Could not reach any address. Check your connection and reload.';});
+})();
+]]></script>
+</svg>
