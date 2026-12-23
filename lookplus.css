@@ -1,0 +1,50 @@
+/* Orbit — 🎨 Look plus (lookplus.js). Variables use !important so they beat tots.css :root[data-tt-theme] tokens + neo.js's inline accent. */
+html#tots[data-lp-skin="amoled"] {
+    --tt-bg: #000 !important; --tt-rail: #000 !important; --tt-surface: #0a0a0a !important; --tt-raised: #111 !important;
+    --tt-hover: #1a1a1a !important; --tt-press: #222 !important; --tt-line: #1f1f1f !important; --tt-line-hi: #333 !important;
+}
+html#tots[data-lp-skin="amoled"] body { background: #000 !important; }
+html#tots[data-lp-skin="pastel"] {
+    --tt-accent-base: #b06ee8; --neo-accent: #b06ee8 !important; --tt-accent: #b06ee8 !important;
+    --tt-bg: #fbf4ff !important; --tt-rail: #f3e6fb !important; --tt-surface: #ffffff !important; --tt-raised: #fdf8ff !important;
+    --tt-hover: #f5e9fc !important; --tt-press: #ecdcf7 !important; --tt-line: #eedcf7 !important; --tt-line-hi: #dfc4ef !important;
+    --tt-text: #3a2a4a !important; --tt-dim: #6d5a80 !important; --tt-faint: #a090b0 !important;
+}
+html#tots[data-lp-skin="pastel"] body { background: #fbf4ff !important; }
+html#tots[data-lp-skin="contrast"] {
+    --neo-accent: #ffd400 !important; --tt-accent: #ffd400 !important; --tt-accent-ink: #000 !important;
+    --tt-bg: #000 !important; --tt-rail: #000 !important; --tt-surface: #000 !important; --tt-raised: #0d0d0d !important;
+    --tt-hover: #222 !important; --tt-press: #333 !important; --tt-line: #fff !important; --tt-line-hi: #fff !important;
+    --tt-text: #fff !important; --tt-dim: #f0f0f0 !important; --tt-faint: #d0d0d0 !important;
+}
+html#tots[data-lp-skin="contrast"] body { background: #000 !important; }
+html#tots[data-lp-skin="contrast"] a { text-decoration: underline; }
+html#tots[data-lp-skin="contrast"] :focus-visible { outline: 3px solid #ffd400 !important; outline-offset: 2px; }
+
+html.lp-zoomed { zoom: var(--lp-zoom, 1); }
+
+#tots#tots.lp-still *, #tots#tots.lp-still *::before, #tots#tots.lp-still *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; scroll-behavior: auto !important;
+}
+
+#tots#tots.lp-compact .chat-messages .message { padding-top: 2px !important; padding-bottom: 2px !important; margin-top: 0 !important; margin-bottom: 0 !important; gap: 8px !important; }
+#tots#tots.lp-compact .chat-messages .message-avatar { width: 26px !important; height: 26px !important; min-width: 26px !important; font-size: 12px !important; }
+#tots#tots.lp-compact .chat-messages .message-content p { font-size: 13.5px !important; line-height: 1.35 !important; margin: 0 !important; }
+#tots#tots.lp-compact .chat-messages .message-time { font-size: 10px !important; }
+#tots#tots.lp-compact .dm-bubble { padding: 4px 10px !important; font-size: 13.5px !important; }
+
+#tots#tots.lp-anim .tab-content.active { animation: lpIn .24s ease-out !important; }
+@keyframes lpIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+#lpZoom { width: 160px; accent-color: var(--tt-accent, #5865f2); }
+.lp-hubs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lp-hub { display: flex; flex-direction: column; align-items: center; font-size: 14px; cursor: pointer; }
+.lp-hub input { width: 30px; height: 24px; border: 0; padding: 0; background: none; cursor: pointer; }
+.lp-hub input.lp-unset { opacity: .35; }
+.lp-clear { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--tt-line, #333); background: none; color: var(--tt-text, #eee); cursor: pointer; font-size: 12px; }
+#lpSkin button.active { background: var(--tt-accent, #5865f2); color: var(--tt-accent-ink, #fff); }
+/* zoom also scales 100vh, so the full-height shell + #general would overflow the screen — divide by the zoom */
+html#tots.lp-zoomed .app-container, html#tots.lp-zoomed .main-content { height: calc(100dvh / var(--lp-zoom, 1)) !important; }
+html#tots.lp-zoomed #general.dc-on .dc { height: calc(100dvh / var(--lp-zoom, 1) - 120px) !important; }
+@media (max-width: 900px) { html#tots.lp-zoomed #general.dc-on .dc { height: calc(100dvh / var(--lp-zoom, 1) - 160px) !important; } }
