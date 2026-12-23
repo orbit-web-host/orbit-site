@@ -1,0 +1,7 @@
+/* Orbit — 🎁 Gift Shop Items (giftitem.js) */
+.gi-gift { display: block; width: 100%; margin-top: 5px; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 5px; border-radius: 8px; border: 1px solid rgba(255,209,102,.4); background: rgba(255,209,102,.1); color: #ffd166; }
+.gi-gift:active { transform: scale(.96); }
+.gi-inbox { background: linear-gradient(135deg,#ffd166,#ff8c43) !important; color: #2a1405 !important; }
+.gi-box { max-width: 420px; }
+.gi-list { display: flex; flex-direction: column; gap: 8px; }
+.gi-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,209,102,.1); border: 1px solid rgba(255,209,102,.25); border-radius: 12px; padding: 10px 12px; font-size: 14px; }

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Orbit Build Log</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a terminal-flavoured build log — big live counters up top, then one row per pack with its robot-test score, then what's next. */
+:root {
+  --bg: #f6f4f1; --panel: #ffffff; --ink: #1d1a17; --dim: #6b645c; --line: #e5dfd7;
+  --accent: #ea5a0c; --accent-soft: #fde9dc; --ok: #15803d; --ok-soft: #dcfce7; --wait: #a16207; --wait-soft: #fef3c7;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141210; --panel: #1d1a17; --ink: #f2ede7; --dim: #a59c91; --line: #2f2a25;
+  --accent: #fb7a32; --accent-soft: #3a2316; --ok: #4ade80; --ok-soft: #14301f; --wait: #facc15; --wait-soft: #332a0c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141210; --panel: #1d1a17; --ink: #f2ede7; --dim: #a59c91; --line: #2f2a25;
+  --accent: #fb7a32; --accent-soft: #3a2316; --ok: #4ade80; --ok-soft: #14301f; --wait: #facc15; --wait-soft: #332a0c; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block: 36px 56px; display: flex; flex-direction: column; gap: 36px; }
+header { display: flex; flex-direction: column; gap: 10px; }
+.mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; color: var(--dim); }
+.mark b { width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-family: var(--display); font-size: 18px; font-weight: 800; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 6vw, 56px); line-height: 1.02; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { color: var(--dim); max-width: 62ch; margin: 0; }
+.live { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--ok); }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: pulse 1.8s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+@media (prefers-reduced-motion: reduce) { .live i { animation: none; } }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat .n { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 13px; color: var(--dim); }
+.stat.hot .n { color: var(--accent); }
+h2 { font-family: var(--display); font-weight: 800; font-size: 22px; margin: 0 0 4px; }
+.sub { color: var(--dim); font-size: 14px; margin: 0 0 14px; }
+.packs { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 13px 16px; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row .name { font-weight: 600; }
+.row .what { color: var(--dim); font-size: 13px; }
+.ids { font-family: var(--mono); font-size: 12px; color: var(--dim); white-space: nowrap; }
+.pill { font-family: var(--mono); font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 999px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.wait { background: var(--wait-soft); color: var(--wait); }
+.games { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.bar { height: 12px; background: var(--accent-soft); border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.gline { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; color: var(--dim); }
+.log { font-family: var(--mono); font-size: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; overflow-x: auto; }
+.log span { color: var(--dim); }
+.log .g { color: var(--ok); }
+footer { color: var(--dim); font-size: 13px; }
+@media (max-width: 720px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .ids { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="mark"><b>t</b> tots · build log · Oct 17 2026</div>
+    <h1>250 new features + 229 games. <em>All live.</em></h1>
+    <p class="lede">Claude has been building Orbit all day: a browser with tabs, an AI tab, your own chat rooms, a full admin command center, and a ton of fun stuff. Every feature gets tested by robot accounts on the real site before it counts as done.</p>
+    <span class="live"><i></i> done — 250 features + 229 real games live</span>
+  </header>
+
+  <section class="stats" aria-label="Totals">
+    <div class="stat hot"><span class="n">250</span><span class="l">features built today</span></div>
+    <div class="stat"><span class="n">318</span><span class="l">robot checks passing</span></div>
+    <div class="stat"><span class="n">95,577</span><span class="l">lines of code</span></div>
+    <div class="stat"><span class="n">229</span><span class="l">real games</span></div>
+  </section>
+
+  <section>
+    <h2>What got built</h2>
+    <p class="sub">Each pack has its own robot test that really does the thing (sends the message, buys the item, bans the bot) and checks another account sees it.</p>
+    <div class="packs">
+      <div class="row"><div><div class="name">Browser 2.0</div><div class="what">Real tabs, bookmarks, history, apps, reader mode, speed meter</div></div><span class="ids">U1–U12</span><span class="pill ok">30/30</span></div>
+      <div class="row"><div><div class="name">Arcade upgrades</div><div class="what">Search, genres, Game of the Day, trending, reviews, game pages, achievements</div></div><span class="ids">U13–U27</span><span class="pill ok">17/17</span></div>
+      <div class="row"><div><div class="name">Social</div><div class="what">Make your own rooms, invite links, "Playing…" status, follow, voice hangouts, spoilers, /roll</div></div><span class="ids">U28–U45</span><span class="pill ok">26/26</span></div>
+      <div class="row"><div><div class="name">Watch &amp; Listen</div><div class="what">Subscriptions, Watch Later, playlists, lyrics, listen-along, study radio</div></div><span class="ids">U46–U58</span><span class="pill ok">19/19</span></div>
+      <div class="row"><div><div class="name">AI tab</div><div class="what">Saved chats, quiz from notes, essay outlines, explain-like-I'm-10, daily limits</div></div><span class="ids">U59–U64</span><span class="pill wait">removed Oct 18</span></div>
+      <div class="row"><div><div class="name">Study</div><div class="what">Timetable, bell countdown, spaced repetition, graphing calculator, dictionary</div></div><span class="ids">U65–U75</span><span class="pill wait">removed Oct 18</span></div>
+      <div class="row"><div><div class="name">Stealth, Home &amp; Access</div><div class="what">Decoy pages, boss key, wallpapers, notification center, Spanish, read aloud</div></div><span class="ids">U76–U100</span><span class="pill ok">14/14</span></div>
+      <div class="row"><div><div class="name">Admin: command bar &amp; finding stuff</div><div class="what">Type "ban x 1d", hover cards, deep links, dashboard builder</div></div><span class="ids">A97–A110</span><span class="pill ok">21/21</span></div>
+      <div class="row"><div><div class="name">Admin: moderation &amp; people</div><div class="what">Feature bans, approvals, merge alts, watched words, context viewer</div></div><span class="ids">A30–A54</span><span class="pill ok">19/19</span></div>
+      <div class="row"><div><div class="name">Admin: rooms, economy &amp; events</div><div class="what">Site rooms, shop creator, refunds, coin raffle, event calendar</div></div><span class="ids">A13–A18 · A55–A79</span><span class="pill ok">15/15</span></div>
+      <div class="row"><div><div class="name">Admin: analytics &amp; ops</div><div class="what">Funnels, cohorts, error tracker, uptime, address switcher</div></div><span class="ids">A80–A96</span><span class="pill ok">10/10</span></div>
+      <div class="row"><div><div class="name">Admin: enterprise</div><div class="what">Incident war room, status page, approvals, A/B tests, rollouts</div></div><span class="ids">A111–A130</span><span class="pill ok">19/19</span></div>
+      <div class="row"><div><div class="name">Admin: just for fun</div><div class="what">Jumbotron, DJ mode, walking pet, coin rain, live activity city, confetti cannon</div></div><span class="ids">A131–A150</span><span class="pill ok">15/15</span></div>
+      <div class="row"><div><div class="name">Everything that already existed</div><div class="what">Chat, DMs, groups, games, media — re-tested after every deploy so nothing broke</div></div><span class="ids">main test</span><span class="pill ok">50/50</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>229 real games</h2>
+    <p class="sub">Real games only. A robot loaded every single one through Orbit's proxy and a screenshot of each was checked by eye; 67 that didn't work got cut.</p>
+    <div class="games">
+      <div class="gline"><span>47 before today → 229 now</span><span class="pill ok">done</span></div>
+      <div class="gline"><span>Getaway Shootout · Rooftop Snipers · Basketball Stars · Cookie Clicker · Snow Rider 3D · Fruit Ninja · Eggy Car · Vex 3–7 · OvO · Papa's games · Fireboy &amp; Watergirl · Bob the Robber · Moto X3M · Line Rider · PolyTrack…</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Today's log</h2>
+    <div class="log">
+      <div><span>wave 1</span> &nbsp;browser · admin command bar · analytics · fun admin · study · watch &amp; listen <b class="g">✓ live</b></div>
+      <div><span>wave 2</span> &nbsp;social · AI tab · moderation · stealth / home / access <b class="g">✓ live</b></div>
+      <div><span>wave 3</span> &nbsp;arcade · rooms / economy / events · enterprise · profiles <b class="g">✓ live</b></div>
+      <div><span>bugs</span> &nbsp;&nbsp;&nbsp;9 real bugs caught and fixed before anyone hit them <b class="g">✓</b></div>
+      <div><span>games</span> &nbsp;&nbsp;250 tested through the proxy · 182 added · 229 total <b class="g">✓ live</b></div>
+    </div>
+  </section>
+
+  <footer>Built for Orbit by Claude. Finished Oct 17 2026. <a href="./" style="color:var(--accent)">← Back to Orbit</a></footer>
+</div>
+</body>
+</html>

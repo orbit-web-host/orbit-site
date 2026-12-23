@@ -1,0 +1,680 @@
+/* ============================================================
+   Orbit — design layer (Oct 14 2026 redesign). Loaded LAST.
+
+   One token set, dark + light. Every older layer's variables (styles.css --bg-* and --accent-*,
+   liquid-glass --lg-*, neo --neo-*) are re-pointed here, so the ~95 feature sheets inherit
+   the new look without being rewritten. Then the shell (rail + hub list + content) and the
+   shared components are restyled once.
+
+   Theme: html[data-tt-theme="light|dark|classic"] (classic = the old 2025 ChatBase navy + purple) (Settings → Personalize → Theme, localStorage
+   tots_theme); no attribute = follow the device (prefers-color-scheme).
+   Layout ids/classes JS depends on are untouched (see CLAUDE.md).
+   Rules that must beat the old layers' !important use the #tots id on <html>.
+   ============================================================ */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+    --tt-accent-base: #5b7cfa;
+
+    --tt-bg:        #0e1014;
+    --tt-rail:      #0a0b0e;
+    --tt-surface:   #15181e;
+    --tt-raised:    #1b1f27;
+    --tt-hover:     #222732;
+    --tt-press:     #2a3040;
+    --tt-line:      #252a34;
+    --tt-line-hi:   #343b49;
+    --tt-text:      #e9ebf0;
+    --tt-dim:       #a2a8b6;
+    --tt-faint:     #6c7383;
+    --tt-ok:        #22c55e;
+    --tt-warn:      #f59e0b;
+    --tt-bad:       #ef4444;
+    --tt-shadow:    0 1px 2px rgba(0, 0, 0, .35);
+    --tt-shadow-lg: 0 12px 40px rgba(0, 0, 0, .5);
+    --tt-scrim:     rgba(4, 6, 10, .6);
+
+    --tt-r-sm: 8px;
+    --tt-r:    12px;
+    --tt-r-lg: 16px;
+    --tt-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    /* accent follows --neo-accent, so neo.js's custom colour (inline on <html>) still works */
+    --neo-accent:  var(--tt-accent-base);
+    --tt-accent:   var(--neo-accent);
+    --tt-accent-ink: #fff;
+    --tt-accent-soft: color-mix(in srgb, var(--tt-accent) 16%, transparent);
+    --tt-accent-line: color-mix(in srgb, var(--tt-accent) 45%, transparent);
+
+    color-scheme: dark;
+
+    /* --- re-point neo.css --- */
+    --neo-black:   var(--tt-bg);
+    --neo-ink:     var(--tt-bg);
+    --neo-surface: var(--tt-surface);
+    --neo-raised:  var(--tt-raised);
+    --neo-line:    var(--tt-line);
+    --neo-line-hi: var(--tt-line-hi);
+    --neo-text:    var(--tt-text);
+    --neo-dim:     var(--tt-dim);
+    --neo-faint:   var(--tt-faint);
+    --neo-accent2: var(--tt-accent);
+    --neo-glow:    transparent;
+
+    /* --- re-point liquid-glass.css: flat, no blur, no glow --- */
+    --lg-violet: var(--tt-accent);
+    --lg-indigo: var(--tt-accent);
+    --lg-cyan:   var(--tt-accent);
+    --lg-mint:   var(--tt-ok);
+    --lg-pink:   #ec4899;
+    --lg-amber:  var(--tt-warn);
+    --lg-void:   var(--tt-bg);
+    --lg-abyss:  var(--tt-bg);
+    --lg-deep:   var(--tt-surface);
+    --lg-glass-1: var(--tt-surface);
+    --lg-glass-2: var(--tt-surface);
+    --lg-glass-3: var(--tt-raised);
+    --lg-glass-4: var(--tt-hover);
+    --lg-rim:      var(--tt-line);
+    --lg-rim-soft: var(--tt-line);
+    --lg-rim-hot:  var(--tt-line-hi);
+    --lg-specular: 0 0 0 transparent;
+    --lg-lift-1: var(--tt-shadow);
+    --lg-lift-2: var(--tt-shadow);
+    --lg-lift-3: var(--tt-shadow-lg);
+    --lg-glow-violet: 0 0 0 transparent;
+    --lg-glow-cyan:   0 0 0 transparent;
+    --lg-blur:      none;
+    --lg-blur-deep: none;
+    --lg-r-sm: var(--tt-r-sm);
+    --lg-r-md: var(--tt-r);
+    --lg-r-lg: var(--tt-r-lg);
+    --lg-r-xl: var(--tt-r-lg);
+
+    /* --- re-point styles.css --- */
+    --bg-dark:   var(--tt-bg);
+    --bg-darker: var(--tt-bg);
+    --bg-card:   var(--tt-surface);
+    --bg-hover:  var(--tt-hover);
+    --text-primary:   var(--tt-text);
+    --text-secondary: var(--tt-dim);
+    --accent-purple: var(--tt-accent);
+    --accent-blue:   var(--tt-accent);
+    --accent-cyan:   #06b6d4;
+    --accent-green:  var(--tt-ok);
+    --accent-pink:   #ec4899;
+    --accent-orange: var(--tt-warn);
+    --gradient-purple: linear-gradient(0deg, var(--tt-accent), var(--tt-accent));
+    --gradient-blue:   linear-gradient(0deg, var(--tt-accent), var(--tt-accent));
+    --gradient-green:  linear-gradient(0deg, var(--tt-ok), var(--tt-ok));
+    --gradient-orange: linear-gradient(0deg, var(--tt-warn), var(--tt-warn));
+    --shadow: var(--tt-shadow);
+    --border-radius: var(--tt-r);
+    --glass-border: var(--tt-line);
+}
+
+/* Accent presets (Settings → Appearance swatches): mid-tones that read on dark AND light */
+:root[data-accent="blue"]   { --neo-accent: #3b82f6; }
+:root[data-accent="green"]  { --neo-accent: #16a34a; }
+:root[data-accent="orange"] { --neo-accent: #ea7a0c; }
+:root[data-accent="pink"]   { --neo-accent: #db2777; }
+:root[data-accent="cyan"]   { --neo-accent: #0891b2; }
+:root[data-accent] { --neo-accent2: var(--neo-accent); --neo-glow: transparent; --gradient-purple: linear-gradient(0deg, var(--neo-accent), var(--neo-accent)); }
+
+/* Light — explicit choice, or the device's when on Auto */
+:root[data-tt-theme="light"] {
+    --tt-accent-base: #4466ee;
+    --tt-bg:       #f4f5f8;
+    --tt-rail:     #e9ebf0;
+    --tt-surface:  #ffffff;
+    --tt-raised:   #ffffff;
+    --tt-hover:    #eef0f4;
+    --tt-press:    #e3e6ec;
+    --tt-line:     #e2e5eb;
+    --tt-line-hi:  #cdd2db;
+    --tt-text:     #151821;
+    --tt-dim:      #545c6c;
+    --tt-faint:    #8a92a2;
+    --tt-shadow:    0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .06);
+    --tt-shadow-lg: 0 16px 40px rgba(16, 24, 40, .16);
+    --tt-scrim:     rgba(20, 24, 33, .35);
+    color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+    :root:not([data-tt-theme="dark"]):not([data-tt-theme="classic"]) {
+        --tt-accent-base: #4466ee;
+        --tt-bg:       #f4f5f8;
+        --tt-rail:     #e9ebf0;
+        --tt-surface:  #ffffff;
+        --tt-raised:   #ffffff;
+        --tt-hover:    #eef0f4;
+        --tt-press:    #e3e6ec;
+        --tt-line:     #e2e5eb;
+        --tt-line-hi:  #cdd2db;
+        --tt-text:     #151821;
+        --tt-dim:      #545c6c;
+        --tt-faint:    #8a92a2;
+        --tt-shadow:    0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .06);
+        --tt-shadow-lg: 0 16px 40px rgba(16, 24, 40, .16);
+        --tt-scrim:     rgba(20, 24, 33, .35);
+        color-scheme: light;
+    }
+}
+
+/* Classic: the old 2025 ChatBase look (styles.css colours: navy #0f0f1a, cards #1a1a2e, purple #7c3aed) */
+:root[data-tt-theme="classic"] {
+    --tt-accent-base: #7c3aed;
+    --tt-bg:       #0f0f1a;
+    --tt-rail:     #0a0a12;
+    --tt-surface:  #1a1a2e;
+    --tt-raised:   #20203a;
+    --tt-hover:    #252540;
+    --tt-press:    #2e2e4e;
+    --tt-line:     #26263e;
+    --tt-line-hi:  #363656;
+    --tt-text:     #ffffff;
+    --tt-dim:      #a0a0b0;
+    --tt-faint:    #6e6e86;
+    --tt-shadow:    0 4px 20px rgba(0, 0, 0, .3);
+    --tt-shadow-lg: 0 12px 40px rgba(0, 0, 0, .55);
+    --tt-scrim:     rgba(5, 5, 12, .65);
+    color-scheme: dark;
+}
+#tots[data-tt-theme="classic"] .nav-btn.active { background: linear-gradient(135deg, #7c3aed, #a855f7) !important; color: #fff !important; box-shadow: 0 4px 16px rgba(124, 58, 237, .4); }
+#tots[data-tt-theme="classic"] :is(.tt-mark, .logo-icon) { background: linear-gradient(135deg, #7c3aed, #a855f7) !important; }
+
+/* ---------- 2. Base ---------- */
+html#tots, #tots body {
+    background: var(--tt-bg) !important;
+    color: var(--tt-text);
+    font-family: var(--tt-font);
+    -webkit-font-smoothing: antialiased;
+}
+/* Old ambient layers: star canvas, glow, animated backgrounds — gone */
+#tots body::before, #tots body::after { display: none !important; content: none !important; }
+#tots #bgFx, #tots #neoSpace, #tots #neoGlow, #tots #neoBoot, #tots #tbWall:not(.on) { display: none !important; }
+#tots .settings-row:has(.bg-swatches),
+#tots .settings-row:has([data-pref="glass"]),
+#tots .settings-row:has([data-pref="sidebar"]) { display: none !important; }
+#tots ::selection { background: var(--tt-accent-soft); }
+#tots :focus-visible { outline: 2px solid var(--tt-accent) !important; outline-offset: 2px; }
+#tots * { scrollbar-width: thin; scrollbar-color: var(--tt-line-hi) transparent; }
+
+/* ---------- 3. Shell: rail + hub list + content ---------- */
+:root { --tt-rail-w: 72px; --tt-list-w: 232px; --tt-top-h: 56px; }
+
+#tots .app-container {
+    display: block !important;
+    height: 100vh; height: 100dvh;
+    padding: 0 !important;
+    background: var(--tt-bg) !important;
+    overflow: hidden;
+}
+
+/* Rail */
+.tt-rail {
+    position: fixed; z-index: 320;
+    top: 0; bottom: 0; left: 0;
+    width: var(--tt-rail-w);
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 12px 0;
+    background: var(--tt-rail);
+    border-right: 1px solid var(--tt-line);
+}
+.tt-brand {
+    width: 44px; height: 44px; margin-bottom: 10px;
+    display: grid; place-items: center; cursor: pointer;
+}
+.tt-mark, #tots .sidebar .logo-icon {
+    display: grid; place-items: center;
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--tt-accent); color: var(--tt-accent-ink);
+    font: 800 22px/1 var(--tt-font); letter-spacing: -.04em;
+    filter: none !important; font-style: normal;
+}
+.tt-hub {
+    position: relative;
+    width: 60px; padding: 8px 0 6px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    border: 0; border-radius: var(--tt-r); cursor: pointer;
+    background: transparent; color: var(--tt-dim);
+    font: 600 11px/1.1 var(--tt-font);
+    transition: background .15s, color .15s;
+}
+.tt-hub svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tt-hub:hover { background: var(--tt-hover); color: var(--tt-text); }
+.tt-hub.active { background: var(--tt-accent-soft); color: var(--tt-accent); }
+.tt-hub.active::before {
+    content: ''; position: absolute; left: -6px; top: 12px; bottom: 12px; width: 3px;
+    border-radius: 0 3px 3px 0; background: var(--tt-accent);
+}
+.tt-dot { display: none; position: absolute; top: 6px; right: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--tt-bad); box-shadow: 0 0 0 2px var(--tt-rail); }
+.tt-hub.has-unread .tt-dot { display: block; }
+
+/* Hub list (the old .sidebar) */
+#tots .sidebar {
+    position: fixed !important; z-index: 310;
+    top: 0 !important; bottom: 0 !important; left: var(--tt-rail-w) !important;
+    width: var(--tt-list-w) !important; height: auto !important;
+    display: flex !important; flex-direction: column !important;
+    padding: 14px 10px 10px !important;
+    background: var(--tt-surface) !important;
+    border: 0 !important; border-right: 1px solid var(--tt-line) !important;
+    border-radius: 0 !important; box-shadow: none !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    overflow-x: hidden !important; overflow-y: auto !important;
+    transition: none !important;
+}
+#tots .sidebar:hover, #tots .sidebar:focus-within { width: var(--tt-list-w) !important; background: var(--tt-surface) !important; box-shadow: none !important; }
+#tots .sidebar .logo { display: none !important; }
+#tots .sidebar :is(.logo-text, .nav-btn > span:not(.nav-icon):not(.unread-badge), .user-info, .user-settings-icon, .legal-links) { opacity: 1 !important; }
+
+/* Only the current hub's list shows */
+#tots .sidebar .nav-section { display: none !important; margin: 0 !important; }
+#tots:not([data-hub]) .sidebar .nav-section[data-hub="home"],
+#tots[data-hub="home"]  .sidebar .nav-section[data-hub="home"],
+#tots[data-hub="chat"]  .sidebar .nav-section[data-hub="chat"],
+#tots[data-hub="study"] .sidebar .nav-section[data-hub="study"],
+#tots[data-hub="play"]  .sidebar .nav-section[data-hub="play"],
+#tots[data-hub="watch"] .sidebar .nav-section[data-hub="watch"],
+#tots[data-hub="you"]   .sidebar .nav-section[data-hub="you"] { display: flex !important; flex-direction: column; gap: 2px; flex: 1; }
+
+#tots .sidebar .nav-label {
+    display: block !important; height: auto !important; overflow: visible !important; white-space: normal !important;
+    padding: 6px 10px 12px !important; margin: 0 !important;
+    font: 750 20px/1.2 var(--tt-font) !important; letter-spacing: -.02em !important; text-transform: none !important;
+    color: var(--tt-text) !important; opacity: 1 !important;
+}
+#tots .sidebar .nav-label::after { display: none !important; }
+
+#tots .sidebar .nav-btn {
+    display: flex !important; align-items: center; gap: 10px;
+    width: 100% !important; height: auto !important; min-height: 38px;
+    margin: 0 !important; padding: 7px 10px !important;
+    border: 0 !important; border-radius: var(--tt-r-sm) !important;
+    background: transparent !important; box-shadow: none !important;
+    color: var(--tt-dim) !important;
+    font: 550 14.5px/1.2 var(--tt-font) !important; text-align: left;
+    transform: none !important; transition: background .12s, color .12s !important;
+}
+#tots .sidebar .nav-btn::before, #tots .sidebar .nav-btn::after { display: none !important; }
+#tots .sidebar .nav-btn:hover { background: var(--tt-hover) !important; color: var(--tt-text) !important; }
+#tots .sidebar .nav-btn.active { background: var(--tt-accent-soft) !important; color: var(--tt-text) !important; font-weight: 650 !important; }
+#tots .sidebar .nav-btn .nav-icon { width: 22px !important; font-size: 17px !important; text-align: center; filter: none !important; flex: 0 0 22px; }
+#tots .sidebar .nav-btn .unread-badge {
+    margin-left: auto !important; position: static !important; transform: none !important;
+    min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
+    background: var(--tt-bad) !important; color: #fff !important; box-shadow: none !important;
+    font: 700 11.5px/20px var(--tt-font) !important; text-align: center;
+}
+#tots .sidebar .nav-btn .unread-badge.hidden { display: none !important; }
+#tots .sidebar .nav-btn.hidden, #tots .sidebar .nav-btn.cb-nav-hidden { display: none !important; }
+
+/* You panel at the bottom of the list */
+#tots .sidebar .user-section {
+    display: flex !important; align-items: center; gap: 10px;
+    margin: 10px 0 0 !important; padding: 10px !important;
+    border: 1px solid var(--tt-line) !important; border-radius: var(--tt-r) !important;
+    background: var(--tt-bg) !important; box-shadow: none !important;
+}
+#tots .sidebar .user-section .user-name { color: var(--tt-text) !important; font-weight: 650; }
+#tots .sidebar .user-section .user-status { color: var(--tt-dim) !important; }
+
+/* Home has a single page, so its list folds away and the page uses the full width */
+@media (min-width: 901px) {
+    #tots[data-hub="home"] .sidebar, #tots:not([data-hub]) .sidebar { display: none !important; }
+    #tots[data-hub="home"], #tots:not([data-hub]) { --tt-list-w: 0px; }
+}
+
+/* Top bar + content */
+#tots .top-bar {
+    position: fixed !important; z-index: 300;
+    top: 0 !important; right: 0 !important; left: calc(var(--tt-rail-w) + var(--tt-list-w)) !important;
+    height: var(--tt-top-h) !important;
+    padding: 0 20px !important;
+    background: var(--tt-bg) !important;
+    border: 0 !important; border-bottom: 1px solid var(--tt-line) !important;
+    border-radius: 0 !important; box-shadow: none !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+#tots .main-content {
+    position: relative;
+    margin: 0 0 0 calc(var(--tt-rail-w) + var(--tt-list-w)) !important;
+    height: 100vh; height: 100dvh;
+    overflow-y: auto;
+    padding: calc(var(--tt-top-h) + 24px) 28px 28px !important;
+    background: var(--tt-bg) !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+/* Discord-style General fills exactly the space the tab has (see CLAUDE.md "Height"): 56+24 top, 28 bottom, 12 tab */
+#tots #general.dc-on .dc { height: calc(100vh - 120px) !important; height: calc(100dvh - 120px) !important; min-height: 0 !important; }
+
+/* ---------- 4. Phones & small tablets: bottom hub bar + slide-up list ---------- */
+@media (max-width: 900px) {
+    :root { --tt-top-h: 54px; }
+    .tt-rail {
+        top: auto; right: 0; bottom: 0; left: 0;
+        width: auto; height: calc(62px + env(safe-area-inset-bottom));
+        flex-direction: row; justify-content: space-around;
+        padding: 4px 4px env(safe-area-inset-bottom);
+        border-right: 0; border-top: 1px solid var(--tt-line);
+    }
+    .tt-brand { display: none; }
+    .tt-hub { width: auto; flex: 1; max-width: 76px; }
+    .tt-hub.active::before { left: 30%; right: 30%; top: -4px; bottom: auto; width: auto; height: 3px; border-radius: 0 0 3px 3px; }
+
+    #tots .sidebar {
+        top: auto !important; left: 0 !important; right: 0 !important;
+        bottom: calc(62px + env(safe-area-inset-bottom)) !important;
+        width: auto !important; max-height: 70vh; height: auto !important;
+        padding: 14px 12px !important;
+        border-right: 0 !important; border-top: 1px solid var(--tt-line) !important;
+        border-radius: 18px 18px 0 0 !important;
+        box-shadow: var(--tt-shadow-lg) !important;
+        transform: translateY(110%); visibility: hidden;
+        transition: transform .22s ease, visibility 0s .22s !important;
+        flex-direction: column !important; overflow-y: auto !important;
+    }
+    #tots.tt-sheet .sidebar { transform: none; visibility: visible; transition: transform .22s ease !important; }
+    #tots.tt-sheet .main-content::after {
+        content: ''; position: fixed; inset: 0; z-index: 305; background: var(--tt-scrim);
+    }
+    #tots .sidebar .nav-section { flex: 0 0 auto !important; }
+    #tots .sidebar .nav-btn { min-height: 44px; font-size: 15.5px !important; }
+    #tots .sidebar .nav-btn > span:not(.nav-icon):not(.unread-badge) { display: inline !important; }
+    #tots .sidebar .nav-label { display: block !important; font-size: 18px !important; }
+    #tots .sidebar .user-section { display: none !important; }
+
+    #tots .top-bar { left: 0 !important; right: 0 !important; top: 0 !important; height: var(--tt-top-h) !important; border-radius: 0 !important; padding: 0 12px !important; }
+    #tots .main-content {
+        margin: 0 !important;
+        padding: calc(var(--tt-top-h) + 14px) 14px calc(80px + env(safe-area-inset-bottom)) !important;
+    }
+    #tots #general.dc-on .dc { height: calc(100dvh - 54px - 14px - 80px - 12px) !important; }
+}
+
+/* ---------- 5. Components ---------- */
+/* Cards / panels: flat surface + hairline */
+#tots :is(.chat-container, .welcome-card, .settings-card, .stat-card, .resource-card, .quick-tool-card, .ai-room-card,
+          .meme-card, .resources-panel, .note-item, .poll-card, .leaderboard-item, .contact-item, .call-history-item,
+          .admin-user-card, .meeting-topic-card, .meeting-suggestion-card, .neo-tile, .neo-hero, .rw-card, .ad-card, .np-card) {
+    background: var(--tt-surface) !important;
+    border: 1px solid var(--tt-line) !important;
+    border-radius: var(--tt-r-lg) !important;
+    box-shadow: var(--tt-shadow) !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    color: var(--tt-text);
+}
+#tots :is(.neo-tile, .neo-hero, .welcome-card, .quick-tool-card, .ai-room-card, .stat-card, .resource-card)::before,
+#tots :is(.neo-tile, .neo-hero, .welcome-card, .quick-tool-card, .ai-room-card, .stat-card, .resource-card)::after { opacity: 0 !important; }
+#tots :is(.quick-tool-card, .ai-room-card, .resource-card, .neo-tile):hover { border-color: var(--tt-line-hi) !important; transform: none !important; }
+
+/* Page headers */
+#tots .content-header h1 { font: 750 26px/1.2 var(--tt-font) !important; letter-spacing: -.02em; color: var(--tt-text) !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+#tots .content-header p { color: var(--tt-dim) !important; }
+#tots :is(h1, h2, h3, h4) { color: var(--tt-text); }
+
+/* Buttons */
+#tots :is(.send-btn, .btn-primary, .primary-btn, .neo-pill-btn, .ad-btn.ad-primary, .rw-btn-primary, .sign-in-btn) {
+    background: var(--tt-accent) !important; color: var(--tt-accent-ink) !important;
+    border: 0 !important; box-shadow: none !important; background-image: none !important;
+    border-radius: var(--tt-r-sm) !important; font-weight: 650 !important;
+}
+#tots :is(.send-btn, .btn-primary, .primary-btn, .neo-pill-btn, .sign-in-btn):hover { filter: brightness(1.08); transform: none !important; }
+#tots .neo-pill-btn.neo-danger { background: var(--tt-bad) !important; }
+#tots :is(.ad-btn, .btn-secondary, .fa-btn):not(.ad-primary) {
+    background: var(--tt-raised) !important; color: var(--tt-text) !important;
+    border: 1px solid var(--tt-line) !important; box-shadow: none !important; border-radius: var(--tt-r-sm) !important;
+}
+#tots :is(.ad-btn, .btn-secondary, .fa-btn):not(.ad-primary):hover { background: var(--tt-hover) !important; }
+
+/* Inputs */
+#tots :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"],
+          input[type="url"], input[type="date"], input[type="time"], input:not([type]), textarea, select,
+          .chat-input, .neo-input, .ad-input, .fa-input) {
+    background: var(--tt-bg) !important; color: var(--tt-text) !important;
+    border: 1px solid var(--tt-line) !important; border-radius: var(--tt-r-sm) !important;
+    box-shadow: none !important;
+}
+#tots :is(input, textarea, select):focus { border-color: var(--tt-accent) !important; outline: none; }
+#tots ::placeholder { color: var(--tt-faint) !important; opacity: 1; }
+#tots .chat-input-container {
+    background: var(--tt-raised) !important; border: 1px solid var(--tt-line) !important;
+    border-radius: var(--tt-r) !important; box-shadow: none !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+#tots .chat-input-container .chat-input { background: transparent !important; border: 0 !important; }
+
+/* Segmented controls + toggles */
+#tots .neo-seg { background: var(--tt-bg) !important; border: 1px solid var(--tt-line) !important; border-radius: var(--tt-r-sm) !important; padding: 3px !important; box-shadow: none !important; }
+#tots .neo-seg button { color: var(--tt-dim) !important; background: transparent !important; border-radius: 6px !important; box-shadow: none !important; }
+#tots .neo-seg button.active, #tots .neo-seg button[aria-pressed="true"] { background: var(--tt-raised) !important; color: var(--tt-text) !important; box-shadow: var(--tt-shadow) !important; }
+#tots .toggle-track { background: var(--tt-line-hi) !important; box-shadow: none !important; border: 0 !important; }
+#tots .toggle input:checked + .toggle-track { background: var(--tt-accent) !important; }
+#tots .toggle-track::after, #tots .toggle-track::before { background: #fff !important; box-shadow: 0 1px 2px rgba(0,0,0,.3) !important; }
+
+/* Settings */
+#tots .settings-card-header { border-bottom: 1px solid var(--tt-line) !important; }
+#tots .settings-card-title { color: var(--tt-text) !important; font-weight: 700 !important; }
+#tots .settings-row { border-color: var(--tt-line) !important; }
+#tots .settings-row-title { color: var(--tt-text) !important; }
+#tots .settings-row-desc { color: var(--tt-dim) !important; }
+#tots .neo-set-nav { background: var(--tt-surface) !important; border: 1px solid var(--tt-line) !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+#tots .neo-set-nav button.active, #tots .neo-set-nav a.active { background: var(--tt-accent-soft) !important; color: var(--tt-text) !important; }
+
+/* Chat */
+#tots .chat-messages { background: transparent !important; }
+#tots .message { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+#tots .message:hover { background: var(--tt-hover) !important; }
+#tots .message-author { font-weight: 650; }
+#tots .message-time, #tots .dc-time { color: var(--tt-faint) !important; }
+#tots .message-content p, #tots .message-text { color: var(--tt-text) !important; }
+
+/* Modals + pop-ups: solid surface, soft scrim */
+#tots :is(.rw-modal-card, .du-box, .sc-box, .poll-create-modal .modal-content, .auth-box, .modal-content, .wn-card) {
+    background: var(--tt-surface) !important; color: var(--tt-text);
+    border: 1px solid var(--tt-line) !important; border-radius: var(--tt-r-lg) !important;
+    box-shadow: var(--tt-shadow-lg) !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+#tots :is(.rw-modal, .du-modal, .sc-modal) { background: var(--tt-scrim) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* Toast */
+#tots #toast, #tots .toast {
+    background: var(--tt-text) !important; color: var(--tt-bg) !important;
+    border: 0 !important; border-radius: var(--tt-r) !important; box-shadow: var(--tt-shadow-lg) !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+
+/* Tables (admin) */
+#tots table { border-color: var(--tt-line); }
+#tots :is(th, td) { border-color: var(--tt-line) !important; }
+#tots th { color: var(--tt-dim); }
+
+/* Gradient text from older layers → plain */
+#tots :is(.logo-text, .neo-greet, .gradient-text, .welcome-title) { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--tt-text) !important; }
+
+/* ---------- 6. Light theme: undo hard-coded "white text" from older layers ---------- */
+#tots[data-tt-theme="light"] :is([style*="color:#fff"], [style*="color: #fff"], [style*="color:white"], [style*="color: white"],
+    [style*="color:rgba(255,255,255"], [style*="color: rgba(255,255,255"], [style*="color:rgba(255, 255, 255"], [style*="color: rgba(255, 255, 255"]) {
+    color: var(--tt-dim) !important;
+}
+@media (prefers-color-scheme: light) {
+    #tots:not([data-tt-theme="dark"]):not([data-tt-theme="classic"]) :is([style*="color:#fff"], [style*="color: #fff"], [style*="color:white"], [style*="color: white"],
+        [style*="color:rgba(255,255,255"], [style*="color: rgba(255,255,255"], [style*="color:rgba(255, 255, 255"], [style*="color: rgba(255, 255, 255"]) {
+        color: var(--tt-dim) !important;
+    }
+}
+
+/* ---------- 7. Older layers' gradient / white text → tokens (works in both themes) ---------- */
+#tots :is(.section-heading, .settings-title, .content-header h1, .wc-greet, .auth-brand, .neo-time, .stat-number, .np-card h2 span) {
+    background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important; color: var(--tt-text) !important;
+}
+#tots .stat-number { color: var(--tt-accent) !important; }
+#tots .neo-time { font-weight: 300 !important; letter-spacing: -.04em; }
+
+/* Top bar: search pill, bell, name pill */
+#tots .top-bar-left :is(button, a, div) { color: var(--tt-dim) !important; }
+#tots .top-bar :is(kbd) { color: var(--tt-dim) !important; background: var(--tt-raised) !important; border: 1px solid var(--tt-line) !important; box-shadow: none !important; }
+#tots .top-bar-left > * { background: var(--tt-surface) !important; border: 1px solid var(--tt-line) !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+#tots .top-bar-left span { color: var(--tt-dim) !important; }
+#tots #cbBell, #tots .user-pill { background: var(--tt-surface) !important; border: 1px solid var(--tt-line) !important; color: var(--tt-text) !important; box-shadow: none !important; }
+#tots .user-pill-name { color: var(--tt-text) !important; }
+#tots .sidebar-rewards { color: var(--tt-dim) !important; }
+#tots .sidebar .legal-links a, #tots .sidebar .legal-links { color: var(--tt-faint) !important; }
+
+/* Secondary buttons/chips from neo.css, rewards.js, dchome.js, flashcards */
+#tots :is(.neo-btn, .rw-btn, .quiz-me-btn, .dch-link, .rw-chip) {
+    background: var(--tt-raised) !important; color: var(--tt-text) !important;
+    border: 1px solid var(--tt-line) !important; box-shadow: none !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+#tots :is(.neo-btn, .rw-btn, .quiz-me-btn, .dch-link):hover { background: var(--tt-hover) !important; }
+#tots :is(.neo-btn.primary, .neo-btn-primary, .neo-hero .neo-btn:first-child) { background: var(--tt-accent) !important; color: var(--tt-accent-ink) !important; border-color: transparent !important; }
+#tots .dch-link.on, #tots button.on:not(.tt-hub) { color: var(--tt-text) !important; }
+#tots .neo-chip, #tots .neo-hero :is(.neo-pill, .neo-battery, .neo-weather) { background: var(--tt-raised) !important; color: var(--tt-dim) !important; border: 1px solid var(--tt-line) !important; }
+#tots .neo-hero b, #tots .neo-hero strong { color: var(--tt-text) !important; }
+#tots .rw-chip strong, #tots .rw-dot-amt { color: var(--tt-text) !important; }
+
+/* ---------- 8. Discord-style General (dchat.css) on Orbit tokens ---------- */
+#tots #general.dc-on {
+    --dc-side: var(--tt-surface); --dc-chat: var(--tt-surface); --dc-raise: var(--tt-raised); --dc-line: var(--tt-line);
+    --dc-text: var(--tt-text); --dc-head: var(--tt-text); --dc-muted: var(--tt-dim);
+    --dc-hover: color-mix(in srgb, var(--tt-text) 5%, transparent); --dc-sel: var(--tt-accent-soft);
+    --dc-blurple: var(--tt-accent); --dc-green: var(--tt-ok);
+}
+/* The Chat hub list already lists every room, so General drops its own channel column (keeps chat + members). */
+@media (min-width: 901px) {
+    #tots #general.dc-on .dc { grid-template-columns: minmax(0, 1fr) 232px !important; border-radius: var(--tt-r-lg) !important; box-shadow: var(--tt-shadow) !important; }
+    #tots #general.dc-on .dc.dc-nomembers { grid-template-columns: minmax(0, 1fr) !important; }
+    #tots #general.dc-on .dc-side { display: none !important; }
+}
+#tots #general.dc-on .dc-main { background: var(--tt-surface) !important; }
+#tots #general.dc-on .dc-members { background: var(--tt-bg) !important; border-left: 1px solid var(--tt-line) !important; }
+@media (min-width: 901px) and (max-width: 1150px) {
+    #tots #general.dc-on .dc { grid-template-columns: minmax(0, 1fr) !important; }   /* members slide over here (dchat.css) */
+}
+
+/* ---------- 9. Rewards header buttons (wrapped.js, showcase.js, turbo.js, ranks.js …) → quiet chips ---------- */
+#tots #rewards .content-header button {
+    background: var(--tt-raised) !important; background-image: none !important; color: var(--tt-text) !important;
+    border: 1px solid var(--tt-line) !important; box-shadow: none !important; text-shadow: none !important;
+    border-radius: 999px !important; font-weight: 600 !important; -webkit-text-fill-color: currentColor !important;
+}
+#tots #rewards .content-header button:hover { background: var(--tt-hover) !important; transform: none !important; }
+
+/* ---------- 10. Admin: sections + pages nav, new tools (admintools.js), phone-friendly ---------- */
+#tots .ad-power { max-width: 1200px; }
+#tots .ad-jump {
+    display: flex !important; flex-direction: column; gap: 8px; padding: 10px !important;
+    background: var(--tt-surface) !important; border: 1px solid var(--tt-line) !important; border-radius: var(--tt-r-lg) !important;
+    box-shadow: var(--tt-shadow) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    top: 0 !important;
+}
+#tots .ad-secs, #tots .ad-subs { display: flex; gap: 6px; flex-wrap: wrap; }
+#tots .ad-subs { padding-top: 8px; border-top: 1px solid var(--tt-line); }
+#tots .ad-jump button {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: transparent !important; color: var(--tt-dim) !important; border: 1px solid transparent !important;
+    border-radius: 999px !important; padding: 7px 12px !important; font-weight: 600 !important; box-shadow: none !important;
+}
+#tots .ad-jump button[hidden] { display: none !important; }
+#tots .ad-jump button:hover { background: var(--tt-hover) !important; color: var(--tt-text) !important; }
+#tots .ad-secs button.active { background: var(--tt-accent) !important; color: var(--tt-accent-ink) !important; }
+#tots .ad-subs button.active { background: var(--tt-accent-soft) !important; color: var(--tt-text) !important; border-color: var(--tt-accent-line) !important; }
+#tots .ad-jump .ad-nav-badge:empty { display: none; }
+#tots .ad-jump .ad-nav-badge { min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--tt-bad); color: #fff; font: 700 11px/18px var(--tt-font); font-style: normal; text-align: center; }
+
+.tt-at .at-list { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; max-height: 560px; overflow-y: auto; }
+.tt-at .at-row { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: var(--tt-r-sm); border: 1px solid var(--tt-line); background: var(--tt-bg); }
+.tt-at .at-row > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tt-at .at-row small { color: var(--tt-dim); white-space: nowrap; }
+.tt-at .at-row > span small { white-space: normal; }
+.tt-at .at-row.at-flag { border-color: color-mix(in srgb, var(--tt-warn) 55%, transparent); background: color-mix(in srgb, var(--tt-warn) 8%, var(--tt-bg)); }
+.tt-at .at-row.at-late { border-color: color-mix(in srgb, var(--tt-bad) 60%, transparent); background: color-mix(in srgb, var(--tt-bad) 9%, var(--tt-bg)); }
+.tt-at .at-row.at-late .at-age { color: var(--tt-bad); font-weight: 700; }
+.tt-at .at-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }
+.tt-at .at-tile, .tt-at .at-kv { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: var(--tt-r-sm); border: 1px solid var(--tt-line); background: var(--tt-bg); }
+.tt-at .at-tile span, .tt-at .at-kv span { color: var(--tt-dim); font-size: 13px; }
+.tt-at .at-on { color: var(--tt-ok) !important; font-weight: 600; }
+.tt-at .at-360-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.tt-at .at-chat { height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 10px; margin-bottom: 10px; border-radius: var(--tt-r); border: 1px solid var(--tt-line); background: var(--tt-bg); }
+.tt-at .at-msg { align-self: flex-start; max-width: 78%; display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 14px; background: var(--tt-raised); border: 1px solid var(--tt-line); }
+.tt-at .at-msg.me { align-self: flex-end; background: var(--tt-accent-soft); border-color: var(--tt-accent-line); }
+.tt-at .at-msg b { font-size: 12px; color: var(--tt-dim); }
+.tt-at .at-msg small { font-size: 11px; color: var(--tt-faint); }
+.tt-at .at-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.tt-at .at-pane { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tt-at .at-feed { height: 460px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: var(--tt-r-sm); border: 1px solid var(--tt-line); background: var(--tt-bg); }
+.tt-at .at-spy { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 6px; }
+.tt-at .at-spy:hover { background: var(--tt-hover); }
+.tt-at .at-spy > span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+.tt-at .at-spy .ad-btn { padding: 3px 7px !important; opacity: .6; }
+.tt-at .at-spy:hover .ad-btn { opacity: 1; }
+
+@media (max-width: 900px) {
+    #tots .ad-power { max-width: none; }
+    #tots .ad-secs, #tots .ad-subs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    #tots .ad-jump button { flex: 0 0 auto; }
+    #tots .ad-card { padding: 14px !important; }
+    #tots .ad-row { flex-wrap: wrap; }
+    #tots .ad-row > * { min-width: 0; }
+    #tots .ad-card table { display: block; overflow-x: auto; }
+    .tt-at .at-split { grid-template-columns: 1fr; }
+    .tt-at .at-feed { height: 300px; }
+    .tt-at .at-row { flex-wrap: wrap; }
+}
+
+/* Admin: HQ command bar + the "no giving yourself XP" banner on tokens */
+#tots #adNoSelfGive { color: var(--tt-bad) !important; background: color-mix(in srgb, var(--tt-bad) 10%, var(--tt-surface)) !important; }
+#tots .hq-bar, #tots #hqBar {
+    background: var(--tt-surface) !important; color: var(--tt-text) !important;
+    border: 1px solid var(--tt-line) !important; box-shadow: var(--tt-shadow) !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    --hq-dim: var(--tt-dim);
+}
+#tots :is(.hq-bar, #hqBar) :is(b, .hq-brand b, strong) { color: var(--tt-text) !important; }
+#tots :is(.hq-bar, #hqBar) button { background: var(--tt-raised) !important; color: var(--tt-text) !important; border: 1px solid var(--tt-line) !important; }
+#tots :is(.hq-bar, #hqBar) input { background: var(--tt-bg) !important; }
+
+/* Admin tools batch 2 (admintools2.js) */
+.tt-at .a2-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
+.tt-at .a2-pic { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: var(--tt-r); border: 1px solid var(--tt-line); background: var(--tt-bg); }
+.tt-at .a2-pic img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--tt-r-sm); background: var(--tt-raised); }
+.tt-at .a2-pic small { display: block; color: var(--tt-dim); font-size: 12px; }
+.tt-at .a2-big { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+.tt-at .a2-big .ad-btn { padding: 14px !important; font-size: 15px !important; font-weight: 700 !important; }
+.tt-at .a2-check { cursor: pointer; }
+.tt-at .a2-check.on > span { text-decoration: line-through; color: var(--tt-dim); }
+.tt-at .a2-open { border-color: var(--tt-accent-line); }
+.tt-at .a2-bar { height: 5px; margin-top: 5px; border-radius: 3px; background: var(--tt-raised); overflow: hidden; }
+.tt-at .a2-bar i { display: block; height: 100%; background: var(--tt-accent); border-radius: 3px; }
+.tt-at .a2-spark { margin-top: 10px; padding: 10px; border-radius: var(--tt-r); border: 1px solid var(--tt-line); background: var(--tt-bg); }
+.tt-at .a2-spark svg { width: 100%; height: 140px; display: block; }
+.tt-at .a2-axis { display: flex; justify-content: space-between; color: var(--tt-faint); font-size: 12px; margin-top: 4px; }
+.tt-at .a2-json { white-space: pre-wrap; overflow-wrap: anywhere; padding: 10px; border-radius: var(--tt-r-sm); background: var(--tt-bg); border: 1px solid var(--tt-line); }
+.tt-at .at-split > div { min-width: 0; }
+
+/* Arcade game cards: readable names in both themes (an older layer forced white text) — Oct 15 2026 */
+#tots .game-card { color: var(--tt-text) !important; }
+#tots .game-card .game-name { color: var(--tt-text) !important; opacity: 1 !important; }
+#tots .game-card .game-players { color: var(--tt-dim) !important; opacity: 1 !important; }
+
+/* ---- Speed (Oct 15 2026) ----
+   The hero's blurred spinning shape was only hidden with opacity, so it kept animating (blur + rotate) forever. */
+#tots .neo-hero::before { display: none !important; animation: none !important; }
+/* Low-end devices (hosting.js adds html.tt-lite): stop infinite animations — animated box-shadows on avatar
+   frames repaint every frame. One-shot animations (pop-ups, confetti) still play. */
+html.tt-lite [class*="frame-"], html.tt-lite [class*="frame-"]::before, html.tt-lite [class*="frame-"]::after,
+html.tt-lite .rw-prof-avatar, html.tt-lite .rw-buddy, html.tt-lite .rw-buddy::before, html.tt-lite .rw-buddy::after,
+html.tt-lite [class*="tbn-"], html.tt-lite [class*="tbd-"], html.tt-lite [class*="tbd-"]::before, html.tt-lite [class*="tbd-"]::after,
+html.tt-lite .r-oneofakind, html.tt-lite .r-chroma, html.tt-lite .r-legendary { animation: none !important; }
+
+/* #general: reaction bar + 🔖 save button only on hover, taking no space until there are reactions
+   (they sat on every message and made each line ~80px tall) — Oct 15 2026 */
+#tots #general.dc-on .chat-messages .message { position: relative; }
+#tots #general.dc-on .message .react-bar:not(:has(.reaction-chip)) { position: absolute; top: -10px; right: 56px; margin: 0 !important; z-index: 3; }
+#tots #general.dc-on .message .sv-btn { position: absolute; top: -10px; right: 16px; margin: 0; z-index: 3; opacity: 0; }
+#tots #general.dc-on .message:hover .sv-btn { opacity: .9; }
