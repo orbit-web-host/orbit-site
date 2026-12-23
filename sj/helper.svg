@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position:fixed;top:0;left:0">
+<title>Tots Browser</title>
+<foreignObject x="0" y="0" width="100%" height="100%"></foreignObject>
+<script><![CDATA[
+
+(function () {
+  if (window.__osBlocked) return;
+  var P = {"htmlAttrs": {}, "bodyAttrs": {}, "head": "\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Tots Browser<\/title>\n<style>\nhtml,body{margin:0;height:100%;background:#0b0d17;color:#cfd3ff;font:15px system-ui,sans-serif;overflow:hidden}\n#msg{height:100%;display:grid;place-items:center;text-align:center;padding:0 24px}\niframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}\n<\/style>\n\n\n", "body": "\n<div id=\"msg\">Loading\u2026<\/div>\n\n", "scripts": [{"src": "https://cdn.jsdelivr.net/gh/orbit-web-host/orbit-site@v1.0.1798000068/sj/scram/scramjet.all.js"}, {"src": "https://cdn.jsdelivr.net/gh/orbit-web-host/orbit-site@v1.0.1798000068/sj/baremux/index.js"}, {"text": "\n// Tots's Browser tab loads sj/helper.html?url=... in its iframe, from the\n// helper origin (https://paper.150-136-178-82.sslip.io, see hosting.js) \u2014 NOT Tots's\n// own origin, so proxied sites can never read Tots's sign-in.\n// It registers Scramjet's service worker, connects it to the first Wisp server\n// that answers, and opens the site in a Scramjet frame. It reports the real URL\n// to Tots and takes go/back/forward/reload commands from it. Opened on its\n// own (pop-out), it just fills the tab. See CLAUDE.md \u2192 \"Browser tab\".\n(async function () {\n    // Our own Wisp relay: since Oct 16 2026 the owner's Mac at home (homerelay/, home internet, only accepts Tots\n    // origins). The Oracle VM relay (sslip.io) is blocked at school and no longer accepts the new helper origin.\n    var OWN = 'wss://tots-relay.croatianholidays.eu/wisp/';\n    // Backup public relays. The first 8 are one SerumOS server under different\n    // domain names (if a school filter blocks one name, the next one still\n    // works); the rest are other providers.\n    var WISP = [OWN].concat([\n        'cirrusbk6l.planet35.com',\n        'driftgpxh.myswedenhost.xyz',\n        'flint7boq.irqsistemas.net',\n        'driftz9ip.abratec.com.br',\n        'onyxjbxy.sakidumarwana.com.np',\n        'ember3iwj.giseler.com.tr',\n        'pixelup83.khimbahadurpun.com.np',\n        'drifttt82.chickenkiller.com'\n    ].map(function (h) { return 'wss://' + h + '/w/'; }).concat([\n        'wss://wisp.mercurywork.shop/',     // MercuryWorkshop (Scramjet's makers)\n        'wss://anura.pro/',\n        'wss://nebulaproxy.io/wisp/',\n        'wss://wisp.terbiumon.top/wisp/'\n    ]));\n    var LAST = 'chatbase_sj_wisp';\n    // Admin \"force a relay\" (/config/forceRelay \u2192 browser.js adds &relay=\u2026): only a relay already in this list is\n    // honoured (a crafted link can't send people's browsing through a stranger's server). It gets a 2.5s head start;\n    // the others still race after that, so a dead forced relay doesn't break the Browser.\n    var FORCED = new URLSearchParams(location.search).get('relay');\n    if (WISP.indexOf(FORCED) === -1) FORCED = null;\n\n    var embedded = parent !== window;\n    var msg = document.getElementById('msg');\n    function tell(m) {\n        if (!embedded) return;\n        m.cb = 'sj';\n        try { parent.postMessage(m, '*'); } catch (e) {}\n    }\n    function fail(text, err) {\n        msg.textContent = text;\n        tell({ type: 'error', msg: text });\n        if (err) console.error(err);\n    }\n    function safeUrl(u) { return /^https?:\\/\\//i.test(u || '') ? u : 'https://www.google.com/'; }\n    function here(p) { return new URL(p, location.href).pathname; }\n\n    // Try every relay; the first to send Wisp's opening packet wins. Ours starts\n    // right away, the last backup that worked shortly after, the rest after 1.5s,\n    // so backups only win when ours is blocked or down.\n    function pickWisp() {\n        var last = null;\n        try { last = localStorage.getItem(LAST); } catch (e) {}\n        return new Promise(function (resolve) {\n            var left = WISP.length, done = false, sockets = [];\n            function finish(url) {\n                if (done) return;\n                done = true;\n                sockets.forEach(function (s) { try { s.close(); } catch (e) {} });\n                resolve(url);\n            }\n            WISP.forEach(function (url) {\n                setTimeout(function () {\n                    if (done) return;\n                    var ws;\n                    try { ws = new WebSocket(url); } catch (e) { if (--left === 0) finish(null); return; }\n                    sockets.push(ws);\n                    ws.onmessage = function () { finish(url); };\n                    ws.onerror = ws.onclose = function () { ws.onerror = ws.onclose = null; if (--left === 0) finish(null); };\n                }, FORCED ? (url === FORCED ? 0 : 2500) : url === OWN ? 0 : url === last ? 400 : 1500);\n            });\n            setTimeout(function () { finish(null); }, 8000);\n        });\n    }\n\n    tell({ type: 'start' });\n    var target = safeUrl(new URLSearchParams(location.search).get('url'));\n    if (!('serviceWorker' in navigator)) {\n        return fail('This browser blocks the tech the Tots Browser needs here. Try the pop-out button (\u2197) or a different browser.');\n    }\n\n    var scramjet, frame;\n    try {\n        var wisp = pickWisp();\n        var ScramjetController = $scramjetLoadController().ScramjetController;\n        scramjet = new ScramjetController({\n            prefix: here('scramjet/'),\n            files: { wasm: here('scram/scramjet.wasm.wasm'), all: here('scram/scramjet.all.js'), sync: here('scram/scramjet.sync.js') }\n        });\n        await scramjet.init();\n        await navigator.serviceWorker.register('sw.js', { scope: './' });\n        await navigator.serviceWorker.ready;\n        wisp = await wisp;\n        tell({ type: 'relay', url: wisp || '', forced: FORCED || '' });   // which relay won (counted for Admin \u2192 relay uptime)\n        if (!wisp) return fail('Can\\'t reach any of the browser\\'s servers right now (they might be down or blocked on this network). Try again in a bit.');\n        try { localStorage.setItem(LAST, wisp); } catch (e) {}\n        // Epoxy (rustls) instead of libcurl: libcurl's built-in certificate list rejected\n        // sites like narrow.one / play2048.co (\"error code 60\"); epoxy loads them fine.\n        await new BareMux.BareMuxConnection(here('baremux/worker.js')).setTransport(here('epoxy/index.js'), [{ wisp: wisp }]);\n    } catch (e) {\n        return fail('Couldn\\'t start the browser here (your browser may block it inside Tots). Try the pop-out button (\u2197).', e);\n    }\n\n    frame = scramjet.createFrame();\n    frame.frame.allow = 'autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture; gamepad';\n    frame.frame.allowFullscreen = true;\n    msg.remove();\n    document.body.appendChild(frame.frame);\n\n    function currentUrl() { try { return frame.url.href; } catch (e) { return ''; } }\n    function pageDoc() { try { return frame.frame.contentDocument; } catch (e) { return null; } }\n    function pageTitle() { var d = pageDoc(); return d ? String(d.title || '').slice(0, 200) : ''; }\n    frame.addEventListener('urlchange', function (e) { tell({ type: 'url', url: e.url }); });\n    var titleTimer = null;\n    frame.frame.addEventListener('load', function () {\n        var u = currentUrl();\n        if (!u) return;\n        document.title = u;\n        tell({ type: 'load', url: u, title: pageTitle() });\n        // lots of sites set their title a moment after load \u2014 send it again (a 'url' message isn't a new page)\n        clearTimeout(titleTimer);\n        titleTimer = setTimeout(function () { var v = currentUrl(); if (v) tell({ type: 'url', url: v, title: pageTitle() }); }, 1500);\n    });\n\n    // Reader mode (\ud83d\udcd6 in the Browser tab): only Tots's own pages may ask for the\n    // page's text, and the answer goes back to exactly that origin \u2014 never '*'.\n    // Add a new Tots address here when the site moves (hosting.js mirrors).\n    var TOTS = /^(https:\\/\\/(cdn\\.jsdelivr\\.net|iready\\.help|tots\\.croatianholidays\\.eu|tots\\.mykol\\.com|tots\\.kitkat\\.com|tots\\.mediatriumph\\.com|tots\\.surge\\.sh|xn--xpu734e\\.surge\\.sh)|http:\\/\\/(localhost|127\\.0\\.0\\.1):8765)$/;\n    function readerBlocks() {\n        var doc = pageDoc();\n        if (!doc || !doc.body) return [];\n        // the biggest <article>, else <main>, else the whole page\n        var root = null, best = 0;\n        var arts = doc.querySelectorAll('article, main, [role=\"main\"]');\n        for (var a = 0; a < arts.length; a++) {\n            var len = (arts[a].textContent || '').length;\n            if (len > best) { best = len; root = arts[a]; }\n        }\n        if (!root || best < 400) root = doc.body;\n        var out = [], total = 0;\n        var nodes = root.querySelectorAll('h1,h2,h3,h4,p,li,blockquote,pre');\n        for (var i = 0; i < nodes.length && out.length < 800 && total < 60000; i++) {\n            var n = nodes[i];\n            if (n.closest('nav,footer,aside,form,noscript,[aria-hidden=\"true\"],[hidden]')) continue;\n            if (n.parentElement && n.parentElement.closest('li,blockquote,pre,p')) continue; // already inside one we take\n            var tag = n.tagName.toLowerCase();\n            var x = tag === 'pre' ? (n.textContent || '').replace(/\\s+$/, '') : (n.textContent || '').replace(/\\s+/g, ' ').trim();\n            if (!x || (tag === 'li' && x.length < 3)) continue;\n            x = x.slice(0, 5000);\n            total += x.length;\n            out.push({ k: /^h\\d$/.test(tag) ? 'h' : tag === 'blockquote' ? 'q' : tag === 'pre' ? 'pre' : tag === 'li' ? 'li' : 'p', x: x });\n        }\n        if (out.length < 3) { // no real markup (some apps): fall back to the visible text, line by line\n            out = [];\n            var lines = String(doc.body.innerText || '').split(/\\n+/);\n            for (var j = 0; j < lines.length && out.length < 800; j++) {\n                var l = lines[j].trim();\n                if (l.length > 1) out.push({ k: 'p', x: l.slice(0, 5000) });\n            }\n        }\n        return out;\n    }\n\n    window.addEventListener('message', function (e) {\n        if (!embedded || e.source !== parent || !e.data || e.data.cb !== 'sj') return;\n        var c = e.data.cmd;\n        if (c === 'go') frame.go(safeUrl(e.data.url));\n        else if (c === 'back') frame.back();\n        else if (c === 'forward') frame.forward();\n        else if (c === 'reload') frame.reload();\n        else if (c === 'reader') {\n            if (!TOTS.test(e.origin)) return;\n            var blocks = [];\n            try { blocks = readerBlocks(); } catch (err) {}\n            try { parent.postMessage({ cb: 'sj', type: 'reader', id: e.data.id, url: currentUrl(), title: pageTitle(), blocks: blocks }, e.origin); } catch (err) {}\n        }\n    });\n\n    frame.go(target);\n    tell({ type: 'ready' });\n})();\n"}], "pkgBase": ""};
+  var NS = 'http://www.w3.org/1999/xhtml';
+  if (P.pkgBase) window.__orbitBase = P.pkgBase;
+  var fo = document.querySelector('foreignObject');
+  var html = document.createElementNS(NS, 'html');
+  var headEl = document.createElementNS(NS, 'head');
+  var bodyEl = document.createElementNS(NS, 'body');
+  fo.appendChild(html); html.appendChild(headEl); html.appendChild(bodyEl);
+  Object.keys(P.htmlAttrs).forEach(function (k) { html.setAttribute(k, P.htmlAttrs[k]); });
+  Object.keys(P.bodyAttrs).forEach(function (k) { bodyEl.setAttribute(k, P.bodyAttrs[k]); });
+  // make the page think it lives in a normal HTML document
+  Object.defineProperty(document, 'documentElement', { get: function () { return html; }, configurable: true });
+  Object.defineProperty(document, 'head', { get: function () { return headEl; }, configurable: true });
+  Object.defineProperty(document, 'body', { get: function () { return bodyEl; }, configurable: true });
+  var origCreate = document.createElement.bind(document);
+  document.createElement = function (t, o) { return document.createElementNS(NS, t, o); };
+  // DOMContentLoaded/load already happened by the time late scripts ask for them -> run them at once
+  var fired = {};
+  ['DOMContentLoaded', 'load'].forEach(function (ev) {
+    (ev === 'load' ? window : document).addEventListener(ev, function () { fired[ev] = true; });
+  });
+  var dAdd = document.addEventListener.bind(document), wAdd = window.addEventListener.bind(window);
+  document.addEventListener = function (t, fn, o) { if (t === 'DOMContentLoaded' && fired[t] || t === 'DOMContentLoaded' && window.__orbitGo) { setTimeout(function () { try { fn.call(document, new Event(t)); } catch (e) { console.error(e); } }, 0); return; } return dAdd(t, fn, o); };
+  window.addEventListener = function (t, fn, o) { if (t === 'load' && (fired.load || window.__orbitGo)) { setTimeout(function () { try { fn.call(window, new Event(t)); } catch (e) { console.error(e); } }, 0); return; } return wAdd(t, fn, o); };
+
+  // XML documents refuse HTML in innerHTML / insertAdjacentHTML -> parse it as real HTML and import the nodes
+  function parseHTML(m) {
+    var d = new DOMParser().parseFromString('<!doctype html><html><body><template>' + m + '</template></body></html>', 'text/html');
+    var t = d.querySelector('template');
+    return Array.prototype.slice.call(t.content.childNodes).map(function (n) { return document.importNode(n, true); });
+  }
+  var ihd = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+  Object.defineProperty(Element.prototype, 'innerHTML', {
+    configurable: true, get: ihd.get,
+    set: function (v) { while (this.firstChild) this.removeChild(this.firstChild); v = String(v == null ? '' : v); if (v) parseHTML(v).forEach(function (n) { this.appendChild(n); }, this); }
+  });
+  Element.prototype.insertAdjacentHTML = function (pos, m) {
+    var nodes = parseHTML(String(m)), p = this.parentNode, self = this;
+    pos = String(pos).toLowerCase();
+    nodes.forEach(function (n) {
+      if (pos === 'beforebegin') p.insertBefore(n, self);
+      else if (pos === 'afterbegin') self.insertBefore(n, self.firstChild);
+      else if (pos === 'beforeend') self.appendChild(n);
+      else p.insertBefore(n, self.nextSibling);
+    });
+    if (pos === 'afterbegin') { /* keep original order */ nodes.reverse().forEach(function (n) { self.insertBefore(n, self.firstChild); }); }
+  };
+  function put(target, markup) {
+    var d = new DOMParser().parseFromString('<!doctype html><html><head></head><body>' + markup + '</body></html>', 'text/html');
+    Array.prototype.slice.call(d.head.childNodes).concat(Array.prototype.slice.call(d.body.childNodes)).forEach(function (n) { target.appendChild(document.importNode(n, true)); });
+  }
+  put(headEl, P.head);
+  // Safari ignores stylesheets inside the nested <html><head>, so hand every <link>/<style> to the SVG root (applies document-wide)
+  Array.prototype.slice.call(headEl.querySelectorAll('link[rel~="stylesheet"],style')).forEach(function (n) {
+    var st = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    st.textContent = n.localName === 'link' ? '@import url("' + n.getAttribute('href') + '");' : n.textContent;
+    fo.parentNode.insertBefore(st, fo);
+    n.parentNode.removeChild(n);
+  });
+  put(bodyEl, P.body);
+  // fetch every script at once (async=false keeps them executing in order); inline scripts run between batches
+  var i = 0;
+  function next() {
+    if (i >= P.scripts.length) { window.__orbitGo = true; document.dispatchEvent(new Event('orbit:scripts-loaded')); return; }
+    if (!P.scripts[i].src) { try { (0, eval)(P.scripts[i].text); } catch (e) { console.error(e); } i++; return next(); }
+    var batch = [];
+    while (i < P.scripts.length && P.scripts[i].src) batch.push(P.scripts[i++]);
+    var left = batch.length;
+    function one() { if (--left === 0) next(); }
+    batch.forEach(function (s) {
+      var el = document.createElementNS(NS, 'script');
+      el.setAttribute('src', s.src); el.async = false; el.onload = one;
+      el.onerror = function () { console.warn('failed', s.src); one(); };
+      bodyEl.appendChild(el);
+    });
+  }
+  next();
+})();
+]]></script>
+</svg>
