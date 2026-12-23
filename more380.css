@@ -1,0 +1,33 @@
+/* Orbit — economy/cosmetics/social/utility pack styles (more380.css) */
+html#tots .m3-nfx-glitch{animation:m3gl 1.6s infinite steps(2);text-shadow:1px 0 #f0f,-1px 0 #0ff}
+@keyframes m3gl{0%,90%{transform:none}92%{transform:translate(2px,-1px)}96%{transform:translate(-2px,1px)}}
+html#tots .m3-nfx-neon{color:#fff!important;text-shadow:0 0 4px #fff,0 0 10px #22d3ee,0 0 20px #22d3ee}
+html#tots .m3-nfx-type{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;border-right:2px solid currentColor;animation:m3ty 3s steps(14) infinite alternate;max-width:16ch}
+@keyframes m3ty{from{max-width:0}to{max-width:16ch}}
+html#tots .m3-nfx-wave{display:inline-block;animation:m3wv 1.4s ease-in-out infinite}
+@keyframes m3wv{50%{transform:translateY(-3px)}}
+html#tots .m3-nfx-fire{background:linear-gradient(0deg,#ff3d00,#ffd600);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:0 0 8px rgba(255,100,0,.5)}
+html#tots .message.m3-bub-round .message-content{border-radius:22px!important}
+html#tots .message.m3-bub-sharp .message-content{border-radius:2px!important}
+html#tots .message.m3-bub-tail .message-content{border-radius:14px 14px 14px 2px!important}
+html#tots .message.m3-bub-cloud .message-content{border-radius:30px 30px 30px 8px!important;box-shadow:0 0 0 2px rgba(255,255,255,.12) inset}
+html#tots .m3-code{word-break:break-all;font-family:monospace;font-size:12px;user-select:all}
+html#tots .m3-bd{flex-wrap:wrap;gap:6px}
+html#tots .m3-log{margin-top:8px;font-size:13px;display:grid;gap:2px;max-height:200px;overflow:auto}
+html#tots .m3-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:8px}
+html#tots .m3-bg{text-align:center;padding:8px 4px;border-radius:12px;background:rgba(127,127,127,.12);opacity:.35;filter:grayscale(1)}
+html#tots .m3-bg.on{opacity:1;filter:none}html#tots .m3-bg span{font-size:26px;display:block}html#tots .m3-bg small{font-size:10px}
+html#tots .m3-try{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+html#tots .m3-tr{padding:8px;border-radius:12px;background:rgba(127,127,127,.12)}html#tots .m3-tp{min-height:44px;display:flex;align-items:center}
+html#tots .m3-chip{font-size:11px;padding:1px 6px;border-radius:8px;background:rgba(127,127,127,.25)}
+html#tots .m3-av{width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+html#tots .m3-bub{padding:6px 10px;border-radius:12px;background:rgba(127,127,127,.2)}
+/* social + utility */
+html#tots .m3-grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+html#tots .m3-card{padding:8px;border-radius:12px;background:rgba(127,127,127,.12)}
+html#tots .m3-card img{width:100%;border-radius:8px;display:block}
+html#tots .m3-opt{display:block;width:100%;text-align:left;margin:4px 0}
+html#tots .m3-opt.ok{outline:2px solid #4ade80}html#tots .m3-opt.bad{outline:2px solid #f87171}
+html#tots .m3-bar2{height:8px;border-radius:4px;background:rgba(127,127,127,.2);overflow:hidden}html#tots .m3-bar2>i{display:block;height:100%;background:#60a5fa}
+html#tots .m3-duo{margin-left:6px;font-size:12px}
+html#tots .m3-cv{max-width:100%;border-radius:8px;background:#111}
