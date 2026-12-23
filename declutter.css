@@ -1,0 +1,9 @@
+/* declutter.css — visitor side kept minimal (Achroma style). Nothing is deleted: extras sit behind "More" toggles. */
+/* Home: only hero (clock+search), shortcut tiles (Jump In) and friends online until "More tiles" is opened */
+html#tots:not(.dc-home-more) .neo-home > :not(.neo-hero):not(.neo-friends):not(.neo-jump):not(.dc-moreRow) { display: none !important; }
+html#tots .dc-moreRow { grid-column: 1 / -1; display: flex; justify-content: center; padding: 6px 0 2px; }
+html#tots .dc-moreBtn, html#tots .dc-setMore { cursor: pointer; border: 1px solid var(--tt-line, rgba(255,255,255,.14)); background: transparent; color: var(--tt-dim, inherit); border-radius: 999px; padding: 8px 18px; font: inherit; font-size: 13px; }
+html#tots .dc-moreBtn:hover, html#tots .dc-setMore:hover { background: var(--tt-hover, rgba(255,255,255,.08)); }
+/* Settings: rarely used pages tucked behind "More settings" in the left list */
+html#tots:not(.dc-set-more) #neoSetNav button.dc-hide:not(.active) { display: none !important; }
+html#tots .dc-setMore { display: block; margin: 8px 12px; }

@@ -1,0 +1,6 @@
+#tots #admin #lgAwVotes .xt-note,#tots #admin #lgCats .xt-note,#tots #admin #lgHofList .xt-note,#tots #admin #lgbDefs .xt-note{display:block;margin:6px 0}
+#tots #admin .lg-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;margin-top:8px}
+#tots #admin .lg-stat{display:flex;gap:6px;align-items:center;font-size:13px}
+#tots #admin #lgbOut{margin:6px 0;line-height:1.5;overflow-wrap:anywhere}
+#tots #admin #lgHofList .ad-row,#tots #admin #lgAwVotes .ad-row{flex-wrap:wrap}
+@media (max-width:600px){#tots #admin #lgAwYear{max-width:none}}
