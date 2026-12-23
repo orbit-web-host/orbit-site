@@ -1,0 +1,23 @@
+html.dc-locked body{overflow:hidden!important}
+html.dc-locked body>*:not(#dcLock){pointer-events:none!important;user-select:none!important}
+#dcLock{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(ellipse at center,#4a0000 0%,#1a0000 55%,#000 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden;animation:dcflash 1s steps(2) infinite}
+@keyframes dcflash{0%{box-shadow:inset 0 0 160px 40px rgba(255,0,0,.75)}50%{box-shadow:inset 0 0 60px 10px rgba(255,0,0,.25)}100%{box-shadow:inset 0 0 160px 40px rgba(255,0,0,.75)}}
+#dcLock .dc-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,0,0,.07) 0 2px,transparent 2px 5px);animation:dcscan 4s linear infinite;pointer-events:none}
+@keyframes dcscan{to{background-position:0 100px}}
+#dcLock .dc-corner{position:absolute;width:70px;height:70px;border:3px solid #ff2b2b;animation:dcpulse .8s ease-in-out infinite alternate}
+#dcLock .tl{top:18px;left:18px;border-right:0;border-bottom:0}#dcLock .tr{top:18px;right:18px;border-left:0;border-bottom:0}#dcLock .bl{bottom:18px;left:18px;border-right:0;border-top:0}#dcLock .br{bottom:18px;right:18px;border-left:0;border-top:0}
+@keyframes dcpulse{to{opacity:.25}}
+#dcLock .dc-box{position:relative;text-align:center;padding:30px 24px;max-width:92vw}
+#dcLock .dc-warn{color:#ff3b3b;letter-spacing:.25em;font-size:clamp(14px,2.4vw,22px);animation:dcpulse .6s ease-in-out infinite alternate}
+#dcLock h1{font-size:clamp(38px,10vw,120px);margin:10px 0;color:#ff2b2b;text-shadow:0 0 30px #f00,0 0 70px #f00;letter-spacing:.06em;animation:dcshake .25s infinite}
+@keyframes dcshake{0%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}100%{transform:translate(0,0)}}
+#dcLock p{font-size:clamp(14px,2.4vw,22px);opacity:.9;line-height:1.6}
+#dcLock .dc-light{position:absolute;top:-30px;width:70px;height:70px;border-radius:50%;background:#f00;filter:blur(6px);animation:dcspin .5s linear infinite alternate}
+#dcLock .dc-light.l{left:8%}#dcLock .dc-light.r{right:8%;animation-delay:.25s}
+@keyframes dcspin{from{opacity:1;transform:scale(1.4)}to{opacity:.15;transform:scale(.7)}}
+#dcLock .dc-ticker{margin:26px -24px 0;overflow:hidden;white-space:nowrap;border-top:2px solid #f00;border-bottom:2px solid #f00;background:#300;color:#ff6a6a;padding:6px 0}
+#dcLock .dc-ticker span{display:inline-block;animation:dctick 14s linear infinite}@keyframes dctick{to{transform:translateX(-50%)}}
+#dcMute{pointer-events:auto!important;margin-top:20px;background:#200;border:1px solid #f33;color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
+#dcStrip{position:fixed;top:0;left:0;right:0;z-index:2147482000;background:#b00;color:#fff;text-align:center;font:600 13px system-ui;padding:6px;animation:dcflash 1.4s steps(2) infinite}
+
+#dcExit{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:2147483600;pointer-events:auto!important;background:#fff;color:#900;border:0;border-radius:999px;padding:8px 16px;font:700 13px system-ui;cursor:pointer}

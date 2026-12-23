@@ -1,0 +1,8 @@
+/* Orbit — 🎁 Gift Coins (coingift.js). Reuses .sc-modal/.sc-box/.clan-btn. */
+.cg-give { display: block; margin: 8px auto; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 6px 16px; border-radius: 999px; border: none; color: #2a1a00; background: linear-gradient(135deg,#ffd166,#ffb347); }
+.cg-give:active { transform: scale(.95); }
+.cg-inbox { background: linear-gradient(135deg,#ffd166,#ff8c43) !important; color: #2a1405 !important; }
+.cg-box { max-width: 420px; }
+.cg-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.cg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,209,102,.1); border: 1px solid rgba(255,209,102,.25); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.cg-item b { color: #ffd166; }
