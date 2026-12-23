@@ -1,0 +1,324 @@
+#Orbit MEGA Feature List (Dec 22 2026)
+Skipped: AI, Study hub, and anything already built in Rounds 1-2 / Packs 1-10. Admin features live only on the Admin page.
+
+##USER: Chat & messaging
+1. Message translation button using a free dictionary API (no AI)
+2. Reply-in-thread side panel
+3. Scheduled "send later" for rooms (DMs already have it)
+4. Edit history: tap "(edited)" to see old versions
+5. Per-message "copy link" that jumps to and highlights the message
+6. Room pinned-messages drawer with count badge
+7. Mention groups like @squad that ping a custom list
+8. Quote-reply showing the quoted text inline
+9. Message reminders: "remind me about this in 1h"
+10. Giant-emoji mode for 1-3 emoji-only messages
+11. Custom emoji packs people upload for coins
+12. Sticker maker: crop a picture into your own sticker
+13. GIF favorites tab
+14. Text-to-speech on a message (browser voice)
+15. Message heatmap of busiest rooms right now
+16. "Jump to first unread" divider line
+17. Typing-speed rainbow effect for fast typers
+18. Channel topics: one-line description per room
+19. Poll templates + ranked-choice polls
+20. "Hot take" button: instant yes/no poll from a message
+21. Auto link previews (title + thumbnail) for allowed sites
+22. Code-block syntax highlighting
+23. Slow-reveal spoiler images
+24. Doodle pad: sketch and send
+25. Message bounce reactions (shake, confetti, fire)
+26. Per-room notification sound picker
+27. Silent-send (/silent) with no ping
+28. Voice message speed 1x / 1.5x / 2x
+29. Voice message waveform previews
+30. Anonymous "ask me anything" box on profiles
+
+##USER: Social & friends
+31. Friend lists: Squad, Class, Gaming
+32. Best-friend streaks (DM daily to grow a fire)
+33. Friend birthdays calendar with a heads-up notification
+34. "Nudge" a friend who's been quiet
+35. Mutual-friends list on profiles
+36. Profile guestbook for friend notes
+37. Compliment-of-the-day random nice message
+38. "Hype" button on profiles (public count, small coin reward)
+39. "Duo" badge for two friends who play a lot together
+40. Block list manager page
+41. Status presets: Gaming, Eating, AFK, Listening
+42. Rich status with timer ("back in 10 min")
+43. Friend activity timeline ("Sam beat your 2048 score")
+44. Shared friend playlists
+45. Friend-of-friend "introduce me" requests
+46. Name-change history on your own profile
+47. Profile visitor "hi" wave
+48. Close-friends list that gets your stories
+49. Group-chat polls and shared to-dos
+50. "Who's online by hour" mini chart per friend
+
+##USER: Games & arcade
+51. Global leaderboards: daily / weekly / all-time
+52. Challenge links: "beat my 2048 score"
+53. Tournament brackets (admin-run signups, auto-bracket)
+54. Co-op mini-games for 2-4 players
+55. Chess PvP in Duels
+56. Battleship PvP
+57. Uno-style card game with real-time rooms
+58. Pictionary variants (telephone drawing chain)
+59. Word-chain game
+60. Emoji charades
+61. Flappy-style one-button game (built in-house)
+62. Tower stacker
+63. Daily puzzle bundle: Daily Word + mini crossword + number puzzle
+64. Per-game achievements ("10 wins in a row")
+65. Game mastery levels with progress ring
+66. Shared high-score ghost replays
+67. Gamepad support
+68. Per-game playtime wrapped
+69. Random-game roulette
+70. Game collections: Quick 5-min, Co-op, Racing
+71. Spectate mode for Duels and Gomoku
+72. Rematch button with auto-invite
+73. Friend-only game rooms with passwords
+74. Seasonal game events with double rewards
+75. Idle clicker with prestige, saved to your account
+
+##USER: Economy & cosmetics
+76. Trading: swap buddies/items between two friends, both confirm
+77. Player marketplace with a coin fee
+78. Daily shop rotation (6 random items + countdown)
+79. Shop wishlist + notification when an item goes on sale
+80. Gift items to friends with a note
+81. Coin savings interest with daily cap
+82. Piggy-bank goals
+83. Achievement showcase wall
+84. Profile frames earned from ranks
+85. Animated name effects (glitch, neon, typewriter)
+86. Chat bubble tails and shapes
+87. Custom profile sounds
+88. Collection book with % complete
+89. Duplicate-buddy fusion (3 commons -> 1 uncommon)
+90. Buddy battles: simple stat auto-battler
+91. Buddy feeding and levels
+92. Weekly challenge chests
+93. Loyalty tiers Bronze -> Diamond
+94. Referral system: both get coins
+95. Coin charity pot that unlocks a site-wide perk
+96. Try-on previews before buying
+97. Limited-run numbered items ("#14 of 100")
+98. Seasonal battle pass (free track + Turbo track)
+99. Coin streak multipliers
+100. Daily spin wheel with pity-timer
+
+##USER: Home, nav & personalization
+101. Widget home: drag and resize tiles freely
+102. Home theme presets that save and share as codes
+103. Theme builder with live preview + shareable codes
+104. Custom wallpapers from uploads (blur/dim sliders)
+105. Font picker (6 safe fonts)
+106. Animated profile backgrounds
+107. Multiple home layouts (School, Gaming, Chill) with quick switch
+108. Quick-launch dock with 5 favorite pages
+109. Command palette actions ("toggle theme", "open last game")
+110. Daily "what's new for you" tile
+111. 5-day weather outlook
+112. Sports scores tile
+113. Countdown to next birthday / break
+114. Private mood check-in tile with weekly graph
+115. Habit tracker tile
+116. Sticky notes on Home
+117. Clock variants: analog, binary, word clock
+118. Focus-music shortcut tile
+119. Random fact tile
+120. Color-blind-friendly palettes
+121. Dyslexia-friendly font toggle
+122. Master reduced-motion switch
+123. High-contrast mode that sticks
+124. Keyboard-only navigation helper
+125. Per-hub custom icons
+
+##USER: Media & music
+126. Collaborative playlists
+127. "Now playing" status on your profile
+128. Equalizer presets
+129. Crossfade between songs
+130. Lyrics karaoke highlight
+131. Album-art color theme
+132. Listening stats wrapped
+133. Song requests in a shared room
+134. Radio stations (curated 24/7 queues)
+135. Movie night scheduler with RSVP
+136. Watch-party chat sidebar with synced reactions
+137. Ratings and mini-reviews for movies/anime
+138. Watchlist sharing
+139. Anime episode tracker with "next up"
+140. Picture-in-picture mini player
+
+##USER: Utility & fun extras
+141. Community polls feed
+142. Photo-of-the-day contest
+143. Meme templates library
+144. Weekly caption contest
+145. Trivia categories you pick, with streaks
+146. Daily "Would you rather"
+147. Fortune-cookie daily message
+148. Virtual pet with daily care and levels
+149. Collaborative story (one sentence each)
+150. Rhyme battle room
+151. Joke of the day with thumbs up/down
+152. Public bulletin board for events and clubs
+153. Lost-and-found board
+154. Club pages: members, announcements, events calendar
+155. Spirit-week house/grade competitions
+156. Yearbook superlatives voting
+157. Time capsule messages that unlock in 6 months
+158. Fun quiz maker (no study tie-in)
+159. Rock-paper-scissors tournaments
+160. Emoji-only chat day with a reward
+
+##USER: Platform & quality of life
+161. PWA install button + offline shell
+162. Opt-in browser push notifications
+163. Data saver mode for slow school Wi-Fi
+164. "Reconnecting..." banner with auto-retry
+165. Multi-tab sync of read badges
+166. Account export ("download my data")
+167. Login history for your own account
+168. Nudge to set a recovery email
+169. Profile completeness bar
+170. First-week quest chain for new members
+171. Replayable interactive tour
+172. Search everywhere (messages, people, items, games)
+173. Recently closed tabs + undo
+174. Phone swipe gestures (swipe a message to reply)
+175. Haptic taps
+176. More language packs (French, German)
+177. Time-zone aware timestamps + "their local time"
+178. Do-not-disturb schedules (10 PM - 7 AM)
+179. Per-friend notification rules
+180. "Report a problem" button with auto diagnostics
+
+#ADMIN FEATURES (Admin page only)
+
+##Moderation & safety
+181. Case files bundling reports, messages, strikes per user
+182. Appeal review queue with side-by-side evidence
+183. Mod notes with @mention
+184. Ban templates (preset reasons, durations, messages)
+185. Escalation ladder editor
+186. Shadow-timeout (chat allowed, delivery slowed)
+187. Keyword watchlist (alert, don't block)
+188. Link allow/deny list manager
+189. Image-hash blocklist
+190. New-account sandbox for first 24h
+191. Raid detector (joins/messages spike alert)
+192. Auto slow-mode on spikes, lifts itself
+193. Mod shift scheduler
+194. Mod performance stats
+195. Message quarantine for approval before showing
+196. Undo-everything-by-user (last hour)
+197. Cross-account correlation view
+198. Report triage by severity
+199. Canned replies to reporters
+200. Panic-room freeze with message snapshot
+
+##Analytics & insights
+201. Real-time dashboard wall + TV mode
+202. Custom report builder + export
+203. Cohort retention by signup week
+204. Funnel per feature (viewed -> tried -> returned)
+205. Click heatmap per page
+206. Slow-page report (p50 / p95 by tab)
+207. Error trends grouped by message
+208. Device/browser/OS breakdown over time
+209. A/B significance calculator
+210. Churn-risk list
+211. Power-user list (top 20)
+212. Growth goals with projected date
+213. Weekly auto-report email digest
+214. Anomaly alerts ("DAU 40% below normal")
+215. Coin-flow Sankey (sources vs sinks)
+216. Item popularity + sell-through
+217. Per-room health score
+218. Game fun-score (play time, replays, likes)
+219. Search no-results report
+220. Compare two date ranges side by side
+
+##Economy control
+221. Inflation dashboard + suggested coin multiplier
+222. Price experiment tool (test on 10% of users)
+223. Sale scheduler (recurring weekend discount)
+224. Bundle builder
+225. Refund tool with reason log
+226. Item drop calendar
+227. Economy simulator (preview before applying)
+228. Coin sink creator (limited expensive flex items)
+229. Gift-code generator (caps + expiry)
+230. Mass compensation tool with preview + confirm
+231. Suspicious-transaction detector
+232. Marketplace fee/limits editor
+233. Daily-reward table editor
+234. Season-pass tier editor with preview
+235. Per-user economy audit trail
+
+##Events & engagement
+236. Event builder with template library
+237. Year-long event calendar
+238. Auto-run event chains (Fri raffle, Sat boss, Sun trivia)
+239. Community milestone goals with auto-celebration
+240. Seasonal theme switcher (scheduled site-wide skins)
+241. Holiday auto-pack by date
+242. Contest manager (submissions, voting, winners)
+243. Giveaway fairness proof (public seed + draw log)
+244. Quest builder with chained quests
+245. Achievement builder with trigger rules
+246. Tournament runner (bracket, scoring, prizes)
+247. Live event "director" console
+248. Welcome-back bonus after 14+ days away
+249. Birthday perks editor
+250. Surprise-and-delight random gifts to active users
+
+##Site control & ops
+251. Staged rollouts 10% -> 50% -> 100%
+252. Kill-switch board: every feature on/off in one list
+253. Config diff viewer
+254. Scheduled config changes ("on Friday 3 PM")
+255. Maintenance message composer + countdown
+256. Status-page editor with incident updates
+257. Admin action replay
+258. Macro sharing among admins
+259. Runbooks ("site is slow", "domain blocked")
+260. Domain-health monitor with block alerts
+261. One-click "move everyone" wizard with pre-flight checklist
+262. Backup browser + restore a single node
+263. Rules-change history
+264. Per-admin permission presets
+265. Admin activity audit with CSV export
+266. Session manager (revoke admin sessions)
+267. Admin chat with threads + file drop
+268. Admin task board (assign, due date, done)
+269. Release notes composer feeding What's New
+270. Unified feedback inbox (ideas, bugs, reports)
+
+##People management
+271. User segments builder with saved filters + bulk actions
+272. VIP / ambassador program
+273. Trial moderators (temporary, auto-expire)
+274. Member notes timeline
+275. Account merge/rename assistant
+276. Inactive-account cleanup preview
+277. Bulk badge grants from a CSV
+278. Read-only "impersonate view"
+279. Onboarding funnel editor with analytics
+280. Welcome-DM template with variables like {name}
+
+#TOP 10 PICKS
+1. Trading + marketplace (76-77)
+2. Global leaderboards + challenge links (51-52)
+3. Club pages (154)
+4. Virtual pet (148)
+5. Best-friend streaks (32)
+6. Staged rollouts + kill-switch board (251-252)
+7. Raid detector + auto slow-mode (191-192)
+8. Event builder + chains (236, 238)
+9. Collaborative playlists (126)
+10. Theme builder with share codes (103)

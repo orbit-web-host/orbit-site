@@ -1,0 +1,51 @@
+/* Orbit — Moderation + People pack round 2 (r2mod*.js). Prefix r2m. Uses the --tt-* tokens (dark + light). */
+.r2m .ad-row { flex-wrap: wrap; gap: 8px; }
+.r2m-who { max-width: 220px; }
+.r2m-sel { width: auto; }
+.r2m-num { width: 80px; }
+.r2m-ta { width: 100%; min-height: 110px; resize: vertical; font: inherit; }
+.r2m-checks label { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--tt-line); border-radius: 999px; cursor: pointer; }
+.r2m-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; max-height: 420px; overflow: auto; }
+.r2m-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid var(--tt-line); border-radius: var(--tt-r-sm, 8px); background: var(--tt-raised); color: var(--tt-text); }
+.r2m-row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.r2m-wrap { flex-wrap: wrap; }
+.r2m-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.r2m-tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--tt-bad) 18%, transparent); color: var(--tt-bad); }
+.r2m-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.r2m-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: var(--tt-hover); color: var(--tt-text); font-size: 12px; margin: 2px; }
+.r2m-chip button { background: none; border: 0; color: var(--tt-dim); cursor: pointer; padding: 0 2px; }
+.r2m-mini { padding: 2px 8px !important; font-size: 12px !important; }
+.r2m-qimg { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; }
+.r2m-inv { line-height: 1.6; }
+.r2m-h { margin: 10px 0 4px; font-size: 13px; color: var(--tt-dim); }
+.r2m-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 8px 0; }
+.r2m-bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; height: 120px; align-items: end; margin-top: 8px; }
+.r2m-bars > div { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; }
+.r2m-bars i { display: block; min-height: 2px; background: var(--tt-accent); border-radius: 4px 4px 0 0; }
+.r2m-bars small { font-size: 10px; color: var(--tt-faint); margin-top: 2px; }
+
+/* labels (admins only) — Directory, User lookup, hover cards */
+.r2m-labs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; vertical-align: middle; }
+.r2m-lab { --c: #888888; display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; color: var(--c); border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.r2m-grade { --c: var(--tt-dim); }
+
+/* context viewer pop-up */
+.r2m-pop { position: fixed; inset: 0; z-index: 99970; background: var(--tt-scrim, rgba(0,0,0,.5)); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.r2m-pop[hidden] { display: none; }
+.r2m-pop-in { width: min(640px, 100%); max-height: 85vh; display: flex; flex-direction: column; background: var(--tt-surface); color: var(--tt-text); border: 1px solid var(--tt-line); border-radius: var(--tt-r-lg, 14px); box-shadow: var(--tt-shadow-lg); }
+.r2m-pop-h { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--tt-line); }
+.r2m-pop-b { overflow: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; }
+.r2m-ctx { padding: 6px 8px; border-radius: 8px; overflow-wrap: anywhere; }
+.r2m-ctx small { color: var(--tt-faint); }
+.r2m-ctx.on { background: var(--tt-accent-soft, var(--tt-hover)); outline: 1px solid var(--tt-accent); }
+.r2m-note { margin-top: 4px; font-size: 12px; color: var(--tt-warn); }
+
+/* 🗒️ on a chat message — only admin tabs ever add it */
+.message:has(> .r2m-badge) { position: relative; }
+.r2m-badge { position: absolute; top: 2px; right: 4px; font-size: 13px; cursor: help; opacity: .85; }
+
+@media (max-width: 900px) {
+    .r2m-who, .r2m .ad-input { max-width: 100%; flex: 1 1 140px; }
+    .r2m-row { flex-wrap: wrap; }
+    .r2m-pop-in { max-height: 92vh; }
+}

@@ -1,0 +1,111 @@
+/* Orbit — 🏢 Enterprise admin pack (r2ent-*.js) + profile extras (r2profile.js). Uses --tt-* tokens. */
+
+.r2e .r2e-head-r { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.r2e .r2e-re { padding: 4px 10px; min-width: 0; }
+.r2e-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 10px; }
+.r2e-form .ad-input { flex: 1 1 160px; min-width: 0; }
+.r2e-form label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--tt-dim); }
+.r2e-chk { flex: 1 1 100%; }
+.r2e-list { display: flex; flex-direction: column; gap: 4px; }
+.r2e-scroll { max-height: 420px; overflow: auto; -webkit-overflow-scrolling: touch; }
+.r2e-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: var(--tt-r-sm, 8px); background: var(--tt-raised); font-size: 13px; }
+.r2e-row > span { min-width: 0; overflow-wrap: anywhere; }
+.r2e-row > span:last-child { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.r2e-warn { color: var(--tt-warn); font-weight: 600; }
+.r2e-chip { display: inline-block; padding: 2px 8px; margin: 2px; border-radius: 999px; background: var(--tt-raised); border: 1px solid var(--tt-line); font-size: 12px; }
+.r2e-table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.r2e-table th, .r2e-table td { padding: 5px 7px; text-align: left; border-bottom: 1px solid var(--tt-line); }
+.r2e-table th { color: var(--tt-dim); font-weight: 600; }
+.r2e-bad td, tr.r2e-bad { color: var(--tt-bad); }
+.r2e-mid td { color: var(--tt-warn); }
+.r2e-meter { display: block; flex: 0 0 120px; height: 8px; border-radius: 6px; background: var(--tt-hover); overflow: hidden; }
+.r2e-meter i { display: block; height: 100%; background: var(--tt-accent); }
+.r2e-csv { width: 100%; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; }
+
+/* banner above the Admin page tabs */
+.r2e-banner { display: flex; flex-direction: column; gap: 6px; margin: 0 0 10px; }
+.r2e-banner > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-radius: var(--tt-r, 12px); font-size: 14px; }
+.r2e-ban-inc { background: color-mix(in srgb, var(--tt-bad) 18%, var(--tt-surface)); border: 1px solid var(--tt-bad); color: var(--tt-text); }
+.r2e-ban-inc.sev-minor { background: color-mix(in srgb, var(--tt-warn) 16%, var(--tt-surface)); border-color: var(--tt-warn); }
+.r2e-ban-inc small { color: var(--tt-dim); }
+.r2e-ban-inc .ad-btn { margin-left: auto; }
+.r2e-ban-frz { background: color-mix(in srgb, var(--tt-accent) 14%, var(--tt-surface)); border: 1px solid var(--tt-accent-line, var(--tt-accent)); color: var(--tt-text); }
+
+/* incident war room */
+.r2e-inc-head { padding: 10px 12px; border-radius: var(--tt-r-sm, 8px); border-left: 4px solid var(--tt-bad); background: var(--tt-raised); display: flex; flex-direction: column; gap: 2px; }
+.r2e-inc-head.sev-minor { border-left-color: var(--tt-warn); }
+.r2e-inc-head small { color: var(--tt-dim); }
+.r2e-timeline { display: flex; flex-direction: column; gap: 2px; margin: 10px 0; max-height: 300px; overflow: auto; }
+.r2e-tl { display: grid; grid-template-columns: 70px 1fr; gap: 8px; font-size: 13px; padding: 4px 6px; border-left: 2px solid var(--tt-line); }
+.r2e-tl time { color: var(--tt-faint); font-variant-numeric: tabular-nums; }
+.r2e-tl.k-start { border-left-color: var(--tt-bad); }
+.r2e-tl.k-resolve { border-left-color: var(--tt-ok); }
+.r2e-tl small { color: var(--tt-dim); }
+
+/* deadlines */
+.r2e-sla-amber { border-left: 3px solid var(--tt-warn); }
+.r2e-sla-red { border-left: 3px solid var(--tt-bad); }
+.r2e-sla-red b { color: var(--tt-bad); }
+.r2e-sla-amber b { color: var(--tt-warn); }
+.r2e-ap-approved { opacity: .7; }
+.r2e-ap-denied { opacity: .55; }
+
+/* A/B + diff */
+.r2e-ab { border: 1px solid var(--tt-line); border-radius: var(--tt-r-sm, 8px); padding: 8px; margin-bottom: 8px; }
+.r2e-diff2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.r2e-diff { margin: 0; max-height: 360px; overflow: auto; font: 12px/1.45 ui-monospace, Menlo, monospace; background: var(--tt-raised); border-radius: var(--tt-r-sm, 8px); padding: 8px; white-space: pre-wrap; word-break: break-word; }
+.r2e-diff .d-del { background: color-mix(in srgb, var(--tt-bad) 22%, transparent); display: block; }
+.r2e-diff .d-add { background: color-mix(in srgb, var(--tt-ok) 22%, transparent); display: block; }
+.r2e-diff .d-gap { display: block; background: repeating-linear-gradient(45deg, transparent 0 4px, var(--tt-hover) 4px 8px); min-height: 1.45em; }
+.r2e-diff .d-same { display: block; color: var(--tt-dim); }
+
+/* dry run */
+.r2e-dry { margin: 8px 0; padding: 10px 12px; border-radius: var(--tt-r-sm, 8px); border: 1px dashed var(--tt-accent); background: var(--tt-accent-soft, var(--tt-raised)); font-size: 13px; }
+.r2e-dry p { margin: 6px 0; }
+
+/* on-call, goals, heatmap, SLO, weekly */
+.r2e-oc { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 8px 0; }
+.r2e-oc label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--tt-dim); }
+.r2e-goal { margin: 6px 0; }
+.r2e-goal .r2e-meter { flex: none; width: 100%; }
+.r2e-goal.ok .r2e-meter i { background: var(--tt-ok); }
+.r2e-goal.off .r2e-meter i { background: var(--tt-bad); }
+.r2e-heat { display: grid; grid-template-columns: 34px repeat(24, minmax(6px, 1fr)); gap: 2px; align-items: center; font-size: 11px; margin-top: 8px; overflow-x: auto; }
+.r2e-heat small { color: var(--tt-faint); }
+.r2e-heat span { color: var(--tt-dim); }
+.r2e-heat i { display: block; aspect-ratio: 1; border-radius: 3px; background: color-mix(in srgb, var(--tt-accent) calc(var(--p, 0) * 100%), var(--tt-hover)); }
+.r2e-slos { display: flex; flex-wrap: wrap; gap: 10px; }
+.r2e-slo { flex: 1 1 140px; padding: 10px 12px; border-radius: var(--tt-r-sm, 8px); background: var(--tt-raised); border: 1px solid var(--tt-line); display: flex; flex-direction: column; }
+.r2e-slo b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.r2e-slo small { color: var(--tt-dim); font-size: 12px; }
+.r2e-slo.ok { border-color: var(--tt-ok); }
+.r2e-slo.off { border-color: var(--tt-bad); }
+.r2e-wk h1 { font-size: 20px; margin: 0; }
+.r2e-wk h2 { font-size: 15px; margin: 16px 0 6px; }
+.r2e-wk table { border-collapse: collapse; font-size: 13px; }
+.r2e-wk td, .r2e-wk th { padding: 4px 12px 4px 0; text-align: left; border-bottom: 1px solid var(--tt-line); }
+.r2e-wk .up { color: var(--tt-ok); }
+.r2e-wk .down { color: var(--tt-bad); }
+
+/* A115 rolled-out tabs (two classes + an id beat tots.css's `#tots .sidebar .nav-btn { display:flex !important }`) */
+#tots .sidebar .nav-btn.r2e-roll-off, #tots .nav-btn.r2e-roll-off, .nav-btn.r2e-roll-off { display: none !important; }
+
+@media (max-width: 700px) {
+    .r2e-diff2 { grid-template-columns: 1fr; }
+    .r2e-row { flex-wrap: wrap; }
+    .r2e-meter { flex-basis: 100%; }
+}
+
+/* ---------- r2profile.js (U97 game showcase, U98 achievements wall, U99 share link) ---------- */
+.r2p-sec { margin-top: 14px; }
+.r2p-sec h4 { margin: 0 0 8px; font-size: 13px; color: var(--tt-dim); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; display: flex; justify-content: space-between; }
+.r2p-games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.r2p-game { padding: 8px; border-radius: var(--tt-r-sm, 8px); background: var(--tt-raised); border: 1px solid var(--tt-line); text-align: center; min-width: 0; }
+.r2p-game b { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r2p-game small { color: var(--tt-dim); font-size: 11.5px; }
+.r2p-game .r2p-medal { font-size: 18px; }
+.r2p-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; max-height: 260px; overflow: auto; }
+.r2p-b { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: var(--tt-r-sm, 8px); background: var(--tt-raised); font-size: 10.5px; text-align: center; line-height: 1.2; }
+.r2p-b span { font-size: 20px; }
+.r2p-b.locked { opacity: .35; filter: grayscale(1); }
+.r2p-share { margin-top: 10px; }
