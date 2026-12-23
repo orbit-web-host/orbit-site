@@ -1,0 +1,21 @@
+/* Orbit — 🏰 Clans (clans.js). Reuses .sc-modal/.sc-box from showcase.css. */
+.clan-mine { background: linear-gradient(135deg, rgba(138,180,255,.1), rgba(182,156,255,.08)); border: 1px solid rgba(138,180,255,.3); border-radius: 14px; padding: 14px; margin-bottom: 8px; }
+.clan-mine-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.clan-emoji { font-size: 28px; }
+.clan-mine-top b { font-size: 17px; }
+.clan-mine-top small { display: block; font-size: 12px; color: var(--neo-dim, rgba(235,235,245,.65)); }
+.clan-members { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.clan-mem { background: rgba(255,255,255,.07); border-radius: 999px; padding: 4px 10px; font-size: 12.5px; }
+.clan-mem small { color: var(--neo-dim, rgba(235,235,245,.55)); }
+.clan-create { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.clan-board { display: flex; flex-direction: column; gap: 6px; }
+.clan-row { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 8px 12px; }
+.clan-rank { font-weight: 800; width: 20px; text-align: center; color: var(--neo-dim, rgba(235,235,245,.6)); }
+.clan-row-mid { flex: 1; min-width: 0; }
+.clan-row-mid b { font-size: 14px; }
+.clan-row-mid small { display: block; font-size: 11px; color: var(--neo-dim, rgba(235,235,245,.6)); }
+.clan-xp { font-weight: 700; font-size: 13px; }
+.clan-btn { font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; padding: 7px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); color: inherit; }
+.clan-btn.primary { background: var(--gradient-purple, linear-gradient(135deg,#8ab4ff,#b69cff)); border: none; color: #10132a; }
+.clan-btn.danger { border-color: rgba(255,120,140,.5); color: #ff9db0; }
+.clan-btn:active { transform: scale(.95); }
