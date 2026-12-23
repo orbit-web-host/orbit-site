@@ -1,0 +1,6 @@
+/* Orbit — Arcade pack 3 (arcade4.js). Reuses .dg-entry / .du-modal / .a2-box / .cas-*. */
+.gom-grid { display: grid; gap: 2px; margin: 10px auto; max-width: 340px; background: rgba(210,180,120,.15); padding: 4px; border-radius: 8px; }
+.gom-c { aspect-ratio: 1; border: 1px solid rgba(255,255,255,.08); border-radius: 3px; background: rgba(210,180,120,.08); cursor: pointer; font-size: clamp(9px, 2.6vw, 14px); padding: 0; display: flex; align-items: center; justify-content: center; }
+.gom-c:hover { background: rgba(255,255,255,.12); }
+.hl-card { width: 100px; height: 140px; margin: 14px auto; border-radius: 12px; background: #fff; color: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 34px; font-weight: 800; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.hl-card .hl-red { color: #d1344b; } .hl-card .hl-blk { color: #111; }
