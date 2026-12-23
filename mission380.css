@@ -1,0 +1,39 @@
+/* mission380.css — HQ ideas H89–H100 (Admin only, see mission380.js) */
+.m3-bar { display: flex; align-items: center; gap: 14px; padding: 7px 12px; margin-bottom: 12px; border-radius: 12px; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.1); font: 12px ui-monospace, Menlo, monospace; overflow: hidden; }
+.m3-clock { white-space: nowrap; color: #9fffa0; } .m3-clock b { color: #39ff14; } .m3-clock span { opacity: .7; }
+.m3-tick { flex: 1; overflow: hidden; white-space: nowrap; color: #ffcf6b; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); } .m3-tick span { display: inline-block; padding-left: 100%; animation: m3Tick 60s linear infinite; }
+@keyframes m3Tick { to { transform: translateX(-50%); } }
+.m3-card { display: grid; gap: 14px; }
+.m3-grid { display: grid; grid-template-columns: 340px 1fr; gap: 14px; } @media (max-width: 900px) { .m3-grid { grid-template-columns: 1fr; } }
+.m3-panel { border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 14px; background: rgba(0,0,0,.25); display: grid; gap: 10px; align-content: start; }
+.m3-panel h3 { margin: 0; font-size: 15px; } .m3-dim { opacity: .6; font-size: 12px; font-weight: 400; }
+.m3-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.m3-btn { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); color: inherit; cursor: pointer; } .m3-btn.pri { background: var(--tt-accent, #6b7cff); border-color: transparent; color: #fff; }
+.m3-chk { font-size: 12px; display: flex; gap: 6px; align-items: center; opacity: .8; }
+#m3Radar { width: 100%; max-width: 300px; justify-self: center; border-radius: 50%; box-shadow: 0 0 30px rgba(57,255,20,.18); }
+.m3-cork { position: relative; height: 340px; border-radius: 12px; overflow: hidden; background: #8a6a43 repeating-linear-gradient(45deg, rgba(0,0,0,.05) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 40px rgba(0,0,0,.45); touch-action: none; }
+.m3-strings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .m3-strings line { stroke: #d62828; stroke-width: 2; }
+.m3-pin { position: absolute; width: 140px; padding: 14px 8px 8px; border-radius: 3px; background: #fff7c2; color: #222; font-size: 12px; box-shadow: 0 6px 12px rgba(0,0,0,.4); cursor: grab; user-select: none; transform: rotate(-1.5deg); } .m3-pin:nth-child(2n) { transform: rotate(1.8deg); }
+.m3-pin i { position: absolute; top: 3px; left: 50%; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: #d62828; box-shadow: 0 2px 3px rgba(0,0,0,.5); }
+.m3-pin.k-person { background: #cfe8ff; } .m3-pin.k-msg { background: #ffe0cf; } .m3-pin.k-event { background: #d9f7cf; } .m3-pin.link { outline: 3px solid #d62828; }
+.m3-pin button { position: absolute; right: 2px; top: 0; border: 0; background: transparent; cursor: pointer; opacity: .4; font-size: 11px; } .m3-pin:hover button { opacity: 1; }
+.m3-holo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px; border-radius: 14px; background: linear-gradient(180deg, rgba(0,229,255,.12), rgba(0,229,255,.03)), repeating-linear-gradient(0deg, rgba(0,229,255,.08) 0 1px, transparent 1px 4px); border: 1px solid rgba(0,229,255,.5); box-shadow: 0 0 24px rgba(0,229,255,.2), inset 0 0 20px rgba(0,229,255,.1); color: #bff7ff; animation: m3Flick 4s infinite; }
+@keyframes m3Flick { 0%, 94%, 100% { opacity: 1; } 96% { opacity: .82; } }
+.m3-avatar { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; font-weight: 700; border: 2px solid #00e5ff; text-shadow: 0 0 10px #00e5ff; }
+.m3-holo-info { flex: 1; display: grid; min-width: 90px; } .m3-holo-info b { font-size: 17px; text-shadow: 0 0 8px #00e5ff; }
+.m3-meter { position: relative; width: 120px; text-align: center; } .m3-meter b { position: absolute; left: 0; right: 0; top: 30px; font-size: 24px; } .m3-meter small { display: block; letter-spacing: .15em; font-size: 10px; }
+.m3-file { margin: 0; padding: 12px; border-radius: 10px; background: #000; color: #39ff14; font: 12px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; min-height: 150px; }
+.m3-medals { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.m3-medal { padding: 10px; border-radius: 14px; text-align: center; background: rgba(255,255,255,.04); filter: grayscale(1); opacity: .4; display: grid; gap: 2px; } .m3-medal span { font-size: 28px; } .m3-medal small { font-size: 10.5px; opacity: .7; }
+.m3-medal.on { filter: none; opacity: 1; background: linear-gradient(180deg, rgba(255,200,60,.18), rgba(255,200,60,.04)); border: 1px solid rgba(255,200,60,.5); box-shadow: 0 0 16px rgba(255,200,60,.15); }
+.m3-tg { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; cursor: pointer; } .m3-tg span { display: grid; gap: 2px; } .m3-tg small { opacity: .6; font-size: 12px; }
+.m3-redact { background: #000; color: #000; border-radius: 3px; padding: 0 3px; cursor: pointer; user-select: none; letter-spacing: -.5px; box-shadow: 0 0 0 1px rgba(255,255,255,.15); } .m3-redact.open { background: rgba(255,200,60,.2); color: inherit; letter-spacing: 0; user-select: text; }
+.m3-splash { position: fixed; inset: 0; z-index: 99995; background: #000; display: grid; place-items: center; text-align: center; animation: m3In .3s; cursor: pointer; } .m3-splash.out { opacity: 0; transition: opacity .5s; }
+@keyframes m3In { from { opacity: 0; } }
+.m3-sp-in { display: grid; gap: 14px; padding: 30px; } .m3-sp-in small { letter-spacing: .4em; color: #ff4d3d; font-size: 12px; } .m3-sp-in h1 { margin: 0; font: 700 clamp(26px, 6vw, 64px) ui-monospace, Menlo, monospace; color: #ffb000; letter-spacing: .08em; text-shadow: 0 0 24px rgba(255,176,0,.5); min-height: 1.2em; } .m3-sp-in p { margin: 0; color: #9fffa0; font: 15px ui-monospace, Menlo, monospace; }
+#admin.m3-class { background: #050805; color: #39ff14; font-family: ui-monospace, Menlo, "Courier New", monospace; border-radius: 18px; }
+#admin.m3-class :is(.ad-card, .m3-panel) { background: #0a0f0a !important; border-color: #ffb000 !important; color: #39ff14 !important; border-radius: 6px !important; }
+#admin.m3-class :is(h1, h2, h3, .ad-head h2) { color: #ffb000 !important; text-transform: uppercase; letter-spacing: .08em; }
+#admin.m3-class :is(button, input, select, textarea) { background: #000 !important; color: #39ff14 !important; border: 1px solid #1f6b13 !important; border-radius: 4px !important; font-family: inherit !important; }
+#admin.m3-class :is(.ad-muted, small, .m3-dim) { color: #7fbf6b !important; }
+#admin.m3-night #adminContent { filter: sepia(1) hue-rotate(-50deg) saturate(3.2) brightness(.72); }

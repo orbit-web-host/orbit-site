@@ -1,0 +1,9 @@
+/* Orbit — 📺 Watch Party (watchparty.js). Reuses .sc-modal/.sc-box/.clan-btn/.mm-row. */
+.wp-box { max-width: 640px; }
+.wp-player { width: 100%; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: #000; margin: 10px 0; }
+.wp-player iframe { width: 100%; height: 100%; border: 0; }
+.wp-empty { height: 100%; display: flex; align-items: center; justify-content: center; color: var(--neo-dim, rgba(235,235,245,.6)); font-size: 14px; text-align: center; padding: 20px; }
+.wp-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.wp-host { font-size: 12.5px; color: var(--neo-dim, rgba(235,235,245,.65)); flex: 1; }
+.wp-ctl { font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; padding: 7px 13px; border-radius: 9px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); color: inherit; }
+.wp-ctl:active { transform: scale(.94); }
