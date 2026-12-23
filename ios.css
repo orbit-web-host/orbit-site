@@ -1,0 +1,333 @@
+/* ==========================================================================
+   iOS 27 skin (Dec 22 2026, owner's request: "very iOS 27 themed + apple themed, smooth slide out animations").
+   Liquid-glass panels, SF type, system blue/green, continuous big radii, spring motion. Loaded LAST (after nova.css).
+   Visual only — same markup. Our own take on the look; no Apple logos or assets.
+   ========================================================================== */
+html#tots, html#tots[data-tt-theme] {
+    --ios-blue: #0a84ff; --ios-blue2: #409cff; --ios-green: #30d158; --ios-red: #ff453a; --ios-orange: #ff9f0a; --ios-pink: #ff375f; --ios-purple: #bf5af2;
+    --ios-glass: rgba(34,36,48,.52); --ios-glass2: rgba(52,55,72,.46); --ios-glass-hi: rgba(255,255,255,.14); --ios-edge: rgba(255,255,255,.18);
+    --ios-fill: rgba(120,120,140,.24); --ios-fill2: rgba(120,120,140,.16);
+    --ios-spring: cubic-bezier(.32,.72,0,1); --ios-bounce: linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);
+    --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+    --nv-a: var(--ios-blue); --nv-b: var(--ios-purple); --nv-grad: linear-gradient(135deg, #0a84ff, #bf5af2);
+    --nv-bg: #000; --nv-panel: var(--ios-glass); --nv-card: var(--ios-glass2); --nv-raise: rgba(70,74,96,.5); --nv-line: rgba(255,255,255,.1); --nv-line2: rgba(255,255,255,.16);
+    --tt-font: var(--ios-font); --tt-accent: #0a84ff; --tt-accent-base: #0a84ff; --tt-accent-ink: #fff; --tt-accent-soft: rgba(10,132,255,.2); --tt-accent-line: rgba(10,132,255,.5);
+    --tt-text: #fff; --tt-dim: rgba(235,235,245,.62); --tt-faint: rgba(235,235,245,.36);
+    --neo-accent: #0a84ff; --dc-blurple: #0a84ff; --br-a: #0a84ff; --br-b: #409cff; --br-c: #bf5af2;
+    --or-side: 268px;
+}
+html#tots, html#tots body, html#tots button, html#tots input, html#tots textarea, html#tots select { font-family: var(--ios-font) !important; -webkit-font-smoothing: antialiased; }
+html#tots body { background: #000 !important; letter-spacing: -.011em; }
+
+/* wallpaper: vivid behind the glass (iOS lock-screen vibe) */
+#orBg { opacity: .95 !important; filter: blur(2px) saturate(1.5) !important; transform: scale(1.08) !important; animation: iosWall 40s ease-in-out infinite alternate; }
+#orBgShade { background: radial-gradient(1100px 700px at 15% -10%, rgba(10,132,255,.22), transparent 60%), radial-gradient(900px 600px at 100% 110%, rgba(191,90,242,.22), transparent 60%), linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,.5)) !important; }
+@keyframes iosWall { from { transform: scale(1.08) translate3d(0,0,0); } to { transform: scale(1.16) translate3d(-1.2%,-1%,0); } }
+
+/* ---------- glass recipe ---------- */
+html#tots :is(#orPanel, .top-bar, .tt-rail, .or-lib-box, .ytv-box, .ytv-bar) {
+    -webkit-backdrop-filter: blur(34px) saturate(190%); backdrop-filter: blur(34px) saturate(190%);
+}
+
+/* ---------- sidebar: floating glass sheet that slides in ---------- */
+@media (min-width: 901px) {
+  html#tots #orPanel { left: 12px; top: 12px; bottom: 12px; width: 244px; padding: 16px 10px; border-radius: 32px; background: var(--ios-glass) !important;
+      border: 1px solid var(--ios-edge) !important; box-shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22) !important; }
+  html#tots:not(.ios-ready) #orPanel { animation: iosSlideInL .7s var(--ios-spring) both; }
+  html#tots #orPanel:hover, html#tots #orPanel:focus-within { width: 244px; box-shadow: 0 24px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25) !important; }
+  html#tots #orPanel .on-logo { padding: 4px 12px 18px; font-weight: 700; }
+  html#tots #orPanel .on-mark { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(160deg, #5ac8fa, #0a84ff 55%, #5e5ce6) !important; box-shadow: 0 4px 14px rgba(10,132,255,.5) !important; }
+  html#tots #orPanel .on-row { height: 42px; flex-basis: 42px; border-radius: 14px; font-size: 15px !important; font-weight: 500 !important; color: var(--tt-dim) !important;
+      transition: background .25s var(--ios-spring), color .2s, transform .35s var(--ios-spring) !important; animation: none; }
+  html#tots:not(.ios-ready) #orPanel .on-row { animation: iosRowIn .6s var(--ios-spring) both; }
+  html#tots #orPanel .on-row:nth-child(1) { animation-delay: .08s } html#tots #orPanel .on-row:nth-child(2) { animation-delay: .12s } html#tots #orPanel .on-row:nth-child(3) { animation-delay: .16s }
+  html#tots #orPanel .on-row:nth-child(4) { animation-delay: .20s } html#tots #orPanel .on-row:nth-child(5) { animation-delay: .24s } html#tots #orPanel .on-row:nth-child(6) { animation-delay: .28s }
+  html#tots #orPanel .on-row:nth-child(7) { animation-delay: .32s } html#tots #orPanel .on-row:nth-child(8) { animation-delay: .36s } html#tots #orPanel .on-row:nth-child(n+9) { animation-delay: .4s }
+  html#tots #orPanel .on-row:hover { background: var(--ios-fill2) !important; transform: translateX(3px) !important; }
+  html#tots #orPanel .on-row:active { transform: scale(.97) !important; }
+  html#tots #orPanel .on-row.on { background: var(--ios-blue) !important; color: #fff !important; box-shadow: 0 6px 18px rgba(10,132,255,.4); }
+  html#tots #orPanel .on-row.on::before { display: none; }
+  html#tots #orPanel .on-row i { font-size: 18px; }
+}
+@keyframes iosSlideInL { from { transform: translateX(-120%) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes iosRowIn { from { transform: translateX(-26px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- top bar: floating glass capsule that drops down ---------- */
+html#tots .top-bar { top: 12px !important; left: calc(var(--or-side) + 4px) !important; right: 16px !important; height: 52px !important; padding: 0 12px 0 10px !important; border-radius: 26px !important;
+    background: var(--ios-glass) !important; border: 1px solid var(--ios-edge) !important; box-shadow: 0 10px 36px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.2) !important; }
+html#tots:not(.ios-ready) .top-bar { animation: iosDropIn .7s .1s var(--ios-spring) both; }
+@keyframes iosDropIn { from { transform: translateY(-90px); opacity: 0; } to { transform: none; opacity: 1; } }
+html#tots .or-addr { height: 36px; border-radius: 18px !important; background: var(--ios-fill) !important; border: 0 !important; color: var(--tt-dim) !important; transition: background .25s, transform .4s var(--ios-spring); }
+html#tots .or-addr:hover { background: rgba(120,120,140,.34) !important; transform: scale(1.015); }
+html#tots :is(.or-nav button, .or-wpbtn) { border-radius: 50%; transition: background .2s, transform .35s var(--ios-spring); }
+html#tots :is(.or-nav button, .or-wpbtn):active { transform: scale(.88); }
+html#tots :is(.sign-in-btn, .user-pill, #userPill) { background: var(--ios-blue) !important; color: #fff !important; border-radius: 999px !important; }
+html#tots #userPill, html#tots #userPill * { color: #fff !important; }
+html#tots .main-content { margin: 0 0 0 var(--or-side) !important; padding: 92px 28px 40px !important; }
+
+/* ---------- pages slide in (direction set by ios.js) ---------- */
+html#tots .tab-content.active { animation: iosPageIn .6s var(--ios-spring) both; }
+html#tots[data-ios-dir="back"] .tab-content.active { animation-name: iosPageBack; }
+@keyframes iosPageIn { from { opacity: 0; transform: translateX(46px) scale(.985); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes iosPageBack { from { opacity: 0; transform: translateX(-46px) scale(.985); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+html#tots .tab-content.active > * { animation: iosRise .65s var(--ios-spring) both; }
+html#tots .tab-content.active > *:nth-child(2) { animation-delay: .05s } html#tots .tab-content.active > *:nth-child(3) { animation-delay: .1s }
+html#tots .tab-content.active > *:nth-child(4) { animation-delay: .15s } html#tots .tab-content.active > *:nth-child(n+5) { animation-delay: .2s }
+@keyframes iosRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* ---------- big iOS large titles ---------- */
+html#tots .content-header h1 { font: 800 clamp(30px, 3.2vw, 40px)/1.1 var(--ios-font) !important; letter-spacing: -.03em !important; }
+html#tots .or-word { font-weight: 800 !important; letter-spacing: -.045em !important; background: linear-gradient(180deg, #fff, rgba(255,255,255,.62)) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+html#tots .neo-time { font-weight: 200 !important; letter-spacing: -.05em !important; text-shadow: 0 6px 40px rgba(0,0,0,.35); }
+
+/* ---------- cards / widgets = glass tiles with spring hover ---------- */
+html#tots :is(.chat-container, .welcome-card, .settings-card, .stat-card, .resource-card, .quick-tool-card, .ai-room-card, .meme-card, .resources-panel,
+          .note-item, .poll-card, .leaderboard-item, .contact-item, .call-history-item, .admin-user-card, .meeting-topic-card, .meeting-suggestion-card,
+          .neo-tile, .neo-hero, .rw-card, .ad-card, .np-card, .game-card) {
+    background: var(--ios-glass2) !important; border: 1px solid var(--ios-edge) !important; border-radius: 26px !important; -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%);
+    box-shadow: 0 8px 30px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.16) !important;
+    transition: transform .5s var(--ios-spring), background .3s, box-shadow .4s, border-color .3s !important;
+}
+html#tots :is(.quick-tool-card, .ai-room-card, .resource-card, .neo-tile, .meme-card, .game-card):hover { transform: translateY(-4px) scale(1.015) !important; background: rgba(66,70,92,.58) !important;
+    border-color: rgba(255,255,255,.28) !important; box-shadow: 0 18px 44px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.22) !important; }
+html#tots :is(.quick-tool-card, .resource-card, .neo-tile, .meme-card, .game-card):active { transform: scale(.97) !important; transition-duration: .15s !important; }
+html#tots #gameSelectGrid .game-card { border-radius: 24px !important; overflow: hidden; }
+html#tots #gameSelectGrid .game-card.playable[data-px]:hover { border-color: rgba(255,255,255,.3) !important; }
+html#tots .game-card .game-name { background: linear-gradient(0deg, rgba(0,0,0,.7), transparent) !important; }
+
+/* ---------- buttons: pill, press-to-shrink ---------- */
+html#tots :is(.send-btn, .btn-primary, .primary-btn, .neo-pill-btn, .ad-btn.ad-primary, .rw-btn-primary), html#tots .or-btn {
+    background: var(--ios-blue) !important; color: #fff !important; border-radius: 999px !important; font-weight: 600 !important; letter-spacing: -.01em;
+    box-shadow: 0 6px 18px rgba(10,132,255,.38) !important; transition: transform .4s var(--ios-spring), background .2s, box-shadow .3s !important; }
+html#tots :is(.send-btn, .btn-primary, .primary-btn, .neo-pill-btn, .ad-btn.ad-primary, .rw-btn-primary):hover, html#tots .or-btn:hover { background: var(--ios-blue2) !important; transform: scale(1.04); box-shadow: 0 10px 26px rgba(10,132,255,.5) !important; }
+html#tots :is(button, .nav-btn, .tt-hub, .channel-pill, .or-chips button):active { transform: scale(.95); transition: transform .12s; }
+html#tots .or-ghost { background: var(--ios-fill) !important; color: #fff !important; border: 0 !important; }
+html#tots .or-chips button { background: var(--ios-glass2) !important; border: 1px solid var(--ios-edge) !important; border-radius: 999px !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: transform .45s var(--ios-spring), background .25s !important; }
+html#tots .or-chips button:hover { background: var(--ios-blue) !important; border-color: transparent !important; color: #fff !important; transform: translateY(-2px) scale(1.04); }
+html#tots :is(.or-seg button.on, #music .mu-chip.active, .mv-chip.active, .or-lib-chips button.on, .mm-view.active, .mm-sort.active) { background: var(--ios-blue) !important; color: #fff !important; box-shadow: none !important; border-color: transparent !important; }
+html#tots .or-seg { border: 0 !important; background: var(--ios-fill) !important; border-radius: 12px !important; }
+
+/* ---------- inputs ---------- */
+html#tots :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input[type="url"], textarea, select) {
+    background: var(--ios-fill) !important; border: 1px solid transparent !important; border-radius: 14px !important; color: #fff !important; transition: background .25s, box-shadow .3s, border-color .25s; }
+html#tots :is(input, textarea, select):focus { background: rgba(120,120,140,.34) !important; border-color: var(--ios-blue) !important; box-shadow: 0 0 0 4px rgba(10,132,255,.25) !important; }
+html#tots .or-hero-search, html#tots .or-gsearch { border-radius: 999px !important; background: var(--ios-glass2) !important; border: 1px solid var(--ios-edge) !important; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); height: 52px !important; transition: transform .5s var(--ios-spring), background .3s !important; }
+html#tots .or-hero-search:hover { transform: scale(1.02); border-color: rgba(255,255,255,.3) !important; }
+
+/* ---------- iOS switches ---------- */
+html#tots .toggle-track, html#tots .or-sw i { background: rgba(120,120,128,.4) !important; border-radius: 999px; transition: background .3s var(--ios-spring) !important; }
+html#tots .toggle input:checked + .toggle-track, html#tots .or-sw input:checked + i { background: var(--ios-green) !important; }
+html#tots .toggle-track::after, html#tots .toggle-track::before { transition: transform .45s var(--ios-bounce) !important; }
+
+/* ---------- settings = grouped inset lists ---------- */
+html#tots .neo-set-nav { background: transparent !important; border: 0 !important; }
+html#tots .neo-set-nav button { border-radius: 14px !important; transition: background .25s, transform .35s var(--ios-spring) !important; }
+html#tots .neo-set-nav button:hover { transform: translateX(3px); }
+html#tots .neo-set-nav button.active { background: var(--ios-blue) !important; color: #fff !important; box-shadow: none !important; }
+
+/* ---------- pop-ups, sheets, modals: spring up from the bottom + blurred scrim ---------- */
+html#tots :is(.du-modal, .sc-modal, .poll-create-modal, .or-lib, .ytv, #rwPackNews, .modal-overlay, #authModal) { -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); animation: iosFade .35s ease both; }
+html#tots :is(.du-box, .sc-box, .or-lib-box, .ytv-box, .modal-content, .auth-box, .poll-modal-content) { background: var(--ios-glass) !important; border: 1px solid var(--ios-edge) !important; border-radius: 34px !important;
+    -webkit-backdrop-filter: blur(40px) saturate(190%); backdrop-filter: blur(40px) saturate(190%); box-shadow: 0 30px 90px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.22) !important; animation: iosSheet .65s var(--ios-spring) both; }
+html#tots #authModal { background: radial-gradient(900px 600px at 50% 0%, rgba(10,132,255,.3), transparent 65%), rgba(0,0,0,.72) !important; }
+@keyframes iosFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes iosSheet { from { transform: translateY(70px) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* toasts + notification popovers slide down like iOS banners */
+html#tots :is(.toast, #toast, .cb-toast, .toast-message) { border-radius: 22px !important; background: var(--ios-glass) !important; -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%); border: 1px solid var(--ios-edge) !important; }
+/* #toast positions itself with translateX(-50%) + a fade transition, so no keyframe animation here (it cancelled the centering) */
+html#tots #toast { background: rgba(28,30,44,.94) !important; z-index: 99999; }
+@media (max-width: 900px) { html#tots #toast { bottom: calc(104px + env(safe-area-inset-bottom)) !important; max-width: calc(100vw - 32px); text-align: center; } }
+
+/* chat messages pop in */
+html#tots .message, html#tots .dm-bubble { animation: iosMsg .5s var(--ios-spring) both; }
+@keyframes iosMsg { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* ---------- phones: floating glass tab bar that slides up ---------- */
+@media (max-width: 900px) {
+    html#tots, html#tots[data-tt-theme] { --or-side: 0px; }
+    html#tots .top-bar { left: 10px !important; right: 10px !important; top: calc(8px + env(safe-area-inset-top)) !important; height: 48px !important; }
+    html#tots .main-content { padding: calc(70px + env(safe-area-inset-top)) 12px calc(100px + env(safe-area-inset-bottom)) !important; }
+    html#tots .tt-rail { left: 12px !important; right: 12px !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; border-radius: 32px !important; background: var(--ios-glass) !important; border: 1px solid var(--ios-edge) !important;
+        box-shadow: 0 16px 48px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.2) !important; animation: iosDockUp .7s .1s var(--ios-spring) both; }
+    html#tots .tt-hub { border-radius: 22px !important; transition: background .3s var(--ios-spring), transform .35s var(--ios-spring) !important; }
+    html#tots .tt-hub.active { background: rgba(10,132,255,.9) !important; color: #fff !important; }
+}
+@keyframes iosDockUp { from { transform: translateY(120px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+html#tots ::selection { background: rgba(10,132,255,.5); }
+html#tots :focus-visible { outline: 3px solid rgba(10,132,255,.7); outline-offset: 2px; border-radius: 12px; }
+html#tots ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.28); border-radius: 99px; border: 3px solid transparent; background-clip: padding-box; }
+
+@media (prefers-reduced-motion: reduce) { html#tots *, html#tots *::before, html#tots *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
+html.tt-lite#tots :is(#orPanel, .top-bar, .game-card, .neo-tile) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* ==========================================================================
+   PHONE UI (<=900px, Dec 22 2026): hub menu = iOS bottom sheet, menu buttons instead of scrolling chip rows (phonemenus.js),
+   consistent cards, 44px+ taps, no overlaps. Desktop is untouched.
+   ========================================================================== */
+@media (max-width: 900px) {
+  html#tots { --pm-dock: calc(86px + env(safe-area-inset-bottom)); }
+
+  /* ----- hub list = floating bottom sheet above the dock ----- */
+  html#tots .sidebar {
+      top: auto !important; left: 10px !important; right: 10px !important; width: auto !important; bottom: var(--pm-dock) !important;
+      max-height: min(68vh, calc(100dvh - 150px)) !important; height: auto !important; padding: 0 10px 10px !important; margin: 0 !important;
+      border: 1px solid var(--ios-edge) !important; border-radius: 28px !important; background: rgba(24,26,38,.9) !important;
+      -webkit-backdrop-filter: blur(40px) saturate(190%); backdrop-filter: blur(40px) saturate(190%);
+      box-shadow: 0 24px 70px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.2) !important; overflow-y: auto !important; overscroll-behavior: contain;
+      transform: translateY(calc(100% + var(--pm-dock) + 30px)) scale(.97) !important; visibility: hidden; opacity: 0;
+      transition: transform .55s var(--ios-spring), opacity .3s, visibility 0s .55s !important; z-index: 320; animation: none !important;
+  }
+  html#tots.tt-sheet .sidebar { transform: none !important; visibility: visible; opacity: 1; transition: transform .55s var(--ios-spring), opacity .25s, visibility 0s !important; }
+  html#tots .sidebar::before { content: ''; display: block; flex: 0 0 auto; width: 40px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.35); margin: 9px auto 6px; position: sticky; top: 0; }
+  html#tots .sidebar .logo, html#tots .sidebar .or-tiles, html#tots .sidebar .legal-links, html#tots .sidebar .user-section { display: none !important; }
+  html#tots .sidebar .nav-section { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; animation: none !important; }
+  html#tots .sidebar .nav-label { display: block !important; padding: 8px 12px 6px !important; font: 700 12px var(--ios-font) !important; letter-spacing: .08em !important; text-transform: uppercase; color: var(--tt-faint) !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+  html#tots .sidebar .cp-markall { margin: 0 4px 8px !important; width: calc(100% - 8px); height: 40px; border-radius: 14px !important; border: 0 !important; background: var(--ios-fill) !important; color: var(--tt-dim) !important; font: 600 14px var(--ios-font) !important; }
+  html#tots .sidebar .nav-btn { display: flex !important; align-items: center; gap: 14px; width: 100% !important; min-height: 52px !important; height: 52px; margin: 2px 0 !important; padding: 0 14px !important; border: 0 !important; border-radius: 16px !important;
+      background: none !important; color: #fff !important; font: 500 17px var(--ios-font) !important; letter-spacing: -.01em; text-align: left; box-shadow: none !important; transform: none !important; position: relative; }
+  html#tots .sidebar .nav-btn .nav-icon { flex: 0 0 34px; width: 34px; height: 34px; display: grid !important; place-items: center; border-radius: 10px; background: var(--ios-fill2); font-size: 18px !important; }
+  html#tots .sidebar .nav-btn > span:not(.nav-icon):not(.unread-badge):not(.hp-star) { flex: 1 1 auto; display: block !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html#tots .sidebar button.nav-btn span.hp-star, html#tots .sidebar .hp-star { display: none !important; }
+  html#tots .sidebar .nav-btn.active, html#tots .sidebar .nav-btn.active > span { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+  html#tots .sidebar .nav-btn .unread-badge:not(.hidden) { flex: 0 0 auto; margin-left: auto; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: var(--ios-red) !important; color: #fff !important; font: 700 13px/22px var(--ios-font); text-align: center; }
+  html#tots .sidebar .nav-btn:active { background: var(--ios-fill) !important; transform: scale(.98) !important; }
+  html#tots .sidebar .nav-btn.active { background: var(--ios-blue) !important; box-shadow: 0 6px 18px rgba(10,132,255,.35) !important; }
+  html#tots .sidebar .nav-btn.active .nav-icon { background: rgba(255,255,255,.22); }
+  html#tots.tt-sheet .main-content::after { background: rgba(0,0,0,.45) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: iosFade .3s both; }
+  html#tots .tt-rail { z-index: 330; }
+
+  /* ----- pages: one consistent card style, nothing wider than the screen ----- */
+  html#tots .main-content { overflow-x: hidden; }
+  html#tots .main-content img, html#tots .main-content video, html#tots .main-content canvas, html#tots .main-content iframe { max-width: 100%; }
+  html#tots .content-header h1 { font-size: 30px !important; }
+  html#tots :is(.chat-container, .settings-card, .welcome-card, .resource-card, .quick-tool-card, .neo-tile, .rw-card) { border-radius: 22px !important; }
+  html#tots :is(button, .nav-btn, .channel-pill, select, input[type=text], input[type=search], input[type=email], input[type=password]) { min-height: 44px; }
+  html#tots .top-bar { gap: 8px; }
+  html#tots .or-addr { height: 38px; }
+
+  /* ----- menu buttons that replace scrolling chip rows ----- */
+  html#tots .pm-hidden { display: none !important; }
+  .pm-btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; margin: 0 0 12px; padding: 0 18px; border: 1px solid var(--ios-edge); border-radius: 18px; background: var(--ios-glass2);
+      -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); color: #fff; font: 600 17px var(--ios-font); text-align: left; box-shadow: 0 6px 22px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.16);
+      transition: transform .35s var(--ios-spring), background .2s; }
+  .pm-btn:active { transform: scale(.97); }
+  .pm-btn em { font-style: normal; font-weight: 600; font-size: 13px; color: var(--tt-faint); letter-spacing: .04em; text-transform: uppercase; }
+  .pm-btn span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; color: #fff; }
+  .pm-btn b { flex: 0 0 auto; font-size: 20px; color: var(--ios-blue2); transform: translateY(-2px); }
+  #pmScrim { position: fixed; inset: 0; z-index: 99980; background: rgba(0,0,0,.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  #pmScrim.on { opacity: 1; pointer-events: auto; }
+  #pmSheet { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 99990; max-height: 72dvh; display: flex; flex-direction: column; padding: 0 12px 12px; border-radius: 30px;
+      background: rgba(26,28,40,.94); border: 1px solid var(--ios-edge); -webkit-backdrop-filter: blur(40px) saturate(190%); backdrop-filter: blur(40px) saturate(190%); box-shadow: 0 30px 90px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.2);
+      transform: translateY(115%); visibility: hidden; transition: transform .55s var(--ios-spring), visibility 0s .55s; font-family: var(--ios-font); }
+  #pmSheet.on { transform: none; visibility: visible; transition: transform .55s var(--ios-spring), visibility 0s; }
+  #pmSheet .pm-grab { flex: 0 0 auto; display: block; width: 40px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.35); margin: 9px auto 4px; }
+  #pmSheet h3 { margin: 4px 8px 8px; font: 800 22px var(--ios-font); letter-spacing: -.02em; color: #fff; }
+  #pmSheet .pm-list { overflow-y: auto; overscroll-behavior: contain; border-radius: 20px; background: var(--ios-fill2); }
+  #pmSheet .pm-row { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; padding: 0 18px; border: 0; border-bottom: 1px solid rgba(255,255,255,.07); background: none; color: #fff; font: 500 17px var(--ios-font); text-align: left; transition: background .15s; }
+  #pmSheet .pm-row:last-child { border-bottom: 0; }
+  #pmSheet .pm-row:active { background: var(--ios-fill); }
+  #pmSheet .pm-row b { color: var(--ios-blue2); font-size: 18px; opacity: 0; }
+  #pmSheet .pm-row.on { color: var(--ios-blue2); font-weight: 700; } #pmSheet .pm-row.on b { opacity: 1; }
+
+  /* settings: with the section menu above, show the rows as an iOS grouped list */
+  html#tots #neoSetNav.pm-hidden + * , html#tots .neo-set-body { min-width: 0; }
+
+  /* ----- toast + banners never sit on the dock ----- */
+  html#tots #toast { bottom: calc(100px + env(safe-area-inset-bottom)) !important; }
+
+  /* ----- keyboard open: drop the dock, fit the chat to what's visible ----- */
+  html#tots.pm-kb .tt-rail { display: none !important; }
+  html#tots.pm-kb .main-content { padding-bottom: 12px !important; }
+  html#tots.pm-kb #general.dc-on .dc { height: calc(var(--pm-vh, 100dvh) - 54px - 26px) !important; }
+
+  /* every blue button reads white (nova.css makes some of them near-black) */
+  html#tots :is(.mm-post-btn, .mm-submit, .send-btn, .btn-primary, .primary-btn, .neo-pill-btn, .or-btn, .rw-btn-primary, .ad-btn.ad-primary) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+  html#tots :is(.mm-post-btn, .mm-submit) { border-radius: 16px !important; min-height: 48px; }
+
+  /* dock: Play/Watch are hidden on purpose (hubflags.css); never un-hide them here. Just spread the visible hubs evenly. */
+  html#tots .tt-rail .tt-hub { min-width: 0; max-width: none; padding: 6px 0 !important; font-size: 10.5px !important; }
+  html#tots .tt-rail { padding-left: 6px !important; padding-right: 6px !important; gap: 2px; }
+
+  /* safety net: nothing may ever make the page scroll sideways (a pop-up left the whole page shifted ~16px) */
+  html#tots, html#tots body { overflow-x: clip !important; max-width: 100vw; }
+  /* What's New: solid dark card (was see-through) */
+  html#tots .wn-box { background: #12141e !important; border-radius: 28px !important; max-height: calc(100dvh - 24px); }
+
+  /* bell panel: it lives inside the top bar, which clipped it (overflow:hidden) and put it off-screen. Anchor it to the bar, full width, solid. */
+  html#tots .top-bar { overflow: visible !important; }
+  html#tots .top-bar-right, html#tots .top-bar *:has(> #cbBellPanel) { position: static !important; }
+  html#tots #cbBellPanel { position: absolute !important; top: calc(100% + 10px) !important; left: 6px !important; right: 6px !important; width: auto !important; max-width: none !important; max-height: min(60dvh, 460px) !important; overflow-y: auto;
+      border-radius: 24px !important; background: rgba(24,26,38,.97) !important; border: 1px solid var(--ios-edge) !important; box-shadow: 0 24px 70px rgba(0,0,0,.6) !important; z-index: 99000 !important; animation: iosSheet .5s var(--ios-spring) both; }
+
+  /* ----- Messages: iOS grouped list instead of flat Discord blocks ----- */
+  html#tots .dm-layout.dch-on { border-radius: 26px !important; background: var(--ios-glass2) !important; border: 1px solid var(--ios-edge) !important; overflow: hidden; }
+  html#tots .dm-layout.dch-on .dm-side { background: transparent !important; border: 0 !important; padding: 8px 12px 12px; }
+  html#tots .dm-layout.dch-on .dm-search, html#tots .dm-layout.dch-on .dm-side > .dm-search { height: 44px !important; border-radius: 14px !important; background: var(--ios-fill) !important; margin: 6px 0 12px !important; width: 100% !important; font-size: 16px !important; }
+  html#tots .dch-links { display: block; overflow: hidden; margin: 0 0 14px; padding: 0 !important; border: 1px solid var(--ios-edge) !important; border-radius: 20px !important; background: var(--ios-fill2); }
+  html#tots .dch-link { display: flex !important; align-items: center; gap: 14px; width: 100% !important; min-height: 54px; margin: 0 !important; padding: 0 16px !important; border: 0 !important; border-bottom: 1px solid rgba(255,255,255,.07) !important; border-radius: 0 !important; background: none !important; color: #fff !important; font: 500 17px var(--ios-font) !important; text-align: left; }
+  html#tots .dch-link:last-child { border-bottom: 0 !important; }
+  html#tots .dch-link:active, html#tots .dch-link.on { background: var(--ios-fill) !important; }
+  html#tots .pm-backbar { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 48px; padding: 0 14px; border: 0; background: none; color: var(--ios-blue2); font: 600 17px var(--ios-font); text-align: left; }
+  html#tots .pm-backbar b { font-size: 28px; line-height: 1; transform: translateY(-2px); }
+
+  /* one pane at a time on phones: the Discord-style rule that keeps the list visible beat dms.css's hide */
+  html#tots .dm-layout.show-convo .dm-side { display: none !important; }
+  html#tots .dm-layout.show-convo .dm-pane { display: flex !important; width: 100%; }
+
+  /* Friends home header: title row, then one tidy segmented row */
+  html#tots .dch-top { flex-wrap: wrap !important; height: auto !important; padding: 0 14px 12px !important; gap: 10px !important; align-items: center; }
+  html#tots .dch-title { font: 800 26px var(--ios-font) !important; letter-spacing: -.02em; flex: 1 0 100%; }
+  html#tots .dch-sep { display: none !important; }
+  html#tots .dch-tabs { flex: 1 0 100%; display: flex; gap: 6px; padding: 4px; border-radius: 16px; background: var(--ios-fill); flex-wrap: nowrap; }
+  html#tots .dch-tabs button { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 4px !important; border-radius: 12px !important; font: 600 13px var(--ios-font) !important; white-space: nowrap; }
+  html#tots .dch-tabs button.on { background: var(--ios-blue) !important; color: #fff !important; }
+  html#tots .dch-tabs .dch-add-tab { background: var(--ios-green) !important; color: #fff !important; }
+  html#tots .dch-tabs .dch-add-tab.on { background: var(--ios-green) !important; color: #fff !important; }
+}
+
+/* ==========================================================================
+   Tidy chat composer (composer.js): [＋] [message] [Send]; tools live in the ＋ menu. Desktop + phone.
+   ========================================================================== */
+html#tots .cmp-on { position: relative; display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 10px; padding: 8px 10px !important; }
+html#tots .cmp-on .chat-tool-btn {
+    position: absolute !important; left: 14px; bottom: 12px; width: 1px !important; height: 1px !important; min-width: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;
+    border: 0 !important; opacity: 0 !important; pointer-events: none !important; overflow: hidden !important; font-size: 1px !important; }
+html#tots .cmp-on .chat-input { flex: 1 1 auto; min-width: 0; order: 1 !important; height: 44px; border-radius: 22px !important; padding: 0 16px !important; font-size: 16px !important; }
+html#tots .cmp-plus { order: 0 !important; flex: 0 0 auto; width: 40px; height: 40px; min-height: 40px !important; border-radius: 50%; border: 0; background: var(--ios-fill, rgba(120,120,140,.3)); color: #fff; font: 300 26px/1 var(--ios-font, system-ui); display: grid; place-items: center; padding: 0 0 3px;
+    cursor: pointer; transition: transform .45s var(--ios-spring, ease), background .2s; }
+html#tots .cmp-plus:hover { background: rgba(120,120,140,.5); }
+html#tots .cmp-plus.on { transform: rotate(45deg); background: var(--ios-blue, #0a84ff); }
+html#tots .cmp-on .send-btn { order: 2 !important; flex: 0 0 auto; width: 40px !important; height: 40px; min-width: 40px !important; min-height: 40px !important; padding: 0 !important; border-radius: 50% !important; font-size: 0 !important; line-height: 0;
+    background: var(--ios-blue, #0a84ff) !important; color: #fff !important; box-shadow: 0 4px 14px rgba(10,132,255,.45) !important; transition: opacity .25s, transform .4s var(--ios-spring, ease), box-shadow .3s !important; display: grid; place-items: center; }
+html#tots .cmp-on .send-btn::after { content: '↑'; font: 700 22px/1 var(--ios-font, system-ui); color: #fff; -webkit-text-fill-color: #fff; }
+html#tots .cmp-on.cmp-empty .send-btn { opacity: .35; box-shadow: none !important; transform: scale(.92); filter: grayscale(.4); }
+html#tots .cmp-on:not(.cmp-empty) .send-btn:hover { transform: scale(1.08); }
+
+#cmpScrim { position: fixed; inset: 0; z-index: 99970; background: transparent; display: none; }
+#cmpScrim.on { display: block; }
+#cmpPop { position: fixed; z-index: 99975; width: 380px; max-width: calc(100vw - 20px); padding: 14px; border-radius: 26px; background: rgba(26,28,40,.96); border: 1px solid var(--ios-edge, rgba(255,255,255,.18));
+    -webkit-backdrop-filter: blur(40px) saturate(190%); backdrop-filter: blur(40px) saturate(190%); box-shadow: 0 24px 70px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.2);
+    opacity: 0; transform: translateY(14px) scale(.94); transform-origin: bottom left; pointer-events: none; transition: opacity .2s, transform .45s var(--ios-spring, ease); font-family: var(--ios-font, system-ui); }
+#cmpPop.on { opacity: 1; transform: none; pointer-events: auto; }
+#cmpPop .cmp-grab { display: none; }
+#cmpPop .cmp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#cmpPop .cmp-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 84px; padding: 8px 4px; border: 0; border-radius: 18px; background: rgba(120,120,140,.18); color: #fff; cursor: pointer; transition: background .15s, transform .3s var(--ios-spring, ease); }
+#cmpPop .cmp-tile:hover { background: rgba(120,120,140,.34); }
+#cmpPop .cmp-tile:active { transform: scale(.93); }
+#cmpPop .cmp-tile span { font-size: 28px; line-height: 1; }
+#cmpPop .cmp-tile em { font: 600 12px/1.1 var(--ios-font, system-ui); font-style: normal; text-align: center; color: rgba(235,235,245,.78); }
+@media (max-width: 900px) {
+  #cmpScrim.on { background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  #cmpPop { left: 10px !important; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)) !important; width: auto; max-width: none; border-radius: 30px; padding: 0 14px 16px; transform: translateY(110%); transform-origin: bottom center; }
+  #cmpPop.on { transform: none; }
+  #cmpPop .cmp-grab { display: block; width: 40px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.35); margin: 9px auto 12px; }
+  html#tots.pm-kb .cmp-on { padding-bottom: 8px !important; }
+}
+@media (max-width: 900px) {
+  /* DM / group chats: keep the composer above the dock (the box was 120px short, so the dock covered it) */
+  html#tots .dm-layout { height: calc(100dvh - 172px - env(safe-area-inset-bottom)) !important; }
+  html#tots.pm-kb .dm-layout { height: calc(var(--pm-vh, 100dvh) - 54px - 28px) !important; }
+}
+html#tots .cmp-on .dm-input { flex: 1 1 auto; min-width: 0; order: 1 !important; }
