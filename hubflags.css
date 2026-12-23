@@ -1,0 +1,8 @@
+/* Hub switches (Dec 22 2026): Play + Watch are hidden by default. hubflags.js sets <html data-hubs-off="play watch">. */
+html[data-hubs-off~="play"] :is(.tt-hub[data-hub="play"], .nav-section[data-hub="play"], [data-tab="gaming"], [data-tab="pixelwall"], [data-go="gaming"], [data-go="pixelwall"]) { display: none !important; }
+html[data-hubs-off~="watch"] :is(.tt-hub[data-hub="watch"], .nav-section[data-hub="watch"], [data-tab="ytv"], [data-tab="music"], [data-tab="movies"], [data-tab="anime"], [data-go="ytv"], [data-go="music"], [data-go="movies"], [data-go="anime"], #muMini) { display: none !important; }
+/* a tab's own page body must not be shown even if something activates it */
+html[data-hubs-off~="play"] :is(#gaming, #pixelwall).tab-content, html[data-hubs-off~="watch"] :is(#ytv, #music, #movies, #anime).tab-content { display: none !important; }
+/* beats ios.css's phone rule that forced all 5 hubs into the dock (higher specificity); only matches while the hub is switched off */
+html#tots[data-hubs-off~="play"] .tt-rail .tt-hub[data-hub="play"], html#tots[data-hubs-off~="watch"] .tt-rail .tt-hub[data-hub="watch"],
+html#tots[data-hubs-off~="play"] .sidebar .nav-section[data-hub="play"], html#tots[data-hubs-off~="watch"] .sidebar .nav-section[data-hub="watch"] { display: none !important; }
