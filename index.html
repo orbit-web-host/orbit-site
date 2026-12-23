@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en" id="tots">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="osgate.js"></script>
+    <!-- Boring default tab title (stealth): never show "Orbit" in the browser tab. The real name
+         lives in the in-app branding + Settings, not here. cloak.js's "none"/Default cloak keeps
+         this enforced against any later title change; a per-device cloak (chatbase_cloak) overrides it. -->
+    <title>Home</title>
+    <script>
+        // Oct 15 2026: the full chatbase→tots rename was live ~15 min, then undone. Move keys it renamed back to chatbase_* (tots_accent → chatbase_theme); real tots_* keys stay.
+        (function () { var real = /^tots_(theme|hub_last|richline|(bingo|coinday|flash|hunt|perf|signin|survey|wheel)_)/; ['localStorage', 'sessionStorage'].forEach(function (s) { try { var st = window[s], ks = [], i; for (i = 0; i < st.length; i++) { var k = st.key(i) || ''; if (k.indexOf('tots_') === 0 && !real.test(k)) ks.push(k); } ks.forEach(function (k) { var n = k === 'tots_accent' ? 'chatbase_theme' : 'chatbase_' + k.slice(5); if (st.getItem(n) === null) st.setItem(n, st.getItem(k)); st.removeItem(k); }); } catch (e) {} }); })();
+        // Orbit theme before first paint (no flash): localStorage tots_theme = auto | light | dark | classic (shell.js / Settings → Personalize)
+        (function () { try { var t = localStorage.getItem('tots_theme'); if (t === 'light' || t === 'dark' || t === 'classic') document.documentElement.setAttribute('data-tt-theme', t); } catch (e) {} })();
+        // 🏠 home380.js prefs before first paint (font, accessibility, theme)
+        (function () { try { var P = JSON.parse(localStorage.getItem('chatbase_h380') || '{}') || {}, h = document.documentElement; if (P.font) h.setAttribute('data-h3-font', P.font); if (P.cb) h.setAttribute('data-h3-cb', P.cb); ['dys', 'calm', 'hc'].forEach(function (k) { if (P[k]) h.classList.add('h3-' + k); }); var t = P.theme; if (t) { h.classList.add('h3-themed'); if (t.a) { h.style.setProperty('--neo-accent', t.a); h.style.setProperty('--tt-accent', t.a); } h.style.setProperty('--h3-rad', (t.r == null ? 20 : t.r) + 'px'); h.style.setProperty('--h3-op', (t.o == null ? 70 : t.o) + '%'); if (t.f && !P.font) h.setAttribute('data-h3-font', t.f); } } catch (e) {} })();
+        // 🎨 Look & feel (lookplus.js, localStorage chatbase_look) before first paint too
+        (function () { try { var L = JSON.parse(localStorage.getItem('chatbase_look') || '{}') || {}, h = document.documentElement; if (L.skin) { h.setAttribute('data-lp-skin', L.skin); h.setAttribute('data-tt-theme', L.skin === 'pastel' ? 'light' : 'dark'); } if (L.zoom && +L.zoom !== 1) { h.style.setProperty('--lp-zoom', L.zoom); h.classList.add('lp-zoomed'); } ['still', 'compact', 'anim'].forEach(function (k) { if (L[k]) h.classList.add('lp-' + k); }); } catch (e) {} })();
+    </script>
+    <!-- Generic document favicon by default (stealth) — NOT the Orbit "t" mark. favicon.svg (the real
+         mark) is still used on the branding pages. cloak.js swaps this per device / enforces it. -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20rx='5'%20fill='%231a73e8'/%3E%3Cpath%20d='M9%205h5l3%203v10a1%201%200%200%201-1%201H9a1%201%200%200%201-1-1V6a1%201%200%200%201%201-1z'%20fill='%23fff'/%3E%3Cg%20fill='%231a73e8'%3E%3Crect%20x='10'%20y='12'%20width='6'%20height='1.3'%20rx='.6'/%3E%3Crect%20x='10'%20y='14.5'%20width='6'%20height='1.3'%20rx='.6'/%3E%3Crect%20x='10'%20y='17'%20width='4'%20height='1.3'%20rx='.6'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="stylesheet" href="tots.50b1f80e72.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Background effects layer (stars, grids, scanlines) -->
+    <div id="bgFx" aria-hidden="true"></div>
+
+    <!-- Ban Screen (shown when user is banned) -->
+    <div id="banScreen" style="display:none;position:fixed;inset:0;z-index:99999;background:#0a0a0f;align-items:center;justify-content:center;flex-direction:column;gap:20px;">
+        <div style="font-size:72px;">🔨</div>
+        <h1 style="font-size:28px;font-weight:800;color:#f87171;margin:0;">You are banned</h1>
+        <p id="banReason" style="color:rgba(255,255,255,0.5);margin:0;font-size:15px;"></p>
+        <div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:16px;padding:20px 40px;text-align:center;">
+            <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:6px;">Ban expires in</div>
+            <div id="banCountdown" style="font-size:36px;font-weight:800;color:#f87171;font-variant-numeric:tabular-nums;"></div>
+        </div>
+        <p style="color:rgba(255,255,255,0.3);font-size:13px;">Contact an admin if you think this is a mistake.</p>
+    </div>
+
+    <!-- Timeout Bar (shown at top when user is in timeout) -->
+    <div id="timeoutBar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(245,158,11,0.15);border-bottom:1px solid rgba(245,158,11,0.4);padding:10px 24px;display:none;align-items:center;gap:12px;">
+        <span style="font-size:18px;">⏳</span>
+        <span style="font-weight:700;color:#f59e0b;">You are in timeout.</span>
+        <span id="timeoutCountdown" style="color:rgba(255,255,255,0.6);font-size:13px;"></span>
+        <span style="color:rgba(255,255,255,0.4);font-size:13px;">You can read but cannot send messages.</span>
+    </div>
+
+    <div class="app-container">
+        <!-- Top Bar -->
+        <header class="top-bar" id="topBar">
+            <div class="top-bar-left"></div>
+            <div class="top-bar-right">
+                <button class="sign-in-btn" id="topSignInBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                    </svg>
+                    Sign In
+                </button>
+                <div class="user-pill hidden" id="userPill">
+                    <img src="" alt="" class="user-pill-avatar" id="userPillAvatar">
+                    <span class="user-pill-name" id="userPillName"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Orbit rail: 6 hubs (shell.js). Each hub shows its own list of the same .nav-btn[data-tab] buttons. -->
+        <nav class="tt-rail" aria-label="Sections">
+            <div class="tt-brand" title="Orbit"><span class="tt-mark">t</span></div>
+            <button class="tt-hub" data-hub="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="tt-hub-label">Home</span><i class="tt-dot"></i></button>
+            <button class="tt-hub" data-hub="chat" aria-label="Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/></svg><span class="tt-hub-label">Chat</span><i class="tt-dot"></i></button>
+            <button class="tt-hub" data-hub="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18" cy="13.5" r=".6"/></svg><span class="tt-hub-label">Play</span><i class="tt-dot"></i></button>
+            <button class="tt-hub" data-hub="watch" aria-label="Watch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="m10 9 5 2.5-5 2.5z"/><path d="M8 21h8"/></svg><span class="tt-hub-label">Watch</span><i class="tt-dot"></i></button>
+            <button class="tt-hub" data-hub="you" aria-label="You"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="tt-hub-label">You</span><i class="tt-dot"></i></button>
+        </nav>
+
+        <!-- Hub list (the old sidebar; JS still finds .sidebar, .nav-section and .nav-btn[data-tab]) -->
+        <nav class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">t</span>
+                <span class="logo-text">Orbit</span>
+            </div>
+
+            <div class="nav-section" data-hub="home">
+                <span class="nav-label">Home</span>
+                <button class="nav-btn active" data-tab="home">
+                    <span class="nav-icon">🏠</span>
+                    <span>Home</span>
+                </button>
+            </div>
+
+            <div class="nav-section" data-hub="chat">
+                <span class="nav-label">Chat</span>
+                <button class="nav-btn" data-tab="general">
+                    <span class="nav-icon">💬</span>
+                    <span>General</span>
+                    <span class="unread-badge hidden" id="badge-general"></span>
+                </button>
+                <button class="nav-btn" data-tab="messages">
+                    <span class="nav-icon">💌</span>
+                    <span>Messages</span>
+                    <span class="unread-badge hidden" id="badge-messages"></span>
+                </button>
+                <button class="nav-btn" data-tab="contacts">
+                    <span class="nav-icon">👥</span>
+                    <span>Friends</span>
+                    <span class="unread-badge hidden" id="badge-contacts"></span>
+                </button>
+                <button class="nav-btn" data-tab="calls">
+                    <span class="nav-icon">📹</span>
+                    <span>Calls</span>
+                </button>
+                <button class="nav-btn" data-tab="memes">
+                    <span class="nav-icon">😂</span>
+                    <span>Memes</span>
+                    <span class="unread-badge hidden" id="badge-memes"></span>
+                </button>
+                <button class="nav-btn" data-tab="confessions">
+                    <span class="nav-icon">🎭</span>
+                    <span>Confessions</span>
+                    <span class="unread-badge hidden" id="badge-confessions"></span>
+                </button>
+                <button class="nav-btn" data-tab="kudos">
+                    <span class="nav-icon">👏</span>
+                    <span>Kudos</span>
+                </button>
+                <button class="nav-btn" data-tab="ideas">
+                    <span class="nav-icon">💡</span>
+                    <span>Idea Board</span>
+                </button>
+                <button class="nav-btn" data-tab="bugs">
+                    <span class="nav-icon">🐞</span>
+                    <span>Bug Reports</span>
+                    <span class="unread-badge hidden" id="badge-bugs"></span>
+                </button>
+            </div>
+
+
+            <div class="nav-section" data-hub="play">
+                <span class="nav-label">Play</span>
+                <button class="nav-btn" data-tab="gaming">
+                    <span class="nav-icon">🎮</span>
+                    <span>Gaming</span>
+                    <span class="unread-badge hidden" id="badge-gaming"></span>
+                </button>
+                <button class="nav-btn" data-tab="pixelwall">
+                    <span class="nav-icon">🎨</span>
+                    <span>Pixel Wall</span>
+                </button>
+                <button class="nav-btn" data-tab="market">
+                    <span class="nav-icon">🏪</span>
+                    <span>Market</span>
+                </button>
+                <button class="nav-btn" data-tab="extras">
+                    <span class="nav-icon">🎁</span>
+                    <span>Extras</span>
+                </button>
+            </div>
+
+            <div class="nav-section" data-hub="watch">
+                <span class="nav-label">Watch</span>
+                <button class="nav-btn" data-tab="ytv">
+                    <span class="nav-icon">▶️</span>
+                    <span>YouTube</span>
+                </button>
+                <button class="nav-btn" data-tab="music">
+                    <span class="nav-icon">🎵</span>
+                    <span>Music</span>
+                    <span class="unread-badge hidden" id="badge-music"></span>
+                </button>
+                <button class="nav-btn" data-tab="movies">
+                    <span class="nav-icon">🎬</span>
+                    <span>Movies</span>
+                </button>
+                <button class="nav-btn" data-tab="anime">
+                    <span class="nav-icon">🍥</span>
+                    <span>Anime</span>
+                </button>
+            </div>
+
+            <div class="nav-section" data-hub="you">
+                <span class="nav-label">You</span>
+                <button class="nav-btn" data-tab="browser">
+                    <span class="nav-icon">🌐</span>
+                    <span>Browser</span>
+                </button>
+                <button class="nav-btn hidden" data-tab="orbitai" style="display:none!important">
+                    <span class="nav-icon">✨</span>
+                    <span>Orbit AI</span>
+                </button>
+                <button class="nav-btn hidden" data-tab="claudeline" style="display:none!important">
+                    <span class="nav-icon">🧑‍💻</span>
+                    <span>Claude</span>
+                </button>
+                <button class="nav-btn" data-tab="rewards">
+                    <span class="nav-icon">🎁</span>
+                    <span>Rewards</span>
+                    <span class="unread-badge hidden" id="badge-rewards"></span>
+                </button>
+                <button class="nav-btn" data-tab="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Settings</span>
+                </button>
+                <button class="nav-btn hidden" id="adminNavBtn" data-tab="admin">
+                    <span class="nav-icon">🛡️</span>
+                    <span>Admin</span>
+                </button>
+            </div>
+
+            <div class="user-section" id="userSection">
+                <div class="user-avatar" id="sidebarAvatar">👤</div>
+                <div class="user-info">
+                    <span class="user-name" id="sidebarName">Not signed in</span>
+                    <span class="user-status" id="sidebarStatus">Click to sign in</span>
+                    <span class="sidebar-streak hidden" id="sidebarStreak">🔥 0</span>
+                    <span class="sidebar-rewards hidden" id="sidebarRewards"></span>
+                </div>
+                <span class="user-settings-icon">⚙️</span>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home Tab -->
+            <div class="tab-content active" id="home">
+                <div class="neo-home">
+
+                    <!-- Hero: clock + greeting (filled by neo.js) -->
+                    <section class="neo-hero">
+                        <div class="neo-time" id="neoTime" aria-hidden="true">&nbsp;</div>
+                        <h1 class="neo-greet"><span id="neoGreet">Welcome to Orbit</span><span id="neoName"></span></h1>
+                        <p class="neo-date" id="neoDate">Your hangout for school</p>
+                        <div class="neo-hero-info" id="neoHeroInfo">
+                            <span class="neo-info" id="neoWeather" hidden></span>
+                            <span class="neo-info" id="neoBattery" hidden></span>
+                            <span class="neo-info" id="neoBdayChip" hidden></span>
+                        </div>
+                        <div class="neo-hero-actions">
+                            <button class="neo-btn neo-btn-primary" data-tab="general">Open General Chat</button>
+                        </div>
+                    </section>
+
+                    <!-- Live online count (script.js fills the first .stat-number) -->
+                    <section class="neo-tile neo-online stat-card" data-tile="tOnline">
+                        <span class="neo-tile-label"><i class="neo-live-dot"></i>Live</span>
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">people online right now</span>
+                    </section>
+
+
+
+                    <!-- Quick Join -->
+                    <section class="neo-tile neo-jump" data-tile="tJump">
+                        <div class="neo-tile-head">
+                            <h2 class="section-heading">Jump In</h2>
+                            <p class="section-sub">Hang out with everyone</p>
+                        </div>
+                        <div class="channel-pills">
+                            <button class="channel-pill" data-tab="general"><span>💬</span>General</button>
+                            <button class="channel-pill" data-tab="gaming"><span>🎮</span>Gaming</button>
+                            <button class="channel-pill" data-tab="music"><span>🎵</span>Music</button>
+                            <button class="channel-pill" data-tab="memes"><span>😂</span>Memes</button>
+                        </div>
+                    </section>
+
+                    <!-- Leaderboard -->
+                    <section class="neo-tile neo-board" data-tile="tBoard">
+                        <div class="neo-tile-head">
+                            <h2 class="section-heading">Leaderboard</h2>
+                            <p class="section-sub">Most active chatters this session</p>
+                        </div>
+                        <div id="leaderboardList" class="leaderboard-list">
+                            <div class="leaderboard-empty">Chat to appear on the board!</div>
+                        </div>
+                    </section>
+
+                    <!-- Quick Tools -->
+                    <section class="neo-tile neo-tools" data-tile="tTools">
+                        <div class="neo-tile-head">
+                            <h2 class="section-heading">Tools</h2>
+                        </div>
+                        <div class="quick-tools-grid">
+                            <div class="quick-tool-card" data-tab="pixelwall">
+                                <span class="quick-tool-icon">🎨</span>
+                                <span class="quick-tool-name">Pixel Wall</span>
+                                <span class="quick-tool-desc">Draw together</span>
+                            </div>
+                            <div class="quick-tool-card" data-tab="ideas">
+                                <span class="quick-tool-icon">💡</span>
+                                <span class="quick-tool-name">Idea Board</span>
+                                <span class="quick-tool-desc">Suggest stuff</span>
+                            </div>
+                            <div class="quick-tool-card" data-tab="rewards">
+                                <span class="quick-tool-icon">🎁</span>
+                                <span class="quick-tool-name">Rewards</span>
+                                <span class="quick-tool-desc">XP, coins, badges</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Online Friends -->
+                    <section class="neo-tile neo-friends" data-tile="tFriends">
+                        <div class="neo-tile-head">
+                            <h2 class="section-heading">Friends Online</h2>
+                            <p class="section-sub">Who's around right now</p>
+                        </div>
+                        <div id="neoFriendsList" class="neo-friends-list"><div class="neo-friends-empty">Sign in to see friends.</div></div>
+                    </section>
+
+
+                    <!-- Question of the Day (qotd.js) -->
+                    <section class="neo-tile neo-qotd" data-tile="tQotd">
+                        <div class="neo-tile-head">
+                            <h2 class="section-heading">❓ Question of the Day</h2>
+                            <p class="section-sub">Vote and see what everyone thinks</p>
+                        </div>
+                        <div id="neoQotd" class="qd-box"></div>
+                    </section>
+
+                    <!-- MyTube Shorts preview -->
+                    <section class="neo-tile neo-shorts" data-tile="tShorts">
+                        <div class="neo-tile-head">
+                            <h2 class="section-heading">⚡ Shorts</h2>
+                            <p class="section-sub">From MyTube</p>
+                        </div>
+                        <div id="neoShortsRow" class="yt-shorts-row">
+                            <div class="yt-empty">Loading…</div>
+                        </div>
+                    </section>
+
+                    <!-- Countdowns (countdown.js) -->
+                    <section class="neo-tile neo-countdown" data-tile="tCountdown">
+                        <div class="neo-tile-head">
+                            <h2 class="section-heading">⏳ Countdowns</h2>
+                            <p class="section-sub">Breaks, tests, birthdays</p>
+                        </div>
+                        <div id="neoCountdown" class="cd-box"></div>
+                    </section>
+
+                </div>
+            </div>
+
+
+
+
+
+
+            <!-- General Chat Tab -->
+            <div class="tab-content" id="general">
+                <div class="content-header">
+                    <h1>💬 General Chat</h1>
+                    <p>Talk about anything!</p>
+                </div>
+                <div class="chat-container large">
+                    <div class="chat-messages" id="general-messages">
+                        <!-- Messages load from Firebase -->
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" placeholder="Say something...">
+                        <button class="send-btn">Send 📨</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bug Reports Tab (not wiped hourly; owners delete fixed ones) -->
+            <div class="tab-content" id="bugs">
+                <div class="content-header">
+                    <h1>🐞 Bug Reports</h1>
+                    <p>Something broken? Fill this out and the owners will see it.</p>
+                </div>
+                <div class="chat-container large">
+                    <div class="chat-messages" id="bugs-messages">
+                        <!-- Messages load from Firebase -->
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" placeholder="Describe the bug...">
+                        <button class="send-btn">Send 📨</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memes & Fun Tab -->
+            <div class="tab-content" id="memes">
+                <div class="mm-head">
+                    <div>
+                        <h1>Memes</h1>
+                        <p>Post a GIF, add a caption, vote up the good ones.</p>
+                    </div>
+                    <div class="mm-views" role="tablist">
+                        <button class="mm-view active" data-mmview="feed" role="tab">Feed</button>
+                        <button class="mm-view" data-mmview="swipe" role="tab">Swipe</button>
+                        <button class="mm-view" data-mmview="chat" role="tab">Chat</button>
+                    </div>
+                </div>
+                <div class="mm-feed-wrap" id="mmFeedWrap">
+                    <div class="mm-bar">
+                        <div class="mm-sorts">
+                            <button class="mm-sort active" data-sort="hot">Hot</button>
+                            <button class="mm-sort" data-sort="new">New</button>
+                            <button class="mm-sort" data-sort="top">Top this week</button>
+                        </div>
+                        <button class="mm-post-btn" id="mmPostBtn">Post a meme</button>
+                    </div>
+                    <div class="mm-composer" id="mmComposer" hidden>
+                        <input type="text" class="mm-caption" id="mmCaption" maxlength="140" placeholder="Caption (optional)">
+                        <input type="text" class="mm-search" id="mmSearch" placeholder="Search GIFs, e.g. &quot;math test&quot;">
+                        <div class="mm-results" id="mmResults"></div>
+                        <div class="mm-compose-foot">
+                            <span class="mm-pick-note" id="mmPickNote">Pick a GIF</span>
+                            <button class="mm-cancel" id="mmCancel">Cancel</button>
+                            <button class="mm-submit" id="mmSubmit" disabled>Post</button>
+                        </div>
+                    </div>
+                    <div class="mm-feed" id="mmFeed">
+                        <div class="mm-empty">Loading…</div>
+                    </div>
+                </div>
+                <div class="mm-swipe-wrap" id="mmSwipeWrap" hidden>
+                    <div class="mm-swipe" id="mmSwipe"></div>
+                </div>
+                <div class="chat-container mm-chat" hidden>
+                    <div class="chat-messages" id="memes-messages">
+                        <!-- Messages load from Firebase -->
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" placeholder="Share a meme or joke...">
+                        <button class="send-btn">Send 📨</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Browser Tab (browser.js) -->
+            <!-- YouTube (youtube.com/tv through the sj/ proxy, ytv.js) -->
+            <div class="tab-content" id="ytv">
+                <div class="ytv-box">
+                    <div class="ytv-msg" id="ytvMsg">Starting YouTube…</div>
+                    <iframe id="ytvFrame" title="YouTube" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+                    <div class="ytv-bar"><button type="button" id="ytvReload">⟳ Reload</button><button type="button" id="ytvFull">⛶ Fullscreen</button><span>Use the arrow keys + Enter (it's the YouTube TV app). Esc / Backspace = back.</span></div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="browser">
+                <div class="br-shell" id="brViewport">
+                    <div class="br-bar">
+                        <div class="br-nav">
+                            <button class="br-btn" id="brBack" type="button" title="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+                            <button class="br-btn" id="brFwd" type="button" title="Forward"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+                            <button class="br-btn" id="brReload" type="button" title="Reload"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+                            <button class="br-btn" id="brHomeBtn" type="button" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>
+                        </div>
+                        <form class="br-form" id="brForm">
+                            <span class="br-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+                            <input type="text" id="brUrl" class="br-url" placeholder="Search or type a website" autocomplete="off" spellcheck="false">
+                            <span class="br-progress" aria-hidden="true"></span>
+                        </form>
+                        <div class="br-nav">
+                            <button class="br-btn" id="brPopout" type="button" title="Open in new tab"><svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
+                            <button class="br-btn" id="brFull" type="button" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="br-view">
+                        <div class="br-home" id="brHome">
+                            <div class="br-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <div class="br-gridfx" aria-hidden="true"></div>
+                            <div class="br-home-inner">
+                                <div class="br-chip"><span class="br-dot"></span>Private relay · encrypted</div>
+                                <div class="br-time" id="brTime"></div>
+                                <div class="br-logo">Orbit <span>Browser</span></div>
+                                <form class="br-hero" id="brHeroForm">
+                                    <svg viewBox="0 0 24 24" class="br-hero-icon"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                                    <input type="text" id="brHeroUrl" placeholder="Search the web or type a URL" autocomplete="off" spellcheck="false">
+                                    <button type="submit" class="br-hero-go" title="Go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                                </form>
+                                <div class="br-setup hidden" id="brSetup">😴 The Browser is offline right now. It only works while the owner's browser server is running, so check back later!</div>
+                                <div class="br-quick-grid" id="brQuick"></div>
+                                <div class="br-recent hidden" id="brRecentWrap">
+                                    <div class="br-recent-head"><span>Jump back in</span><button type="button" id="brRecentClear">Clear</button></div>
+                                    <div class="br-recent-list" id="brRecent"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <iframe class="br-frame hidden" id="brFrame" title="Browser" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads allow-pointer-lock allow-presentation allow-orientation-lock" allow="autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer"></iframe>
+                        <div class="br-loading hidden" id="brLoading"><div class="br-orbit"><span></span><span></span><span></span><b>🌐</b></div><div id="brLoadingText">Loading…</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Movies Tab (movies.js) -->
+            <div class="tab-content" id="movies">
+                <div class="content-header">
+                    <h1>🎬 Movies</h1>
+                    <p>Full-length movies, free from the studios that own them</p>
+                </div>
+                <div class="mv-app"></div>
+            </div>
+
+            <!-- Anime Tab (anime.js) -->
+            <div class="tab-content" id="anime">
+                <div class="content-header">
+                    <h1>🍥 Anime</h1>
+                    <p>Full episodes, movies and clips, free from Crunchyroll, VIZ and more</p>
+                </div>
+                <div class="an-app"></div>
+            </div>
+
+            <!-- MyTube Tab -->
+            <div class="tab-content" id="mytube">
+                <div class="yt-shell">
+                    <div class="yt-topbar">
+                        <button class="yt-logo" id="ytHomeBtn" type="button"><span class="yt-logo-icon">▶</span>MyTube</button>
+                        <div class="yt-searchwrap">
+                            <input type="text" id="ytSearchInput" class="yt-search-input" placeholder="Search">
+                            <button class="yt-search-btn" id="ytSearchBtn" type="button">🔍</button>
+                        </div>
+                    </div>
+
+                    <div class="yt-body">
+                        <!-- YouTube-style icon rail -->
+                        <nav class="yt-sidebar" id="ytSidebar">
+                            <button class="yt-side-btn active" data-ytview="home" type="button">
+                                <span class="yt-side-icon">🏠</span><span>Home</span>
+                            </button>
+                            <button class="yt-side-btn" data-ytview="shorts" type="button">
+                                <span class="yt-side-icon">⚡</span><span>Shorts</span>
+                            </button>
+                            <button class="yt-side-btn yt-side-disabled" data-ytdisabled="subscriptions" type="button">
+                                <span class="yt-side-icon">📺</span><span>Subscriptions</span>
+                            </button>
+                            <button class="yt-side-btn yt-side-disabled" data-ytdisabled="you" type="button">
+                                <span class="yt-side-icon">👤</span><span>You</span>
+                            </button>
+                        </nav>
+
+                        <div class="yt-main">
+                            <!-- Browse view: shorts row + grid of videos -->
+                            <div class="yt-browse" id="ytBrowseView">
+                                <div class="yt-shorts-row-wrap" id="ytShortsRowWrap" hidden>
+                                    <div class="yt-shorts-row-head"><span class="yt-shorts-row-icon">⚡</span>Shorts</div>
+                                    <div class="yt-shorts-row" id="ytShortsRow"></div>
+                                </div>
+                                <div class="yt-chips" id="ytChips">
+                                    <button class="yt-chip active" data-cat="foryou">For You</button>
+                                    <button class="yt-chip" data-cat="0">All</button>
+                                    <button class="yt-chip" data-cat="20">Gaming</button>
+                                    <button class="yt-chip" data-cat="10">Music</button>
+                                    <button class="yt-chip" data-cat="17">Sports</button>
+                                    <button class="yt-chip" data-cat="24">Entertainment</button>
+                                    <button class="yt-chip" data-cat="28">Science &amp; Tech</button>
+                                    <button class="yt-chip" data-cat="25">News</button>
+                                    <button class="yt-chip" data-cat="23">Comedy</button>
+                                </div>
+                                <div class="yt-grid" id="ytGrid">
+                                    <div class="yt-empty">Loading videos…</div>
+                                </div>
+                                <div class="yt-grid-foot">
+                                    <button class="yt-loadmore hidden" id="ytLoadMore">Load more</button>
+                                </div>
+                            </div>
+
+                            <!-- Shorts view: full vertical swipe feed -->
+                            <div class="yt-shorts-view hidden" id="ytShortsView">
+                                <button class="yt-back yt-shorts-back" id="ytShortsBackBtn" type="button">← Back</button>
+                                <div class="yt-shorts-stage" id="ytShortsStage">
+                                    <div class="yt-empty">Loading shorts…</div>
+                                </div>
+                                <div class="yt-shorts-nav">
+                                    <button class="yt-shorts-navbtn" id="ytShortPrev" type="button">↑</button>
+                                    <button class="yt-shorts-navbtn" id="ytShortNext" type="button">↓</button>
+                                </div>
+                            </div>
+
+                            <!-- Watch view: player + up next + comments -->
+                            <div class="yt-watch hidden" id="ytWatchView">
+                                <button class="yt-back" id="ytBackBtn" type="button">← Back</button>
+                                <div class="yt-watch-grid">
+                                    <div class="yt-watch-main">
+                                        <div class="yt-player" id="ytPlayer"></div>
+                                        <h2 class="yt-watch-title" id="ytWatchTitle"></h2>
+                                        <div class="yt-watch-meta">
+                                            <button class="yt-watch-channel" id="ytWatchChannelBtn" type="button">
+                                                <span class="yt-watch-channel-name" id="ytWatchChannel"></span>
+                                                <span class="yt-watch-stats" id="ytWatchStats"></span>
+                                            </button>
+                                        </div>
+                                        <div class="yt-watch-desc" id="ytWatchDesc"></div>
+                                        <div class="yt-comments" id="ytComments">
+                                            <div class="yt-comments-head" id="ytCommentsHead">Comments</div>
+                                            <div class="yt-comments-list" id="ytCommentsList"></div>
+                                        </div>
+                                    </div>
+                                    <div class="yt-watch-side">
+                                        <div class="yt-watch-side-label">More from this channel</div>
+                                        <div class="yt-watch-side-list" id="ytUpNext">
+                                            <div class="yt-empty">Loading…</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Channel view: banner + avatar + their videos -->
+                            <div class="yt-channel-view hidden" id="ytChannelView">
+                                <button class="yt-back" id="ytChannelBackBtn" type="button">← Back</button>
+                                <div class="yt-channel-banner" id="ytChannelBanner"></div>
+                                <div class="yt-channel-head">
+                                    <div class="yt-channel-avatar" id="ytChannelAvatar"></div>
+                                    <div class="yt-channel-head-info">
+                                        <h2 id="ytChannelName"></h2>
+                                        <div class="yt-channel-meta" id="ytChannelMeta"></div>
+                                        <div class="yt-channel-desc" id="ytChannelDesc"></div>
+                                    </div>
+                                </div>
+                                <div class="yt-grid" id="ytChannelGrid">
+                                    <div class="yt-empty">Loading videos…</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gaming Tab -->
+            <div class="tab-content" id="gaming">
+                <div class="content-header">
+                    <h1>🎮 Arcade</h1>
+                    <p id="gameCount">100+ games — pick one and play!</p>
+                </div>
+
+                <!-- Search + Filters -->
+                <div id="gameSelectGrid">
+                    <div class="game-toolbar">
+                        <input type="text" id="gameSearch" class="game-search" placeholder="Search games...">
+                        <div class="game-filters" id="gameFilters">
+                            <button class="game-filter-btn active" data-cat="Unblocked">🛡️ Unblocked</button>
+                            <button class="game-filter-btn" data-cat="Favorites">★ Favorites</button>
+                        </div>
+                    </div>
+                    <div id="gameGrid" class="gaming-grid"></div>
+                </div>
+
+                <!-- Game Player (hidden until a game is selected) -->
+                <div id="gamePlayerArea" style="display:none;">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                        <button id="gameBackBtn" style="background:var(--bg-hover);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:8px 16px;color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">← Back to Games</button>
+                        <span id="gameTitle" style="font-size:16px;font-weight:700;"></span>
+                        <a id="gameNewTab" href="#" target="_blank" rel="noopener noreferrer" class="game-newtab-btn">Open in new tab \u2197</a>
+                    </div>
+                    <div class="game-iframe-wrap">
+                        <iframe id="gameIframe" src="" allow="gamepad *; autoplay; fullscreen; clipboard-write" allowfullscreen style="width:100%;height:600px;border:none;border-radius:14px;background:#000;"></iframe>
+                        <div id="gameLoader" class="game-loader" hidden>
+                            <div class="game-loader-spinner"></div>
+                            <p class="game-loader-text">Loading\u2026</p>
+                            <p class="game-loader-hint" hidden>This game is taking a while \u2014 its publisher may block embedding. Try <strong>Open in new tab</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gaming Chat -->
+                <div class="chat-container" style="margin-top:20px;">
+                    <div class="chat-messages" id="gaming-messages"></div>
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" placeholder="Talk gaming...">
+                        <button class="send-btn">Send 📨</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Music Tab -->
+            <div class="tab-content" id="music">
+                <div class="content-header">
+                    <h1>🎵 Music</h1>
+                    <p>Real charts, real artists — Top 100, Pop, Hip Hop, Country and more</p>
+                </div>
+
+                <div class="mu-app"></div>
+
+                <!-- Music chat -->
+                <div class="chat-container" style="margin-top:20px;">
+                    <div class="chat-messages" id="music-messages"></div>
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" placeholder="Share music...">
+                        <button class="send-btn">Send 📨</button>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <!-- Pixel Wall Tab (pixelwall.js) -->
+            <div class="tab-content" id="pixelwall">
+                <div class="content-header">
+                    <h1>🎨 Pixel Wall</h1>
+                    <p>One giant canvas for everyone — one pixel every 5 seconds</p>
+                </div>
+                <div id="pwRoot"></div>
+            </div>
+
+            <!-- Idea Board Tab (ideas.js) -->
+            <div class="tab-content" id="ideas">
+                <div class="content-header">
+                    <h1>💡 Idea Board</h1>
+                    <p>Suggest what Orbit builds next — upvote the ideas you want</p>
+                </div>
+                <div id="ideasRoot"></div>
+            </div>
+
+
+
+
+            <!-- Admin Tab -->
+            <div class="tab-content" id="admin">
+
+                <!-- Lock screen (shown until password entered) -->
+                <div id="adminLockScreen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:16px;">
+                    <div style="font-size:56px;">🛡️</div>
+                    <h2 style="margin:0;font-size:22px;font-weight:800;">Admin Access</h2>
+                    <p id="adminLockMsg" style="margin:0;color:var(--text-secondary);font-size:14px;">Admin tools are only available to the site owner.</p>
+                </div>
+
+                <!-- Admin content (hidden until unlocked) -->
+                <div id="adminContent" style="display:none;">
+                    <div id="adNoSelfGive" style="margin:0 0 14px;padding:12px 16px;border-radius:12px;background:rgba(239,68,68,.16);border:2px solid #ef4444;color:#fecaca;font-size:17px;font-weight:900;text-align:center;letter-spacing:.3px;">🚫 <b>NO GIVING YOURSELF XP OR COINS.</b></div>
+                    <div class="content-header">
+                        <h1>🛡️ Admin Panel</h1>
+                        <p>Manage users — timeouts, bans, calls</p>
+                    </div>
+
+                    <!-- Quick actions -->
+                    <section class="ad-card ad-legacy" id="adLegacyQuick" data-page="site">
+                    <div class="ad-head"><h2>⚡ Quick actions</h2></div>
+                    <div class="admin-quick-row">
+                        <button class="admin-quick-btn" id="adminClearChatsBtn">🗑️ Clear All Chats</button>
+                        <button class="admin-quick-btn" id="adminPostAnnouncementBtn">📢 Post Announcement</button>
+                        <button class="admin-quick-btn danger" id="adminLockdownBtn">🔒 Lockdown Mode</button>
+                        <button class="admin-quick-btn" id="adminCallMeetingBtn">📋 Call Meeting</button>
+                    </div>
+                    <div id="adminMeetingRow" style="display:none;margin-bottom:16px;max-width:600px;">
+                        <input type="text" id="adminMeetingTitleInput" class="chat-input" placeholder="Meeting title..." style="margin-bottom:8px;width:100%;box-sizing:border-box;">
+                        <div style="display:flex;gap:8px;">
+                            <button class="admin-quick-btn" id="adminStartMeetingBtn">Start Meeting</button>
+                            <button class="admin-quick-btn" id="adminCancelMeetingBtn">Cancel</button>
+                        </div>
+                    </div>
+                    <div id="adminAnnouncementRow" style="display:none;margin-bottom:16px;max-width:600px;">
+                        <textarea id="adminAnnouncementText" placeholder="Announcement text..." style="width:100%;background:var(--bg-card);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:12px;color:#fff;font-size:13px;resize:vertical;min-height:60px;font-family:inherit;box-sizing:border-box;margin-bottom:8px;"></textarea>
+                        <div style="display:flex;gap:8px;">
+                            <button class="admin-quick-btn" id="adminPostBtn">Post</button>
+                            <button class="admin-quick-btn" id="adminClearAnnBtn">Clear</button>
+                        </div>
+                    </div>
+
+                    </section>
+
+                    <!-- User list -->
+                    <section class="ad-card ad-legacy" id="adLegacyUsers" data-page="mod">
+                    <div class="ad-head"><h2>👥 Everyone online / calls</h2></div>
+                    <div id="adminUserList" style="display:flex;flex-direction:column;gap:10px;max-width:700px;"></div>
+                    </section>
+
+                    <!-- Admin-Only Chat -->
+                    <!-- Retired Oct 14 2026: the 💬 Admin chat page (admintools.js) replaced it. data-page="retired" = never shown; kept so script.js finds its elements. -->
+                    <section class="ad-card ad-legacy" id="adLegacyChat" data-page="retired" hidden>
+                    <div class="ad-head"><h2>💬 Admin chat</h2></div>
+                    <div class="chat-container" style="max-width:700px;max-height:400px;">
+                        <div class="chat-messages" id="announcements-messages" style="max-height:300px;"></div>
+                        <div class="chat-input-container">
+                            <input type="text" class="chat-input" id="adminChatInput" placeholder="Chat with other admins...">
+                            <button class="send-btn" id="adminChatSendBtn">Send 📢</button>
+                        </div>
+                    </div>
+
+                    </section>
+
+                    <!-- Reports queue (modtools.js) -->
+                    <section class="ad-card ad-legacy" id="adLegacyReports" data-page="mod">
+                    <div class="ad-head"><h2>🚩 Reports <span id="modReportsCount" class="admin-count-chip"></span></h2></div>
+                    <div class="admin-filter-row">
+                        <button class="admin-quick-btn mod-filter active" data-status="open">Open</button>
+                        <button class="admin-quick-btn mod-filter" data-status="all">All</button>
+                    </div>
+                    <div id="modReportsList" class="mod-reports-list"></div>
+
+                    </section>
+
+                    <!-- Scheduled announcements (scheduler.js) -->
+                    <section class="ad-card ad-legacy" id="adLegacySched" data-page="site">
+                    <div class="ad-head"><h2>⏰ Scheduled announcements</h2></div>
+                    <p class="admin-hint">Posts automatically while an owner has Orbit open at or after the scheduled time — this site has no server, so it can't fire if nobody's tab is open.</p>
+                    <div class="sched-composer">
+                        <textarea id="schedText" class="sched-textarea" placeholder="Announcement text..." maxlength="400"></textarea>
+                        <input type="datetime-local" id="schedWhen" class="sched-datetime">
+                        <button class="admin-quick-btn" id="schedAddBtn">Schedule</button>
+                    </div>
+                    <div id="schedList" class="sched-list"></div>
+
+                    </section>
+
+                    <!-- Admin audit log (modtools.js) -->
+                    <section class="ad-card ad-legacy" id="adLegacyAudit" data-page="logs">
+                    <div class="ad-head"><h2>🧾 Audit log</h2></div>
+                    <p class="admin-hint">What you and the other owner have done — append-only, can't be edited or deleted.</p>
+                    <div id="auditLogList" class="audit-log-list"></div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Meeting Tab (dynamically shown when admin calls a meeting) -->
+            <div class="tab-content" id="meeting">
+                <div class="meeting-header">
+                    <div class="meeting-header-top">
+                        <div class="meeting-header-icon">📋</div>
+                        <div class="meeting-header-info">
+                            <h1 id="meetingTitle">Meeting</h1>
+                            <p id="meetingHost">Hosted by Admin</p>
+                        </div>
+                        <div class="meeting-header-stats">
+                            <div class="meeting-stat">
+                                <span class="meeting-stat-label">Duration</span>
+                                <span class="meeting-stat-value" id="meetingDuration">0:00</span>
+                            </div>
+                            <div class="meeting-stat">
+                                <span class="meeting-stat-label">Attendees</span>
+                                <span class="meeting-stat-value" id="meetingAttendeeCount">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Admin-only: End meeting -->
+                    <div id="meetingAdminBar" style="display:none;">
+                        <button class="admin-quick-btn danger" id="meetingEndBtn">End Meeting</button>
+                    </div>
+                </div>
+
+                <!-- Admin-only: Post topic -->
+                <div id="meetingPostTopicRow" style="display:none;margin-bottom:20px;max-width:700px;">
+                    <div class="admin-section-label">Post a Topic</div>
+                    <textarea id="meetingTopicInput" class="meeting-textarea" placeholder="Write a discussion topic or agenda item..."></textarea>
+                    <button class="admin-quick-btn" id="meetingPostTopicBtn">Post Topic</button>
+                </div>
+
+                <div style="display:flex;gap:24px;flex-wrap:wrap;max-width:1000px;">
+                    <!-- Topics & Replies -->
+                    <div style="flex:2;min-width:300px;">
+                        <div class="admin-section-label">Discussion Topics</div>
+                        <div id="meeting-topics" style="display:flex;flex-direction:column;gap:16px;"></div>
+                        <p id="meetingNoTopics" style="color:var(--text-secondary);font-size:14px;">No topics posted yet. Waiting for the host...</p>
+                    </div>
+
+                    <!-- Suggestions -->
+                    <div style="flex:1;min-width:250px;">
+                        <div class="admin-section-label">Suggestions</div>
+                        <div class="meeting-suggestion-input-row">
+                            <input type="text" class="chat-input" id="meetingSuggestionInput" placeholder="Submit a suggestion...">
+                            <button class="send-btn" id="meetingSuggestionBtn">Send</button>
+                        </div>
+                        <div id="meeting-suggestions" style="display:flex;flex-direction:column;gap:10px;margin-top:12px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orbit AI full page (built by orbitai.js) -->
+            <div class="tab-content" id="extras"></div>
+            <div class="tab-content" id="market"></div>
+            <div class="tab-content" id="orbitai"></div>
+            <!-- Claude page: only the boss + Holden (built by claudeline.js) -->
+            <div class="tab-content" id="claudeline"></div>
+
+            <!-- Rewards Tab (built by rewards.js) -->
+            <div class="tab-content" id="rewards">
+                <div class="content-header">
+                    <h1>🎁 Rewards</h1>
+                    <p>Level up, earn coins, keep your streak and collect badges</p>
+                </div>
+                <div id="rwRoot"></div>
+            </div>
+
+            <!-- Messages Tab (DMs) -->
+            <div class="tab-content" id="messages">
+                <div class="dm-layout" id="dmLayout">
+                    <aside class="dm-side">
+                        <div class="dm-side-head">
+                            <h1>Messages</h1>
+                            <button type="button" class="gd-new-btn" id="gdNewBtn" title="New group chat">＋ Group</button>
+                        </div>
+                        <input type="text" id="dmSearch" class="dm-search" placeholder="🔍 Search or start a new chat…" autocomplete="off">
+                        <div class="dm-list">
+                            <div id="gdList"></div>
+                            <div id="dmList"></div>
+                        </div>
+                    </aside>
+                    <section class="dm-pane">
+                        <div class="dm-empty" id="dmEmpty">
+                            <div class="dm-empty-icon">💌</div>
+                            <h2>Your messages</h2>
+                            <p>Pick a conversation, or search for someone to start one.</p>
+                        </div>
+                        <div class="dm-convo" id="dmConvo" hidden>
+                            <header class="dm-head">
+                                <button class="dm-back" id="dmBack" aria-label="Back">←</button>
+                                <button class="dm-head-person" id="dmHeadPerson" title="View profile">
+                                    <span class="dm-avatar" id="dmHeadAvatar"></span>
+                                    <span class="dm-head-text">
+                                        <span class="dm-head-name" id="dmHeadName"></span>
+                                        <span class="dm-head-status" id="dmHeadStatus"></span>
+                                    </span>
+                                </button>
+                                <button class="dm-head-btn" id="dmCallBtn" title="Video call">📹 Call</button>
+                            </header>
+                            <div class="dm-messages" id="dmMessages"></div>
+                            <div class="dm-compose">
+                                <input type="text" id="dmInput" class="chat-input dm-input" placeholder="Message…" autocomplete="off" maxlength="2000">
+                                <button id="dmSendBtn" class="send-btn dm-send">Send</button>
+                            </div>
+                        </div>
+                        <!-- Group chat pane (groupdms.js) -->
+                        <div class="dm-convo" id="gdConvo" hidden>
+                            <header class="dm-head">
+                                <button class="dm-back" id="gdBack" aria-label="Back">←</button>
+                                <div class="dm-head-person gd-head">
+                                    <span class="dm-avatar"><span>👥</span></span>
+                                    <span class="dm-head-text">
+                                        <span class="dm-head-name" id="gdHeadName"></span>
+                                        <span class="dm-head-status" id="gdHeadStatus"></span>
+                                    </span>
+                                </div>
+                                <button class="dm-head-btn" id="gdAddBtn" title="Add people">➕ Add</button>
+                                <button class="dm-head-btn gd-menu-btn" id="gdMenuBtn" title="Group options">⋯</button>
+                            </header>
+                            <div class="dm-messages" id="gdMessages"></div>
+                            <div class="dm-compose">
+                                <input type="text" id="gdInput" class="dm-input" placeholder="Message the group… (@name pings)" autocomplete="off" maxlength="2000">
+                                <button id="gdSendBtn" class="send-btn dm-send">Send</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Friends Tab (id stays "contacts" so existing links keep working) -->
+            <div class="tab-content" id="contacts">
+                <div class="content-header">
+                    <h1>👥 Friends</h1>
+                    <p>Your friends, friend requests, and everyone on Orbit</p>
+                </div>
+                <div class="contacts-search-row">
+                    <input type="text" id="contactsSearch" class="contacts-search-input" placeholder="🔍 Search by name...">
+                </div>
+                <div id="contactsSignedOut" style="text-align:center;padding:60px 20px;color:var(--text-secondary);">
+                    <div style="font-size:48px;margin-bottom:12px;">👥</div>
+                    <p>Sign in to see your friends</p>
+                </div>
+                <div id="contactsContent" style="display:none;">
+                    <div>
+                        <div class="contacts-section-label">Everyone on Orbit</div>
+                        <div id="contactsAllList" class="contacts-list"></div>
+                        <div id="contactsAllEmpty" class="contacts-empty" style="display:none;">No users found</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calls Tab -->
+            <div class="tab-content" id="calls">
+                <div class="content-header">
+                    <h1>📹 Calls</h1>
+                    <p>Your recent video calls</p>
+                </div>
+                <div id="callsSignedOut" style="text-align:center;padding:60px 20px;color:var(--text-secondary);">
+                    <div style="font-size:48px;margin-bottom:12px;">📹</div>
+                    <p>Sign in to see your call history</p>
+                </div>
+                <div id="callsContent" style="display:none;">
+                    <div id="callHistoryList" style="display:flex;flex-direction:column;gap:10px;max-width:480px;"></div>
+                    <div id="callHistoryEmpty" style="display:none;text-align:center;padding:60px 20px;color:var(--text-secondary);">
+                        <div style="font-size:48px;margin-bottom:12px;">📵</div>
+                        <p>No recent calls yet.<br>Open a DM and tap <strong>📹 Call</strong> to start one.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div class="tab-content" id="settings">
+              <div class="neo-settings">
+                <aside class="neo-set-nav" id="neoSetNav" aria-label="Settings sections"></aside>
+                <div class="neo-set-body" id="neoSetBody">
+                <h1 class="settings-title">Settings</h1>
+
+                <!-- Profile Card -->
+                <div class="settings-card profile-card">
+                    <div class="profile-row">
+                        <div class="profile-avatar" id="settingsAvatar">👤</div>
+                        <div class="profile-info">
+                            <div class="profile-name" id="settingsName">Not signed in</div>
+                            <div class="profile-email" id="settingsEmail">Sign in to access all features</div>
+                        </div>
+                        <button class="btn-signout" id="signOutBtn">Sign Out</button>
+                    </div>
+                    <div class="status-input-row" id="statusInputRow" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.07);display:none;gap:8px;align-items:center;">
+                        <select id="statusEmoji" style="background:var(--bg-hover);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px;color:#fff;font-size:18px;cursor:pointer;">
+                            <option>😊</option><option>📚</option><option>🔥</option><option>😴</option>
+                            <option>🎮</option><option>🎵</option><option>💪</option><option>🤯</option>
+                            <option>☕</option><option>🏃</option><option>✏️</option><option>🌙</option>
+                        </select>
+                        <input type="text" id="statusText" placeholder="Set a status..." class="chat-input" style="flex:1;padding:8px 12px;" maxlength="40">
+                        <select id="statusFor" class="chat-input" style="width:auto;padding:8px;" title="Clear after"><option value="0">Keep</option><option value="1800000">30 min</option><option value="3600000">1 hour</option><option value="14400000">4 hours</option><option value="86400000">1 day</option><option value="604800000">1 week</option></select>
+                        <button id="saveStatusBtn" class="send-btn" style="padding:9px 16px;font-size:13px;">Set</button>
+                    </div>
+                </div>
+
+                <div class="settings-card" id="neoYouCard">
+                    <div class="settings-card-header">
+                        <span class="settings-card-icon">🎂</span>
+                        <span class="settings-card-title">Birthday & You</span>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Nickname</div>
+                            <div class="settings-row-desc">Your name everywhere on Orbit — chat, profile, leaderboards, friends. The Home greeting still uses your real name.</div>
+                        </div>
+                        <div class="nick-row"><input type="text" class="neo-input" id="nickInput" maxlength="24" placeholder="Your real name" autocomplete="off"><button type="button" class="nick-save" id="nickSave">Save</button></div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Birthday</div>
+                            <div class="settings-row-desc">Only you can see the date. On the day, everyone sees a 🎂 badge on your profile and you get a party.</div>
+                        </div>
+                        <div class="neo-bday"><select id="neoBdayMonth" class="neo-input"><option value="">Month</option><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><select id="neoBdayDay" class="neo-input"><option value="">Day</option><option value="01">1</option><option value="02">2</option><option value="03">3</option><option value="04">4</option><option value="05">5</option><option value="06">6</option><option value="07">7</option><option value="08">8</option><option value="09">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select><button type="button" class="neo-pill-btn" id="neoBdaySave">Save</button></div>
+                    </div>
+                    <div class="settings-row" id="neoBdayTestRow" hidden>
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Test birthday</div>
+                            <div class="settings-row-desc">Throws your birthday party right now and shows the badge today</div>
+                        </div>
+                        <button type="button" class="neo-pill-btn" id="neoBdayTest">🎉 Test</button>
+                    </div>
+                </div>
+
+                <div class="settings-card" id="neoPersonalCard">
+                    <div class="settings-card-header">
+                        <span class="settings-card-icon">✨</span>
+                        <span class="settings-card-title">Personalize</span>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Theme</div>
+                            <div class="settings-row-desc">Light, dark, match your device, or 💜 Classic (the old ChatBase look)</div>
+                        </div>
+                        <div class="neo-seg tt-theme-seg"><button type="button" data-tt-theme="auto">Auto</button><button type="button" data-tt-theme="light">Light</button><button type="button" data-tt-theme="dark">Dark</button><button type="button" data-tt-theme="classic" title="The old 2025 ChatBase look">💜 Classic</button></div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Accent color</div>
+                            <div class="settings-row-desc">Pick any color you like</div>
+                        </div>
+                        <div class="neo-accent-row"><input type="color" id="neoAccentPick" value="#8ab4ff" aria-label="Custom accent color"><button type="button" class="neo-pill-btn" id="neoAccentReset">Reset</button></div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Font</div>
+                            <div class="settings-row-desc">Changes the whole app</div>
+                        </div>
+                        <div class="neo-seg" data-pref="font"><button type="button" data-v="tight">Modern</button><button type="button" data-v="rounded">Rounded</button><button type="button" data-v="serif">Classic</button><button type="button" data-v="mono">Code</button></div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Corners</div>
+                            <div class="settings-row-desc">How round everything is</div>
+                        </div>
+                        <div class="neo-seg" data-pref="corners"><button type="button" data-v="round">Round</button><button type="button" data-v="soft">Soft</button><button type="button" data-v="sharp">Sharp</button></div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Glass</div>
+                            <div class="settings-row-desc">How see-through panels are</div>
+                        </div>
+                        <div class="neo-seg" data-pref="glass"><button type="button" data-v="clear">Clear</button><button type="button" data-v="frosted">Frosted</button><button type="button" data-v="solid">Solid</button></div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Text size</div>
+                            <div class="settings-row-desc">Make everything bigger or smaller</div>
+                        </div>
+                        <div class="neo-seg" data-pref="size"><button type="button" data-v="sm">S</button><button type="button" data-v="md">M</button><button type="button" data-v="lg">L</button><button type="button" data-v="xl">XL</button></div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Sidebar</div>
+                            <div class="settings-row-desc">Slide open on hover, or always show names</div>
+                        </div>
+                        <div class="neo-seg" data-pref="sidebar"><button type="button" data-v="rail">Slide</button><button type="button" data-v="pinned">Always open</button></div>
+                    </div>
+                </div>
+
+                <div class="settings-card" id="neoHomeCard">
+                    <div class="settings-card-header">
+                        <span class="settings-card-icon">🏠</span>
+                        <span class="settings-card-title">Home Screen</span>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Clock</div>
+                            <div class="settings-row-desc">12-hour or 24-hour time</div>
+                        </div>
+                        <div class="neo-seg" data-pref="clock"><button type="button" data-v="12">12h</button><button type="button" data-v="24">24h</button></div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Show seconds</div>
+                            <div class="settings-row-desc">Adds seconds to the big clock</div>
+                        </div>
+                        <label class="toggle"><input type="checkbox" data-pref="seconds"><span class="toggle-track"></span></label>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Weather</div>
+                            <div class="settings-row-desc">Shows under the clock</div>
+                        </div>
+                        <label class="toggle"><input type="checkbox" data-pref="weather"><span class="toggle-track"></span></label>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Weather place</div>
+                            <div class="settings-row-desc">Type a city, or use your location</div>
+                        </div>
+                        <div class="neo-place"><input type="text" class="neo-input" id="neoPlaceInput" placeholder="City, e.g. Pittsburgh" maxlength="60"><button type="button" class="neo-pill-btn" id="neoPlaceSearch">Set</button><button type="button" class="neo-pill-btn" id="neoPlaceGeo" title="Use my location">📍</button></div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Temperature</div>
+                            <div class="settings-row-desc">Fahrenheit or Celsius</div>
+                        </div>
+                        <div class="neo-seg" data-pref="unit"><button type="button" data-v="f">°F</button><button type="button" data-v="c">°C</button></div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Battery</div>
+                            <div class="settings-row-desc">Shows your real battery % under the clock</div>
+                        </div>
+                        <label class="toggle"><input type="checkbox" data-pref="battery"><span class="toggle-track"></span></label>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Birthday countdown</div>
+                            <div class="settings-row-desc">Days until your birthday</div>
+                        </div>
+                        <label class="toggle"><input type="checkbox" data-pref="bdayCount"><span class="toggle-track"></span></label>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Tiles</div>
+                            <div class="settings-row-desc">Choose what shows on Home</div>
+                        </div>
+                        <div class="neo-chips"><label class="neo-chipbox"><input type="checkbox" data-pref="tOnline"><span>Online</span></label><label class="neo-chipbox"><input type="checkbox" data-pref="tJump"><span>Jump In</span></label><label class="neo-chipbox"><input type="checkbox" data-pref="tBoard"><span>Leaderboard</span></label><label class="neo-chipbox"><input type="checkbox" data-pref="tTools"><span>Tools</span></label><label class="neo-chipbox"><input type="checkbox" data-pref="tFriends"><span>Friends</span></label><label class="neo-chipbox"><input type="checkbox" data-pref="tShorts"><span>Shorts</span></label><label class="neo-chipbox"><input type="checkbox" data-pref="tQotd"><span>Question</span></label><label class="neo-chipbox"><input type="checkbox" data-pref="tCountdown"><span>Countdowns</span></label></div>
+                    </div>
+                </div>
+
+                <div class="settings-card" id="neoEffectsCard">
+                    <div class="settings-card-header">
+                        <span class="settings-card-icon">↺</span>
+                        <span class="settings-card-title">Reset</span>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Reset personalization</div>
+                            <div class="settings-row-desc">Put every option on this page back to default</div>
+                        </div>
+                        <button type="button" class="neo-pill-btn neo-danger" id="neoPrefsReset">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Appearance Section -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <span class="settings-card-icon">🎨</span>
+                        <span class="settings-card-title">Appearance</span>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">App Theme</div>
+                            <div class="settings-row-desc">Pick your accent color</div>
+                        </div>
+                        <div class="theme-swatches">
+                            <button class="theme-swatch" data-theme="purple" style="background:#7c3aed;" title="Purple"></button>
+                            <button class="theme-swatch" data-theme="blue" style="background:#3b82f6;" title="Blue"></button>
+                            <button class="theme-swatch" data-theme="green" style="background:#10b981;" title="Green"></button>
+                            <button class="theme-swatch" data-theme="orange" style="background:#f59e0b;" title="Orange"></button>
+                            <button class="theme-swatch" data-theme="pink" style="background:#ec4899;" title="Pink"></button>
+                        </div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Compact Mode</div>
+                            <div class="settings-row-desc">Reduce spacing for more content</div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="compactMode">
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Show Timestamps</div>
+                            <div class="settings-row-desc">Display time on messages</div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="showTimestamps" checked>
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Chat Section -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <span class="settings-card-icon">💬</span>
+                        <span class="settings-card-title">Chat</span>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Message Sounds</div>
+                            <div class="settings-row-desc">Play sound for new messages</div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="messageSounds" checked>
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Desktop Notifications</div>
+                            <div class="settings-row-desc">Browser notifications for messages</div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="desktopNotifications">
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Enter to Send</div>
+                            <div class="settings-row-desc">Press Enter to send messages</div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="enterToSend" checked>
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Quick Escape Section -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <span class="settings-card-icon">🚀</span>
+                        <span class="settings-card-title">Quick Escape</span>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-title">Escape Destination</div>
+                            <div class="settings-row-desc">Press ESC key to instantly navigate here</div>
+                        </div>
+                        <select id="escapeResource" class="settings-dropdown">
+                            <option value="https://launchpad.classlink.com/plsd">PLSD Classlink</option>
+                            <option value="https://classroom.google.com">Google Classroom</option>
+                            <option value="https://www.khanacademy.org">Khan Academy</option>
+                            <option value="https://quizlet.com">Quizlet</option>
+                            <option value="https://www.desmos.com/calculator">Desmos</option>
+                            <option value="https://docs.google.com">Google Docs</option>
+                            <option value="https://drive.google.com">Google Drive</option>
+                            <option value="none">Disabled</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Admin access code — filled in by fulladmin.js -->
+                <div class="settings-card" id="faSettingsCard"></div>
+
+                <!-- Save Button -->
+                <button class="settings-save-btn" id="saveSettingsBtn">Save Changes</button>
+                </div>
+              </div>
+            </div>
+            <!-- Confessions Tab -->
+            <div class="tab-content" id="confessions">
+                <div class="content-header">
+                    <h1>🎭 Confessions</h1>
+                    <p>Anonymous confessions — be real, be kind 💜</p>
+                </div>
+                <div class="chat-container">
+                    <div class="chat-messages" id="confessions-messages"></div>
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" placeholder="Confess anonymously...">
+                        <button class="send-btn">Confess 🎭</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kudos Tab -->
+            <div class="tab-content" id="kudos">
+                <div class="content-header">
+                    <h1>👏 Kudos</h1>
+                    <p>Give someone a shoutout — tell them what you noticed</p>
+                </div>
+                <div class="kd-composer">
+                    <input type="text" id="kdTo" class="kd-input" placeholder="Who's it for? (name)" maxlength="40">
+                    <input type="text" id="kdText" class="kd-input" placeholder="What did they do?" maxlength="200">
+                    <button id="kdPostBtn" class="send-btn">Give Kudos 👏</button>
+                </div>
+                <div id="kdFeed" class="kd-feed"></div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Live Announcement Bar -->
+    <div id="liveBanner" style="position:fixed;bottom:0;left:260px;right:0;background:linear-gradient(135deg,rgba(109,40,217,0.97),rgba(37,99,235,0.95));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:18px 28px;align-items:center;gap:16px;z-index:200;border-top:2px solid rgba(255,255,255,0.18);box-shadow:0 -4px 40px rgba(124,58,237,0.5);">
+        <span id="liveBannerIcon" style="font-size:28px;flex-shrink:0;">📢</span>
+        <div style="flex:1;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-bottom:3px;">Announcement</div>
+            <span id="liveBannerText" style="font-size:16px;font-weight:600;color:#fff;line-height:1.4;"></span>
+        </div>
+        <button id="liveBannerClose" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);border-radius:50%;width:32px;height:32px;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.2s;">✕</button>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div id="profileModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:500;align-items:center;justify-content:center;">
+        <div style="background:var(--bg-card);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:32px;min-width:280px;max-width:340px;text-align:center;position:relative;">
+            <button id="profileModalClose" style="position:absolute;top:12px;right:14px;background:none;border:none;color:var(--text-secondary);font-size:20px;cursor:pointer;">✕</button>
+            <div id="profileModalAvatar" style="width:72px;height:72px;border-radius:50%;background:var(--bg-hover);display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 14px;border:3px solid rgba(124,58,237,0.5);overflow:hidden;"></div>
+            <div id="profileModalName" style="font-size:20px;font-weight:700;margin-bottom:4px;"></div>
+            <div id="profileModalStatus" style="font-size:13px;color:var(--text-secondary);margin-bottom:20px;">Orbit User</div>
+            <button id="profileModalDM" style="background:var(--gradient-purple);border:none;border-radius:10px;padding:10px 24px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;">💬 Send DM</button>
+        </div>
+    </div>
+
+    <!-- Video Call Modal (fullscreen) -->
+    <div id="videoCallModal" class="vc-pip" style="display:none;">
+        <!-- Drag handle / Top bar -->
+        <div class="vc-topbar" id="vcDragHandle">
+            <div class="vc-topbar-left">
+                <span class="vc-connected-dot"></span>
+                <span id="videoCallTitle" class="vc-title">Video Call</span>
+                <span id="callStatus" class="vc-status">Connecting...</span>
+            </div>
+            <div class="vc-topbar-actions">
+                <button class="vc-size-btn" id="vcExpandBtn" title="Expand">⛶</button>
+            </div>
+        </div>
+
+        <!-- Videos -->
+        <div class="vc-stage" id="vcStage">
+            <video id="remoteVideo" class="vc-remote" autoplay playsinline></video>
+            <span class="vc-name-tag" id="remoteVideoLabel">Connecting...</span>
+            <!-- PiP self view -->
+            <div class="vc-self-wrap" id="vcSelfWrap">
+                <video id="localVideo" class="vc-local" autoplay muted playsinline></video>
+                <span class="vc-name-tag vc-name-self">You</span>
+            </div>
+        </div>
+
+        <!-- Controls bar — Discord-style floating pill -->
+        <div class="vc-controls">
+            <button class="vc-btn vc-btn-toggle" id="vcMuteBtn" title="Mute mic">🎙️</button>
+            <button class="vc-btn vc-btn-toggle" id="vcCamBtn" title="Toggle camera">📷</button>
+            <button class="vc-btn vc-btn-toggle" id="vcShareBtn" title="Share screen">🖥️</button>
+            <button class="vc-btn vc-btn-end" id="endCallBtn" title="End call">📵</button>
+        </div>
+    </div>
+
+    <!-- Group Call Modal -->
+    <div id="groupCallModal" style="display:none;position:fixed;inset:0;background:#0a0a0a;z-index:901;flex-direction:column;">
+        <div class="vc-topbar" id="gcDragHandle">
+            <div class="vc-topbar-left">
+                <span class="vc-connected-dot"></span>
+                <span id="groupCallTitle" class="vc-title">👥 Group Call</span>
+                <span id="groupCallStatus" class="vc-status">Connecting...</span>
+            </div>
+            <div class="vc-topbar-actions">
+                <button class="vc-size-btn" id="gcExpandBtn" title="Minimize">⊡</button>
+            </div>
+        </div>
+        <div id="groupCallGrid" style="flex:1;display:grid;gap:8px;padding:12px;overflow:hidden;align-items:center;justify-items:center;"></div>
+        <div class="vc-controls">
+            <button class="vc-btn" id="gcMuteBtn" title="Mute mic">🎙️</button>
+            <button class="vc-btn" id="gcCamBtn" title="Toggle camera">📷</button>
+            <button class="vc-btn vc-btn-end" id="gcLeaveBtn" title="Leave call">📵 Leave</button>
+        </div>
+    </div>
+
+    <!-- Group Call Join Banner (per room, shown above chat) -->
+    <div id="groupCallJoinBanner" style="display:none;position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--bg-card);border:1px solid rgba(16,185,129,0.4);border-radius:14px;padding:12px 20px;z-index:400;box-shadow:0 4px 24px rgba(0,0,0,0.4);display:none;align-items:center;gap:12px;white-space:nowrap;">
+        <span style="color:#10b981;font-weight:700;" id="groupCallJoinText">🔴 Live group call in General</span>
+        <button id="groupCallJoinBtn" style="background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.4);border-radius:8px;padding:7px 16px;color:#10b981;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;">Join</button>
+    </div>
+
+    <!-- Incoming Call Banner -->
+    <div id="incomingCallBanner" style="display:none;position:fixed;top:24px;right:24px;background:var(--bg-card);border:1px solid rgba(16,185,129,0.4);border-radius:16px;padding:16px 20px;z-index:950;box-shadow:0 8px 32px rgba(0,0,0,0.5);min-width:260px;">
+        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:6px;">Incoming Call</div>
+        <div id="incomingCallText" style="font-size:16px;font-weight:700;margin-bottom:14px;">📹 Someone is calling...</div>
+        <div style="display:flex;gap:8px;">
+            <button id="acceptCallBtn" style="flex:1;background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.4);border-radius:8px;padding:9px;color:#10b981;cursor:pointer;font-size:14px;font-family:inherit;">✅ Accept</button>
+            <button id="rejectCallBtn" style="flex:1;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:9px;color:#f87171;cursor:pointer;font-size:14px;font-family:inherit;">❌ Decline</button>
+        </div>
+    </div>
+
+    <!-- Email sign-in -->
+    <div id="authModal" class="auth-modal hidden">
+        <form class="auth-box" id="authForm" novalidate>
+            <button type="button" class="auth-close" id="authClose" aria-label="Close">✕</button>
+            <div class="auth-brand">Orbit</div>
+            <h2 id="authTitle">Sign in</h2>
+            <p class="auth-need">Sign in with your school email to use Orbit.</p>
+            <button type="button" class="auth-google hidden" id="authGoogle">
+                <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-2.7-.4-4H24v7.3h12.1c-.2 2-1.6 5-4.5 7l-.1.3 6.5 5 .5.1c4.1-3.8 6.6-9.4 6.6-15.7"/>
+                    <path fill="#34A853" d="M24 46c5.9 0 10.9-1.9 14.5-5.3l-6.9-5.4c-1.9 1.3-4.4 2.2-7.6 2.2-5.8 0-10.7-3.8-12.5-9.1l-.3028 7-7.1 5.5C7.7 41 15.3 46 24 46"/>
+                    <path fill="#FBBC05" d="M11.5 28.4c-.5-1.4-.7-2.9-.7-4.4s.3-3 .7-4.4v-.3l-7.2-5.6-.2.1A22 22 0 0 0 2 24c0 3.5.9 6.9 2.3 9.9z"/>
+                    <path fill="#EA4335" d="M24 10.5c4.1 0 6.9 1.8 8.5 3.3l6.2-6C34.9 4.3 29.9 2 24 2 15.3 2 7.7 7 4.1 14.1l7.4 5.5c1.8-5.3 6.7-9.1 12.5-9.1"/>
+                </svg>
+                Sign in with Google
+            </button>
+            <div id="authGisBtn" class="auth-gis hidden"></div>
+            <div class="auth-error" id="authError"></div>
+            <p class="auth-fine">Only <b>@students.plsd.us</b> emails can make an account.</p>
+            <div id="authEmailWrap">
+                <input type="text" id="authName" class="auth-input hidden" placeholder="Display name" maxlength="30" autocomplete="nickname">
+                <input type="email" id="authEmail" class="auth-input" placeholder="Email" autocomplete="email">
+                <input type="password" id="authPassword" class="auth-input" placeholder="Password" autocomplete="current-password">
+                <button type="submit" class="auth-submit" id="authSubmit">Sign in</button>
+                <button type="button" class="auth-link" id="authForgot">Forgot password?</button>
+                <div class="auth-switch">
+                    <span id="authSwitchText">No account?</span>
+                    <button type="button" class="auth-link" id="authSwitch">Create one</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Firebase SDK -->
+<!-- Google sign-in script: loaded by firebase-config.js only when GOOGLE_ON (speed, Oct 15 2026) -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-check-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<script src="hosting.js"></script>
+<script src="owners.js"></script>
+<script src="badwords.js?v=3"></script>
+<script src="leakguard.js"></script>
+<script src="firebase-config.js"></script>
+<script src="fulladmin.js"></script>
+<script src="admintoggle.js"></script>
+<script src="shell.js"></script>
+<script src="orbit.js"></script>
+<script src="ytv.js"></script>
+<script src="orbitnav.js"></script>
+<script src="orbitset.js"></script>
+<script src="orbitpages.js"></script>
+<script src="nova.js"></script>
+<script src="ios.js"></script>
+<script src="snow.js"></script>
+<script src="phonemenus.js"></script>
+<script src="composer.js"></script>
+<script src="hubflags.js"></script>
+<script src="versionwatch.js"></script>
+<script src="orbitai.js"></script>
+    <script src="orbitai-page.js"></script>
+    <script src="claudeline.js"></script>
+    <script src="gamecurate.js"></script>
+    <script src="visitor380.js"></script>
+    <script src="defcon380.js"></script>
+    <script src="chat380.js"></script>
+    <script src="games380b.js"></script>
+    <script src="collect380.js"></script>
+    <script src="tripwire380.js"></script>
+    <script src="wm380.js"></script>
+    <script src="extras380.js"></script>
+    <script src="extras380b.js"></script>
+    <script src="extras380c.js"></script>
+    <script src="market380.js"></script>
+    <script src="games380.js"></script>
+<script src="ownerguard.js"></script>
+<script src="health.js"></script>
+<script src="r2opslive.js"></script>
+<script src="r2stealth-skins.js"></script>
+<script src="decoy.js"></script>
+<script src="r2stealth.js"></script>
+<script src="arcadegames.js"></script>
+<script src="script.js"></script>
+    <script src="future.js"></script>
+    <script src="beyond.js"></script>
+    <script src="drawgame.js"></script>
+    <script src="triviagame.js"></script>
+    <script src="safety.js"></script>
+    <script src="acctdelete.js"></script>
+    <script src="consent.js"></script>
+    <script src="gamelayout.js"></script>
+    <script src="buddyart.js"></script>
+    <script src="rewards.js"></script>
+    <script src="memes.js"></script>
+    <script src="kudos.js"></script>
+    <script src="onlinefriends.js"></script>
+    <script src="adminload.js"></script>   <!-- ⚡ admin files + some tab files load from here, only when needed (CLAUDE.md) -->
+    <script src="chattools.js"></script>
+    <script src="notify.js"></script>
+    <script src="sitewide.js"></script>
+    <script src="r2ent-live.js"></script>
+    <script src="r2profile.js"></script>
+    <script src="r2theme.js"></script>
+    <script src="joinpop.js?v=2"></script>
+    <script src="wordgame.js"></script>
+    <script src="qotd.js"></script>
+    <script src="groupdms.js"></script>
+    <script src="pack2live.js"></script>
+    <script src="reloader.js?v=2"></script>
+    <script src="roommoves.js"></script>
+    <script src="chaos.js"></script>
+    <script src="bossraid.js"></script>
+    <script src="liveevents.js"></script>
+    <script src="numbergame.js"></script>
+    <script src="spirit.js"></script>
+    <script src="ownerflex.js"></script>
+    <script src="partygames.js"></script>
+    <script src="ownercosmetics.js"></script>
+    <script src="showcase.js"></script>
+    <script src="clans.js"></script>
+    <script src="badgemaker.js"></script>
+    <script src="seasonpass.js"></script>
+    <script src="legacy.js"></script>
+    <script src="quarantine.js"></script>
+    <script src="meetingplus.js"></script>
+    <script src="secretsanta.js"></script>
+    <script src="arcade2.js"></script>
+    <script src="arcade3.js"></script>
+    <script src="dailylogin.js"></script>
+    <script src="casino.js"></script>
+    <script src="arcade4.js"></script>
+    <script src="mememaker.js"></script>
+    <script src="stories.js"></script>
+    <script src="watchparty.js"></script>
+    <script src="economy.js"></script>
+    <script src="onboarding.js"></script>
+    <script src="qol.js"></script>
+    <script src="quests.js"></script>
+    <script src="saved.js"></script>
+    <script src="chatplus.js"></script>
+    <script src="profileplus.js"></script>
+    <script src="homeplus.js"></script>
+    <script src="playplus.js"></script>
+    <script src="r2arcade.js"></script>
+    <script src="r2arcade-page.js"></script>
+    <script src="r2arcade-play.js"></script>
+    <script src="r2arcade-req.js"></script>
+    <script src="lookplus.js"></script>
+    <script src="home380.js"></script>
+    <script src="media380.js"></script>
+    <script src="platform380.js"></script>
+<script src="chat380b.js"></script>
+<script src="social380.js"></script>
+<script src="more380.js"></script>
+<script src="more380b.js"></script>
+<script src="games380c.js"></script>
+    <script src="syncplus.js"></script>
+    <script src="pvpgomoku.js"></script>
+    <script src="appeals.js"></script>
+    <script src="rep.js"></script>
+    <script src="events.js"></script>
+    <script src="guestbook.js"></script>
+    <script src="profilethemes.js"></script>
+    <script src="arcadescores.js"></script>
+    <script src="closefriends.js"></script>
+    <script src="dailychallenge.js"></script>
+    <script src="coingift.js"></script>
+    <script src="spotlightuser.js"></script>
+    <script src="verified.js"></script>
+    <script src="ghost.js"></script>
+    <script src="tournaments.js"></script>
+    <script src="newbie.js"></script>
+    <script src="motm.js"></script>
+    <script src="jackpot.js"></script>
+    <script src="holiday.js"></script>
+    <script src="flashgiveaway.js"></script>
+    <script src="siteaccent.js"></script>
+    <script src="giftitem.js"></script>
+    <script src="ytproxy.js"></script>
+    <script src="mytube.js"></script>
+    <script src="music.js"></script>
+    <script src="r2watch.js"></script>
+    <script src="browser.js"></script>
+    <script src="cloak.js"></script>
+    <script src="duels.js"></script>
+    <script src="typerace.js"></script>
+    <script src="ideas.js"></script>
+    <script src="bugreport.js"></script>
+    <script src="countdown.js"></script>
+    <script src="wrapped.js"></script>
+    <script src="turbo.js"></script>
+    <script src="ranks.js"></script>
+    <script src="avatars.js"></script>
+    <script src="chatimages.js"></script>
+    <script src="customize.js"></script>
+    <script src="netcheck.js"></script>
+    <script src="turboperks.js"></script>
+    <script src="dchat.js"></script>
+    <script src="dchome.js"></script>
+    <script src="r2social.js"></script>
+    <script src="r2socialpeople.js"></script>
+    <script src="r2socialdm.js"></script>
+    <script src="r2socialrooms.js"></script>
+    <script src="r2socialjoin.js"></script>
+    <script src="r2socialvoice.js"></script>
+    <script src="r2live3.js"></script>
+    <script src="r2live3rooms.js"></script>
+    <script src="r2live3econ.js"></script>
+    <script src="shortcuts.js"></script>
+    <script src="nickname.js"></script>
+    <script src="r2modlive.js"></script>
+    <script src="neo.js"></script>
+    <script src="typingnow.js"></script>
+    <script src="devstats-data.js"></script>
+    <script src="devstats.js"></script>
+    <script src="r2funlive.js"></script>
+    <script src="whatsnew.js"></script>
+    <script src="r2home-look.js"></script>
+    <script src="r2home-notif.js"></script>
+    <script src="r2home-tiles.js"></script>
+    <script src="r2home-keys.js"></script>
+    <script src="r2access.js"></script>
+    <script src="r2i18n-es.js"></script>
+    <script src="r2i18n-more.js"></script>
+    <script src="r2i18n.js"></script>
+</body>
+</html>

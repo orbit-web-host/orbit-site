@@ -1,0 +1,35 @@
+/* Orbit — ♿ Accessibility (r2access.js) + language card (r2i18n.js). */
+
+/* U92 readability fonts (loaded from Google Fonts only when picked) */
+html[data-r2font="lexend"] { --tt-font: 'Lexend', system-ui, sans-serif; }
+html[data-r2font="atkinson"] { --tt-font: 'Atkinson Hyperlegible', system-ui, sans-serif; }
+html[data-r2font="lexend"] body, html[data-r2font="lexend"] :is(button, input, textarea, select) { font-family: 'Lexend', system-ui, sans-serif !important; }
+html[data-r2font="atkinson"] body, html[data-r2font="atkinson"] :is(button, input, textarea, select) { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif !important; letter-spacing: .01em; }
+
+/* U94 colour-blind filters (SVG #r2CbSvg) + high-contrast links */
+html[data-r2cb="protanopia"] { filter: url(#r2cb-protanopia); }
+html[data-r2cb="deuteranopia"] { filter: url(#r2cb-deuteranopia); }
+html[data-r2cb="tritanopia"] { filter: url(#r2cb-tritanopia); }
+html.r2-links a { text-decoration: underline !important; text-underline-offset: 2px; text-decoration-thickness: 2px !important; color: #4cc2ff !important; }
+html.r2-links[data-tt-theme="light"] a { color: #0645ad !important; }
+@media (prefers-color-scheme: light) { html.r2-links:not([data-tt-theme="dark"]) a { color: #0645ad !important; } }
+
+/* U93 read aloud */
+.r2-say { border: 0; background: var(--tt-raised, rgba(0,0,0,.2)); color: var(--tt-text, inherit); border-radius: 6px; padding: 0 5px; margin-left: 6px; font-size: 12px; line-height: 20px;
+    cursor: pointer; opacity: 0; transition: opacity .15s; vertical-align: middle; }
+.message:hover .r2-say, .r2-say:focus-visible { opacity: .85; }
+@media (hover: none) { .r2-say { opacity: .55; } }
+html.r2-nosay .r2-say { display: none; }
+
+/* U96 relay-down card */
+#r2Relay { position: fixed; right: 16px; bottom: 16px; z-index: 99960; width: min(380px, calc(100vw - 32px)); background: var(--tt-surface); color: var(--tt-text);
+    border: 1px solid var(--tt-line); border-radius: 14px; padding: 14px 16px; box-shadow: 0 14px 40px rgba(0,0,0,.35); font-size: 14px; }
+#r2Relay[hidden] { display: none; }
+.r2r-h { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; } .r2r-h .r2-x { margin-left: auto; }
+.r2r-why { color: var(--tt-dim); font-size: 12px; margin: 0 0 6px; overflow-wrap: anywhere; }
+.r2r-checks { list-style: none; margin: 6px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.r2r-sub { margin: 6px 0; color: var(--tt-dim); }
+.r2r-ok { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.r2r-ok button { border: 1px solid var(--tt-line); background: var(--tt-raised); color: var(--tt-text); border-radius: 99px; padding: 5px 10px; font-size: 13px; cursor: pointer; }
+.r2r-ok button:hover { background: var(--tt-hover); }
+@media (max-width: 900px) { #r2Relay { bottom: 84px; } }

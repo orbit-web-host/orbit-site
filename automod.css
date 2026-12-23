@@ -1,0 +1,6 @@
+/* Orbit — 🤖 Auto-moderation (automod.js) */
+.am-switch { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+.am-rules { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0; }
+.am-rules label { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; }
+#amState { color: var(--neo-dim, rgba(235,235,245,.6)); }
+#amCard:has(#amOn:checked) #amState { color: #5ef0c0; }
