@@ -1,0 +1,34 @@
+/* platform380.css — THE 380 ideas 161–180 (see platform380.js) */
+.p3-modal { position: fixed; inset: 0; z-index: 99965; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 14px; }
+.p3-box { width: min(460px, 100%); max-height: 88vh; overflow: auto; border-radius: 22px; padding: 16px 18px 18px; background: var(--tt-surface, #14141c); color: var(--tt-text, #fff); border: 1px solid var(--tt-line, rgba(255,255,255,.15)); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.p3-h { display: flex; justify-content: space-between; align-items: center; font-size: 17px; margin-bottom: 10px; }
+.p3-x { border: 0; background: transparent; color: inherit; font-size: 18px; cursor: pointer; }
+.p3-body { display: grid; gap: 10px; }
+.p3-body small, .p3-tile small { opacity: .65; font-size: 12px; }
+.p3-box :is(input, textarea, select), .p3-nudge button, .p3-row button, .p3-tile button, .p3-tour button, .p3-conn button { font: inherit; font-size: 13px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--tt-line, rgba(255,255,255,.15)); background: var(--tt-raised, rgba(255,255,255,.06)); color: inherit; cursor: pointer; }
+.p3-box :is(input, textarea) { width: 100%; box-sizing: border-box; cursor: text; }
+.p3-pri { background: var(--tt-accent, #6b7cff) !important; color: #fff !important; border-color: transparent !important; }
+.p3-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.p3-sw { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.p3-pre { margin: 0; max-height: 150px; overflow: auto; padding: 10px; border-radius: 10px; background: rgba(0,0,0,.35); font-size: 11px; white-space: pre-wrap; word-break: break-all; }
+.p3-ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; }
+.p3-list { display: grid; gap: 6px; max-height: 50vh; overflow: auto; }
+.p3-li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.05); font-size: 13.5px; }
+.p3-li small { display: block; } .p3-li em { font-style: normal; font-size: 10.5px; background: var(--tt-accent, #6b7cff); color: #fff; border-radius: 999px; padding: 1px 7px; margin-left: 6px; }
+.p3-conn { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 99966; padding: 8px 14px; border-radius: 999px; background: #b45309; color: #fff; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.4); display: flex; gap: 10px; align-items: center; }
+.p3-conn button { padding: 3px 10px; background: rgba(255,255,255,.2); color: #fff; }
+.p3-nudge { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 14px; border-radius: 16px; background: color-mix(in srgb, var(--tt-accent, #6b7cff) 18%, transparent); border: 1px solid var(--tt-accent, #6b7cff); font-size: 14px; }
+.p3-nudge span { flex: 1; min-width: 180px; }
+.p3-ring b { font-size: 30px; display: block; margin-bottom: 6px; }
+.p3-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; } .p3-bar i { display: block; height: 100%; background: var(--tt-accent, #6b7cff); border-radius: 99px; }
+.p3-next { margin-top: 10px; width: 100%; text-align: left; }
+.p3-q { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13.5px; opacity: .7; } .p3-q.ready { opacity: 1; } .p3-q.got { opacity: .5; text-decoration: line-through; }
+.p3-q b { flex: 1; font-weight: 500; } .p3-q button { padding: 4px 10px !important; font-size: 12px !important; } .p3-q.ready button { background: var(--tt-accent, #6b7cff); color: #fff; border-color: transparent; }
+.p3-final { width: 100%; margin-top: 8px; }
+.p3-tour { position: fixed; z-index: 99990; width: 290px; padding: 14px; border-radius: 16px; background: var(--tt-surface, #14141c); color: var(--tt-text, #fff); border: 1px solid var(--tt-accent, #6b7cff); box-shadow: 0 16px 40px rgba(0,0,0,.55); }
+.p3-tour p { margin: 6px 0 10px; font-size: 13.5px; line-height: 1.45; opacity: .85; } .p3-tour .p3-row small { flex: 1; }
+.p3-hl { position: relative; z-index: 99980 !important; outline: 3px solid var(--tt-accent, #6b7cff) !important; outline-offset: 4px; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(0,0,0,.55) !important; }
+/* 163 data saver */
+html#tots.p3-saver *, html#tots.p3-saver *::before, html#tots.p3-saver *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; }
+html#tots.p3-saver #orBg { display: none !important; }
+html#tots.p3-saver :is(.neo-tile, .top-bar, .sidebar, .tt-rail) { backdrop-filter: none !important; }

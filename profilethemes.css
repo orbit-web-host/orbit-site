@@ -1,0 +1,22 @@
+/* Orbit — 🎨 Profile Themes (profilethemes.js). Colors the .rw-prof banner via data-ptheme. */
+.rw-prof[data-ptheme="sunset"] .rw-prof-banner { background: linear-gradient(135deg,#ff6a3d,#ff2d78) !important; }
+.rw-prof[data-ptheme="ocean"] .rw-prof-banner { background: linear-gradient(135deg,#1aa7ec,#4adede) !important; }
+.rw-prof[data-ptheme="forest"] .rw-prof-banner { background: linear-gradient(135deg,#1d976c,#93f9b9) !important; }
+.rw-prof[data-ptheme="candy"] .rw-prof-banner { background: linear-gradient(135deg,#f857a6,#ff5858) !important; }
+.rw-prof[data-ptheme="mono"] .rw-prof-banner { background: linear-gradient(135deg,#434343,#000) !important; }
+.rw-prof[data-ptheme="gold"] .rw-prof-banner { background: linear-gradient(135deg,#f7971e,#ffd200) !important; }
+.rw-prof[data-ptheme="galaxy"] .rw-prof-banner { background: linear-gradient(135deg,#5f2c82,#49a09d) !important; }
+
+.pt-box { margin-top: 12px; }
+.pt-label { font-size: 12.5px; color: var(--neo-dim, rgba(235,235,245,.7)); margin-bottom: 6px; }
+.pt-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.pt-sw { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+.pt-sw.on { border-color: #fff; transform: scale(1.12); }
+.pt-default { background: linear-gradient(135deg,#8ab4ff,#b69cff); }
+.pt-sunset { background: linear-gradient(135deg,#ff6a3d,#ff2d78); }
+.pt-ocean { background: linear-gradient(135deg,#1aa7ec,#4adede); }
+.pt-forest { background: linear-gradient(135deg,#1d976c,#93f9b9); }
+.pt-candy { background: linear-gradient(135deg,#f857a6,#ff5858); }
+.pt-mono { background: linear-gradient(135deg,#434343,#000); }
+.pt-gold { background: linear-gradient(135deg,#f7971e,#ffd200); }
+.pt-galaxy { background: linear-gradient(135deg,#5f2c82,#49a09d); }
