@@ -1,0 +1,10 @@
+/* Orbit — ⭐ Spotlight a user (spotlightuser.js) */
+.message.cb-spotlit { position: relative; }
+.message.cb-spotlit .message-content, .message.cb-spotlit .message-bubble {
+    box-shadow: 0 0 0 2px rgba(255,209,102,.7), 0 0 18px rgba(255,209,102,.5) !important;
+    border-radius: 14px !important;
+    animation: cbSpotPulse 2.2s ease-in-out infinite;
+}
+.message.cb-spotlit::after { content: '⭐'; position: absolute; top: -6px; right: -4px; font-size: 14px; filter: drop-shadow(0 0 4px rgba(255,209,102,.8)); }
+@keyframes cbSpotPulse { 0%,100% { box-shadow: 0 0 0 2px rgba(255,209,102,.7), 0 0 14px rgba(255,209,102,.4) !important; } 50% { box-shadow: 0 0 0 2px rgba(255,209,102,.9), 0 0 24px rgba(255,209,102,.7) !important; } }
+@media (prefers-reduced-motion: reduce) { .message.cb-spotlit .message-content { animation: none; } }
