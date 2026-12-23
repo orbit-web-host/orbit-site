@@ -1,0 +1,59 @@
+/* Orbit — 💬 Chat plus (chatplus.js) */
+.message-content code, .dm-bubble code { font-family: ui-monospace, Menlo, monospace; font-size: .9em; background: var(--tt-raised, rgba(127,127,127,.18)); padding: 1px 5px; border-radius: 5px; }
+.message-content p a, .dm-bubble p a { color: var(--tt-accent, #5865f2); text-decoration: underline; word-break: break-all; }
+
+.cp-voice { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+.cp-voice audio { height: 34px; max-width: 240px; }
+.cp-vsecs { font-size: 11px; color: var(--tt-dim, #888); }
+
+.chat-tool-btn.cp-emoji-btn, .chat-tool-btn.cp-voice-btn, .chat-tool-btn.cp-mute { background: none; border: 0; font-size: 18px; cursor: pointer; padding: 0 6px; opacity: .8; flex: none; }
+.chat-tool-btn.cp-emoji-btn:hover, .chat-tool-btn.cp-voice-btn:hover, .chat-tool-btn.cp-mute:hover { opacity: 1; }
+.cp-voice-btn.cp-rec { color: #e5484d; animation: cpPulse 1s infinite; opacity: 1; }
+@keyframes cpPulse { 50% { transform: scale(1.2); } }
+.cp-has-draft { box-shadow: inset 3px 0 0 var(--tt-warn, #f5a524); }
+
+.cp-emoji { position: fixed; z-index: 99970; width: 290px; height: 320px; display: flex; flex-direction: column; background: var(--tt-surface, #1e1f22); border: 1px solid var(--tt-line, #333); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35); padding: 8px; }
+.cp-esearch { width: 100%; box-sizing: border-box; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--tt-line, #333); background: var(--tt-bg, #111); color: var(--tt-text, #eee); margin-bottom: 6px; }
+.cp-egrid { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(8, 1fr); align-content: start; gap: 2px; }
+.cp-egrid button { background: none; border: 0; font-size: 22px; padding: 3px 0; border-radius: 6px; cursor: pointer; }
+.cp-egrid button:hover { background: var(--tt-hover, rgba(127,127,127,.2)); }
+.cp-dim { grid-column: 1 / -1; color: var(--tt-dim, #888); text-align: center; font-size: 13px; }
+
+.message-actions .cp-fwd, .message-actions .cp-muteuser, .message-actions .cp-explain { background: none; border: 0; cursor: pointer; }
+.cp-thread { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--tt-accent, #5865f2); background: none; border: 0; cursor: pointer; padding: 0; }
+.cp-thread:hover { text-decoration: underline; }
+.message.cp-flash { animation: cpFlash 1.6s; }
+@keyframes cpFlash { 0%, 60% { background: color-mix(in srgb, var(--tt-accent, #5865f2) 22%, transparent); } }
+.message.cp-hidden > *:not(.cp-hidbar) { display: none !important; }
+.cp-hidbar { font-size: 12px; color: var(--tt-dim, #888); font-style: italic; cursor: pointer; padding: 2px 0; }
+
+.cp-modal { position: fixed; inset: 0; z-index: 99960; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.cp-box { position: relative; width: 100%; max-width: 440px; max-height: 80vh; overflow-y: auto; background: var(--tt-surface, #1e1f22); color: var(--tt-text, #eee); border-radius: 14px; padding: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+.cp-box h3 { margin: 0 0 12px; }
+.cp-x { position: absolute; top: 10px; right: 12px; background: none; border: 0; color: inherit; font-size: 18px; cursor: pointer; }
+.cp-btn { background: var(--tt-raised, #2b2d31); color: var(--tt-text, #eee); border: 1px solid var(--tt-line, #333); border-radius: 8px; padding: 8px 12px; cursor: pointer; font-weight: 600; }
+.cp-btn:hover { background: var(--tt-hover, #35373c); }
+.cp-rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; }
+.cp-quote { border-left: 3px solid var(--tt-accent, #5865f2); padding: 6px 10px; margin-bottom: 12px; font-size: 13px; color: var(--tt-dim, #aaa); }
+.cp-tlist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.cp-trow { padding: 8px 10px; border-radius: 8px; background: var(--tt-raised, #2b2d31); font-size: 14px; }
+.cp-trow b { display: block; font-size: 12px; margin-bottom: 2px; }
+.cp-tparent { border-left: 3px solid var(--tt-accent, #5865f2); }
+
+.cp-newpill { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); z-index: 5; display: none; background: var(--tt-accent, #5865f2); color: #fff; border: 0; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 13px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+.cp-newpill.on { display: block; }
+.cp-markall { display: block; width: calc(100% - 16px); margin: 2px 8px 6px; padding: 5px 8px; font-size: 12px; font-weight: 600; background: none; border: 1px dashed var(--tt-line, #444); color: var(--tt-dim, #aaa); border-radius: 8px; cursor: pointer; }
+.cp-markall:hover { color: var(--tt-text, #eee); }
+.nav-btn.cp-room-muted { opacity: .6; }
+.nav-btn.cp-room-muted .unread-badge { display: none !important; }
+
+.cp-seen { font-size: 11px; color: var(--tt-dim, #888); text-align: right; width: 100%; margin-top: 2px; }
+.dm-row.self { flex-wrap: wrap; justify-content: flex-end; }
+
+/* Phones: a dozen tool buttons + the box don't fit on one line — box + Send on top, tools wrap underneath */
+@media (max-width: 600px) {
+    #tots#tots .chat-input-container { flex-wrap: wrap !important; row-gap: 6px; }
+    #tots#tots .chat-input-container > .chat-input { flex: 1 1 calc(100% - 96px) !important; min-width: 0 !important; order: -2; }
+    #tots#tots .chat-input-container > .send-btn { order: -1; flex: none; }
+    #tots#tots .chat-input-container > button:not(.send-btn), #tots#tots .chat-input-container > label { flex: none; }
+}
