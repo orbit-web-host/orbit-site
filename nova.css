@@ -1,0 +1,229 @@
+/* ==========================================================================
+   NOVA v3 (Dec 22 2026) — "simple + dope": a normal chat/game/proxy-site layout (labelled left sidebar, slim top bar,
+   normal-sized content) with a calm dark-navy look, soft indigo→teal accent, flat solid cards. Loaded LAST.
+   Visual only — same markup, same features. (v1 neon / v2 chill are in ~/Downloads/Orbit-screenshots/nova-chill-backup.css.txt)
+   ========================================================================== */
+html#tots, html#tots[data-tt-theme] {
+    --nv-a: #7c8cff; --nv-b: #5ad6c8; --nv-grad: linear-gradient(135deg, #7c8cff, #5ad6c8);
+    --nv-bg: #0d1017; --nv-panel: #11151e; --nv-card: #151a25; --nv-raise: #1b2130; --nv-line: rgba(255,255,255,.08); --nv-line2: rgba(255,255,255,.15);
+    --tt-accent: #7c8cff; --tt-accent-ink: #0b0f1a; --tt-accent-base: #7c8cff;
+    --tt-bg: #0d1017; --tt-surface: #151a25; --tt-raised: #1b2130; --tt-line: rgba(255,255,255,.08); --tt-line-hi: rgba(255,255,255,.16);
+    --tt-text: #e8ecf4; --tt-dim: #98a2b8; --tt-faint: #5f6a84; --tt-accent-soft: rgba(124,140,255,.14); --tt-accent-line: rgba(124,140,255,.45);
+    --tt-r-sm: 8px; --tt-r: 12px; --tt-r-lg: 16px; --or-side: 232px; --or-fill: #151a25;
+    --dc-side: #11151e; --dc-chat: #141925; --dc-raise: #1b2130; --dc-line: #232b3b; --dc-text: #dde3f0; --dc-head: #f4f6fb; --dc-muted: #8e98ae; --dc-blurple: #7c8cff;
+    --br-a: #7c8cff; --br-b: #8f9bff; --br-c: #5ad6c8;
+}
+html#tots body { background: var(--nv-bg) !important; font-family: var(--tt-font); }
+html#tots body::before, html#tots body::after { display: none !important; content: none !important; }
+
+/* wallpaper: still there (66 scenes), just a quiet backdrop behind solid panels */
+#orBg { opacity: .55; filter: blur(14px) saturate(1.05); transform: scale(1.06); mix-blend-mode: normal; }
+#orBgShade { background: radial-gradient(900px 500px at 85% -5%, rgba(124,140,255,.10), transparent 60%), linear-gradient(180deg, rgba(13,16,23,.72), rgba(13,16,23,.86)) !important; }
+
+/* ---------- sidebar: normal labelled list ---------- */
+@media (min-width: 901px) {
+  #orPanel { left: 0; top: 0; bottom: 0; width: 232px; padding: 16px 12px; border-radius: 0; border: 0 !important; border-right: 1px solid var(--nv-line) !important;
+      background: var(--nv-panel) !important; box-shadow: none !important; overflow: hidden auto; transition: none; }
+  #orPanel::before { display: none; }
+  #orPanel:hover, #orPanel:focus-within { width: 232px; box-shadow: none !important; }
+  #orPanel .on-tiles, #orPanel .on-tabs, #orPanel .on-sec { display: none !important; }
+  #orPanel .on-logo { display: flex; justify-content: flex-start; padding: 2px 10px 18px; gap: 10px; font: 700 18px/1 var(--tt-font); letter-spacing: -.01em; color: #fff;
+      background: none; -webkit-text-fill-color: #fff; text-transform: none; }
+  #orPanel .on-logo > * { -webkit-text-fill-color: initial; }
+  #orPanel .on-logo b { display: inline !important; font-weight: 700; }
+  #orPanel .on-mark { width: 28px; height: 28px; border-radius: 9px; background: var(--nv-grad) !important; box-shadow: none !important; animation: none !important; position: relative; display: grid; place-items: center; }
+  #orPanel .on-mark::after { content: ''; position: static; inset: auto; width: 11px; height: 11px; border-radius: 50%; border: 3px solid #0b0f1a; transform: none; background: none; }
+  #orPanel .on-menu { padding-top: 0; gap: 2px; overflow: visible; flex: 1 1 auto; }
+  #orPanel .on-row { height: 38px; flex: 0 0 38px; padding: 0 12px; gap: 12px; border-radius: 9px; color: var(--tt-dim) !important; font: 500 14px var(--tt-font) !important; justify-content: flex-start;
+      background: none !important; transform: none !important; white-space: nowrap; transition: background .12s, color .12s; }
+  #orPanel .on-row i { width: 22px; font-size: 17px; filter: none !important; }
+  #orPanel .on-row:hover { background: rgba(255,255,255,.05) !important; color: #fff !important; }
+  #orPanel .on-row.on { background: rgba(124,140,255,.16) !important; color: #fff !important; font-weight: 600; text-shadow: none; }
+  #orPanel .on-row.on::before { content: ''; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--nv-a); box-shadow: none; }
+  #orPanel .on-more { display: block !important; height: 32px; flex: 0 0 32px; padding: 0 12px; text-align: left; color: var(--tt-faint) !important; font: 500 12.5px var(--tt-font) !important; letter-spacing: 0; }
+  #orPanel .on-more:hover { color: var(--tt-text) !important; }
+}
+
+/* ---------- top bar: slim, flat ---------- */
+#tots .top-bar { top: 0 !important; left: var(--or-side) !important; right: 0 !important; height: 56px !important; padding: 0 20px 0 16px !important; border: 0 !important; border-bottom: 1px solid var(--nv-line) !important;
+    border-radius: 0 !important; background: rgba(13,16,23,.94) !important; box-shadow: none !important; }
+.or-nav button, .or-wpbtn { color: var(--tt-dim) !important; border-radius: 8px; box-shadow: none !important; }
+.or-nav button:hover, .or-wpbtn:hover { background: rgba(255,255,255,.07) !important; color: #fff !important; box-shadow: none !important; }
+.or-addr { flex: 0 1 460px; height: 36px; border-radius: 10px !important; border: 1px solid var(--nv-line2) !important; background: var(--nv-card) !important; color: var(--tt-dim) !important; font-family: var(--tt-font) !important; font-size: 13.5px; box-shadow: none !important; }
+.or-addr:hover { border-color: var(--nv-a) !important; box-shadow: none !important; }
+.or-addr-ico { color: var(--tt-dim); text-shadow: none; }
+.or-addr kbd { background: rgba(255,255,255,.06); border-color: var(--nv-line2) !important; color: var(--tt-dim) !important; font-family: var(--tt-font) !important; }
+#tots .sign-in-btn, #tots .user-pill, #tots #userPill { background: var(--nv-grad) !important; color: #0b0f1a !important; border-radius: 10px !important; font-weight: 700 !important; box-shadow: none !important; }
+#tots #userPill, #tots #userPill * { color: #0b0f1a !important; }
+#tots .main-content { margin: 0 0 0 var(--or-side) !important; padding: 80px 32px 36px !important; }
+
+/* ---------- home: normal-sized hero ---------- */
+.or-hero { min-height: 0 !important; padding: 5vh 0 24px !important; gap: 16px !important; justify-content: flex-start; }
+.or-hero::before, .or-hero::after { display: none !important; }
+.or-word { font: 700 clamp(40px, 4.4vw, 58px)/1.05 var(--tt-font) !important; font-style: normal !important; text-transform: none; letter-spacing: -.03em !important; margin: 0;
+    background: var(--nv-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none !important; filter: none !important; animation: none !important; }
+.or-hero-search { width: min(520px, 92%); height: 46px !important; border-radius: 12px !important; border: 1px solid var(--nv-line2) !important; background: var(--nv-card) !important; color: var(--tt-dim) !important; font: 400 14.5px var(--tt-font) !important; box-shadow: none !important; transform: none !important; }
+.or-hero-search:hover { border-color: var(--nv-a) !important; }
+.or-chips { gap: 8px; }
+.or-chips button { height: 34px; padding: 0 14px; border: 1px solid var(--nv-line2) !important; background: var(--nv-card) !important; color: var(--tt-text) !important; border-radius: 999px !important; font: 600 13px var(--tt-font) !important; letter-spacing: 0 !important; box-shadow: none !important; transform: none !important; }
+.or-chips button:hover { background: var(--nv-a) !important; border-color: var(--nv-a) !important; color: #0b0f1a !important; }
+.or-hero-foot button { font: 500 12.5px var(--tt-font) !important; text-transform: none; letter-spacing: 0; color: var(--tt-faint) !important; text-shadow: none !important; }
+.or-hero-foot button:hover { color: var(--tt-text) !important; }
+
+/* ---------- cards / panels: one flat style everywhere ---------- */
+#tots :is(.chat-container, .welcome-card, .settings-card, .stat-card, .resource-card, .quick-tool-card, .ai-room-card, .meme-card, .resources-panel,
+          .note-item, .poll-card, .leaderboard-item, .contact-item, .call-history-item, .admin-user-card, .meeting-topic-card, .meeting-suggestion-card,
+          .neo-tile, .neo-hero, .rw-card, .ad-card, .np-card) {
+    background: var(--nv-card) !important; border: 1px solid var(--nv-line) !important; border-radius: 14px !important; box-shadow: none !important; color: var(--tt-text); transform: none;
+}
+#tots :is(.chat-container, .welcome-card, .settings-card, .stat-card, .resource-card, .quick-tool-card, .ai-room-card, .meme-card, .resources-panel, .note-item, .poll-card,
+          .leaderboard-item, .contact-item, .call-history-item, .admin-user-card, .neo-tile, .neo-hero, .rw-card, .ad-card, .np-card)::before,
+#tots :is(.chat-container, .welcome-card, .settings-card, .stat-card, .resource-card, .quick-tool-card, .ai-room-card, .meme-card, .resources-panel, .note-item, .poll-card,
+          .leaderboard-item, .contact-item, .call-history-item, .admin-user-card, .neo-tile, .neo-hero, .rw-card, .ad-card, .np-card)::after { content: none !important; display: none !important; }
+#tots :is(.quick-tool-card, .ai-room-card, .resource-card, .neo-tile, .meme-card):hover { border-color: var(--nv-line2) !important; background: var(--nv-raise) !important; transform: none !important; box-shadow: none !important; }
+#tots .tab-content.active { animation: none; }
+#tots .content-header h1 { font: 700 26px/1.2 var(--tt-font) !important; letter-spacing: -.01em !important; color: var(--tt-text) !important; background: none !important; -webkit-text-fill-color: var(--tt-text) !important; }
+#tots #memes .mm-head h1 { color: var(--tt-text) !important; -webkit-text-fill-color: var(--tt-text) !important; background: none !important; }
+
+/* ---------- buttons / inputs / toggles ---------- */
+#tots :is(.send-btn, .btn-primary, .primary-btn, .neo-pill-btn, .ad-btn.ad-primary, .rw-btn-primary), .or-btn {
+    background: var(--nv-a) !important; color: #0b0f1a !important; border: 0 !important; border-radius: 10px !important; font-weight: 650 !important; box-shadow: none !important; transform: none; filter: none;
+}
+#tots :is(.send-btn, .btn-primary, .primary-btn, .neo-pill-btn, .ad-btn.ad-primary, .rw-btn-primary):hover, .or-btn:hover { background: #95a2ff !important; box-shadow: none !important; transform: none; filter: none; }
+.or-ghost { background: transparent !important; color: var(--tt-text) !important; border: 1px solid var(--nv-line2) !important; }
+#tots :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input[type="url"], textarea, select) {
+    background: var(--nv-panel) !important; border: 1px solid var(--nv-line2) !important; border-radius: 10px !important; color: var(--tt-text) !important; box-shadow: none !important; }
+#tots :is(input, textarea, select):focus { border-color: var(--nv-a) !important; box-shadow: 0 0 0 3px rgba(124,140,255,.16) !important; }
+#tots ::placeholder { color: #6b7590 !important; }
+.or-sw input:checked + i, #tots .toggle input:checked + .toggle-track { background: var(--nv-a) !important; box-shadow: none !important; }
+.or-sw i { background: #2a3144; }
+.or-select, .or-in { border-color: var(--nv-line2) !important; background: var(--nv-panel) !important; }
+.or-pill { border-color: var(--nv-line2) !important; color: var(--tt-text) !important; font-family: var(--tt-font) !important; }
+#tots :focus-visible { outline: 2px solid var(--nv-a); outline-offset: 2px; }
+#tots ::selection { background: rgba(124,140,255,.4); color: #fff; }
+#tots ::-webkit-scrollbar { width: 10px; height: 10px; } #tots ::-webkit-scrollbar-thumb { background: #2b3347; border-radius: 9px; border: 2px solid transparent; background-clip: padding-box; } #tots ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- settings: classic list + rows ---------- */
+#tots #neoSetNav, #tots .neo-set-nav { background: transparent !important; border: 0 !important; border-right: 1px solid var(--nv-line) !important; border-radius: 0 !important; box-shadow: none !important; }
+#tots .neo-set-nav-title, .or-navtop { background: none !important; -webkit-text-fill-color: #fff !important; color: #fff !important; font-weight: 700 !important; }
+#tots .neo-set-nav button { border-radius: 9px !important; }
+#tots .neo-set-nav button.active { background: rgba(124,140,255,.16) !important; color: #fff !important; box-shadow: inset 3px 0 0 var(--nv-a) !important; text-shadow: none !important; }
+.or-navh, .or-kicker, html.or-settings-paged .settings-card-title { font-family: var(--tt-font) !important; letter-spacing: .09em !important; color: var(--tt-faint) !important; opacity: 1; }
+html.or-settings-paged :is(.settings-row, .or-row) { border-bottom: 1px solid var(--nv-line) !important; }
+.or-dot.on { outline-color: #fff; box-shadow: none; }
+
+/* ---------- games ---------- */
+#tots .game-card { background: var(--nv-card) !important; border: 1px solid var(--nv-line) !important; border-radius: 14px !important; box-shadow: none; transition: transform .15s, border-color .15s; }
+#tots #gameSelectGrid .game-card.playable[data-px]:hover, #tots .game-card:hover { border-color: var(--nv-a) !important; transform: translateY(-2px); box-shadow: none; }
+#tots #gameSelectGrid .game-card.playable[data-px] .game-name { background: linear-gradient(0deg, rgba(10,13,20,.95), transparent) !important; font-family: var(--tt-font) !important; letter-spacing: 0; }
+.or-seg { border-color: var(--nv-line) !important; background: var(--nv-card) !important; border-radius: 10px !important; }
+#tots .or-seg button.on, #tots #music .mu-chip.active, #tots .mv-chip.active { background: var(--nv-a) !important; color: #0b0f1a !important; box-shadow: none !important; }
+.or-gsearch, .or-heart { border-color: var(--nv-line) !important; background: var(--nv-card) !important; border-radius: 12px !important; }
+.or-gsearch:focus-within { border-color: var(--nv-a) !important; box-shadow: none; }
+.or-count { font-family: var(--tt-font) !important; color: var(--tt-dim) !important; }
+
+/* ---------- music: sit inside the page, same surfaces ---------- */
+#tots #music.tab-content.active { margin: 0 !important; padding: 0 !important; min-height: 0; display: grid !important; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; }
+#orMuNav { background: var(--nv-card) !important; border: 1px solid var(--nv-line) !important; border-radius: 14px !important; align-self: start; padding: 16px 10px !important; }
+#orMuNav button.on { border-left-color: var(--nv-a) !important; text-shadow: none; background: rgba(124,140,255,.12) !important; }
+#tots #music :is(.mu-search, .mu-top, .mu-listwrap, .mu-now, .mu-upnext, .mu-extra) { background: var(--nv-card) !important; border: 1px solid var(--nv-line) !important; border-radius: 14px !important; }
+#tots #music > .mu-app { padding: 0 !important; }
+#tots #music > .chat-container { margin: 20px 0 0 !important; }
+
+/* ---------- messages / chat / browser pick up the same palette ---------- */
+#tots #messages, #tots #general { --dc-side: #11151e; --dc-chat: #141925; --dc-raise: #1b2130; }
+#tots .br-wrap, #tots .br-newtab { --br-a: #7c8cff; }
+.ytv-box, .or-lib-box { background: var(--nv-panel) !important; border: 1px solid var(--nv-line2) !important; border-radius: 16px !important; box-shadow: 0 18px 50px rgba(0,0,0,.5) !important; }
+.ytv-bar { background: var(--nv-panel) !important; font-family: var(--tt-font) !important; }
+.or-lib-head h2 { background: none; -webkit-text-fill-color: #fff; color: #fff; }
+.or-lib-chips button.on { background: var(--nv-a) !important; color: #0b0f1a !important; border-color: var(--nv-a) !important; }
+.or-wp { border-radius: 12px !important; } .or-wp:hover { border-color: var(--nv-a) !important; box-shadow: none !important; } .or-wp.sel { border-color: var(--nv-b) !important; box-shadow: none !important; }
+#tots #authModal { background: radial-gradient(800px 500px at 50% 0%, rgba(124,140,255,.16), transparent 65%), var(--nv-bg) !important; }
+#tots #authModal :is(.auth-box, .modal-content) { background: var(--nv-panel) !important; border: 1px solid var(--nv-line2) !important; border-radius: 18px !important; box-shadow: 0 20px 60px rgba(0,0,0,.5) !important; }
+
+/* ---------- phones: keep the bottom bar from orbit.css, just flat ---------- */
+@media (max-width: 900px) {
+    html#tots { --or-side: 0px; }
+    #tots .top-bar { left: 0 !important; right: 0 !important; height: 52px !important; padding: 0 10px !important; }
+    #tots .main-content { margin: 0 !important; padding: 64px 12px calc(84px + env(safe-area-inset-bottom)) !important; }
+    #tots .tt-rail { background: var(--nv-panel) !important; border: 0 !important; border-top: 1px solid var(--nv-line) !important; border-radius: 0 !important; box-shadow: none !important; }
+    #tots .tt-hub { color: var(--tt-dim) !important; }
+    #tots .tt-hub.active { background: rgba(124,140,255,.16) !important; color: #fff !important; text-shadow: none; }
+    #tots #music.tab-content.active { grid-template-columns: 1fr; }
+}
+
+/* ---------- fixes found by looking at every page (Dec 22) ---------- */
+html#tots { --neo-text: #e8ecf4; --neo-dim: #98a2b8; --neo-faint: #5f6a84; --neo-accent: #7c8cff; --neo-line: rgba(255,255,255,.08); --neo-surface: #151a25; --neo-raised: #1b2130; }
+.neo-time { font-size: clamp(44px, 5vw, 64px) !important; font-weight: 300 !important; letter-spacing: -.04em !important; margin-bottom: 10px !important; background: none !important; -webkit-text-fill-color: #fff !important; color: #fff !important; }
+.neo-greet { font-size: clamp(20px, 2vw, 26px) !important; }
+#tots .neo-jump .channel-pill, #tots .channel-pill { background: var(--nv-raise) !important; color: var(--tt-text) !important; border: 1px solid var(--nv-line) !important; border-radius: 12px !important; }
+#tots .neo-jump .channel-pill:hover, #tots .channel-pill:hover { border-color: var(--nv-a) !important; }
+#tots .mm-views, #tots .mm-sorts { background: var(--nv-card) !important; border: 1px solid var(--nv-line) !important; border-radius: 10px !important; }
+#tots .mm-view, #tots .mm-sort { color: var(--tt-dim) !important; background: none !important; }
+#tots .mm-view:hover, #tots .mm-sort:hover { color: #fff !important; }
+#tots .mm-view.active, #tots .mm-sort.active { background: rgba(124,140,255,.2) !important; color: #fff !important; }
+#tots .mm-post-btn, #tots .mm-submit { background: var(--nv-a) !important; color: #0b0f1a !important; }
+#tots .mm-post-btn:hover, #tots .mm-submit:hover:not(:disabled) { background: #95a2ff !important; }
+#tots .mm-cancel, #tots .mm-act { color: var(--tt-dim) !important; }
+#tots #kbSettingsRow { position: fixed; right: 24px; bottom: 18px; z-index: 6; display: flex; gap: 8px; margin: 0 !important; }
+#tots #kbSettingsRow .du-btn { background: var(--nv-card) !important; border: 1px solid var(--nv-line2) !important; color: var(--tt-dim) !important; border-radius: 9px !important; font: 500 12.5px var(--tt-font) !important; padding: 7px 12px !important; }
+#tots #kbSettingsRow .du-btn:hover { color: #fff !important; border-color: var(--nv-a) !important; }
+@media (max-width: 900px) { #tots #kbSettingsRow { position: static; margin: 0 0 12px !important; } }
+
+/* ---------- What's New pop-up: dark card, readable text (was white with pale text) ---------- */
+#tots .wn-box, #wnModal .wn-box, #anModal .wn-box { background: var(--nv-panel) !important; color: var(--tt-text) !important; border: 1px solid var(--nv-line2) !important; border-radius: 18px !important; box-shadow: 0 24px 70px rgba(0,0,0,.6) !important; }
+#wnModal .wn-head h2 { background: var(--nv-grad) !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; font: 700 clamp(22px, 5vw, 28px)/1.15 var(--tt-font) !important; }
+#wnModal .wn-head p { color: var(--tt-dim) !important; }
+#wnModal .wn-group { color: var(--tt-dim) !important; }
+#wnModal .wn-badge { background: var(--nv-a) !important; color: #0b0f1a !important; }
+#wnModal .wn-item { background: var(--nv-card) !important; border: 1px solid var(--nv-line) !important; color: var(--tt-text) !important; box-shadow: none !important; }
+#wnModal .wn-item:hover { border-color: var(--nv-a) !important; }
+#wnModal .wn-x { background: var(--nv-raise) !important; color: var(--tt-text) !important; border-color: var(--nv-line2) !important; }
+
+/* ---------- phones: top bar never wider than the screen ---------- */
+@media (max-width: 900px) {
+    #tots .top-bar { gap: 6px; overflow: hidden; }
+    #tots .or-addr { flex: 1 1 auto; min-width: 0; }
+    #tots .or-addr kbd, #tots .or-nav button:nth-child(n+3), #tots .or-wpbtn { display: none !important; }
+    #tots .top-bar-right { flex: 0 0 auto; max-width: 52%; min-width: 0; gap: 6px; }
+    #tots .user-pill, #tots #userPill { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* ---------- phones: Settings = title, then a scrolling chip row, then stacked rows ---------- */
+@media (max-width: 900px) {
+    #tots .neo-set-nav { display: flex !important; flex-flow: row wrap !important; align-items: center; gap: 6px !important; padding: 0 0 10px !important; border: 0 !important; overflow: visible !important; position: static !important; }
+    #tots .neo-set-nav-title { flex: 1 0 100%; padding: 0 0 6px !important; font-size: 26px !important; }
+    #tots .neo-set-nav .or-navh, #tots .neo-set-nav .neo-set-search { display: none !important; }
+    #tots .neo-set-nav button { flex: 0 0 auto !important; white-space: nowrap; padding: 7px 12px !important; background: var(--nv-card) !important; border: 1px solid var(--nv-line) !important; border-radius: 999px !important; color: var(--tt-dim) !important; font-size: 13px !important; }
+    #tots .neo-set-nav button.active { background: rgba(124,140,255,.2) !important; border-color: var(--nv-a) !important; box-shadow: none !important; color: #fff !important; }
+    html.or-settings-paged :is(.settings-row, .or-row) { flex-wrap: wrap !important; gap: 10px !important; }
+    html.or-settings-paged :is(.settings-row, .or-row) > * { min-width: 0; }
+    #tots .or-sel select, #tots #neoSetBody select, #tots #neoSetBody input[type=text] { max-width: 100%; }
+}
+@media (max-width: 900px) {
+    #tots .neo-set-nav { flex-flow: row nowrap !important; overflow-x: auto !important; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 -12px 8px !important; padding: 0 12px 10px !important; }
+    #tots .neo-set-nav::-webkit-scrollbar { display: none; }
+    #tots .neo-set-nav-title { display: none !important; }
+    #tots .neo-set-nav button { gap: 6px !important; justify-content: flex-start !important; padding: 6px 12px !important; font-size: 13px !important; line-height: 1.2; }
+    #tots .neo-set-nav button .neo-set-ico, #tots .neo-set-nav button span:first-child { width: auto !important; min-width: 0 !important; flex: 0 0 auto; font-size: 14px !important; }
+}
+@media (max-width: 900px) {
+    #tots #music.tab-content.active { display: block !important; }
+    #tots #music > .chat-container { grid-column: auto !important; margin: 16px 0 0 !important; height: 380px !important; width: 100% !important; position: relative !important; inset: auto !important; }
+    #tots #music .mu-main { grid-template-columns: minmax(0, 1fr) !important; }
+    #tots #music .mu-now { position: static !important; }
+}
+
+/* ---------- phones: touch counts as :hover, and the desktop hover rules (orbit.css/tots.css/neo.css) shrank the
+   menu sheet under the finger, so taps on Rewards/Messages/etc. missed and just closed the sheet (Dec 22). ---------- */
+@media (max-width: 900px) {
+    html#tots .sidebar, html#tots .sidebar:hover, html#tots .sidebar:focus-within { width: auto !important; left: 0 !important; right: 0 !important; transition-delay: 0s !important; }
+}
+
+/* Dec 23: the Home clock card used to stretch to whatever the two tiles beside it added up to, so it jumped big/small as they loaded. Fixed height on desktop. */
+@media (min-width: 901px) {
+  html#tots #home .neo-home > .neo-hero { height: auto; min-height: 0; align-self: start; grid-row: auto; justify-content: flex-start; padding-top: 28px; padding-bottom: 28px; }
+}
+
+/* Dec 23 2026: a tab hidden from Admin (cb-tab-off) must beat ios.css's `html#tots .sidebar .nav-btn { display:flex !important }` */
+html#tots .sidebar .nav-btn.cb-tab-off, html#tots .nav-btn.cb-tab-off, html#tots .tt-hub-list .nav-btn.cb-tab-off { display: none !important; }

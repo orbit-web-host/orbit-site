@@ -1,0 +1,16 @@
+/* 🎵 Profile themes (r2theme.js) */
+.pth-chip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; padding: 7px 10px; border-radius: 10px;
+  background: var(--tt-raised, #1b1f27); border: 1px solid var(--tt-line, #252a34); font-size: 13px; color: var(--tt-text, #e9ebf0); }
+.pth-chip .pth-t { flex: 1 1 140px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pth-chip .pth-note { display: inline-block; }
+.pth-chip.on .pth-note { animation: pthBob .6s ease-in-out infinite alternate; }
+@keyframes pthBob { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-3px) rotate(8deg); } }
+.pth-btn { border: 0; border-radius: 8px; padding: 4px 10px; font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--tt-accent, #5b7cfa); color: #fff; }
+.pth-link { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; cursor: pointer; color: var(--tt-dim, #a2a8b6); text-decoration: underline; }
+.pth-box { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--tt-line, #252a34); }
+.pth-h { margin: 0 0 4px; }
+.pth-time { width: 64px !important; display: inline-block; padding: 3px 6px !important; }
+.pth-yt { position: fixed; left: -9999px; top: 0; width: 200px; height: 120px; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .pth-chip.on .pth-note { animation: none; } }
+html.tt-lite .pth-chip.on .pth-note { animation: none; }
