@@ -1,0 +1,136 @@
+#OPERATION ORBIT-HQ: 100 New Admin Features (Dec 22 2026)
+All new concepts. Runs only on data the site already collects (no DM reading, no private drafts, no location tracking). Items marked [privacy] need a line added to privacy.html.
+
+##Counter-intel & leak tracing
+1. Canary messages: invisible per-recipient differences so a leaked screenshot/copy shows who leaked it
+2. Invisible watermarks: hidden per-user ID pattern in the chat view [privacy]
+3. Canary links: bait URLs that alert when opened by anyone who shouldn't have them
+4. Honey-items: fake shop items only certain suspects can see
+5. Leak-source solver: narrows who could have seen that exact version of a leaked text
+6. Tripwire pages: hidden admin-lookalike URLs that silently flag anyone poking at them
+7. Canary database secret: fake credential in a decoy place that alerts if used
+8. Dead-drop notes: admin notes that self-destruct after one read
+9. Compartments: admin data tagged by clearance level
+10. Redaction tool: blur names/uids in evidence before sharing
+
+##Forensics & evidence
+11. Hash-chained audit ledger: each entry includes the previous hash, so edits/deletes show
+12. Evidence locker: freeze messages and records into a sealed, signed bundle
+13. Chain of custody: log every time a bundle is opened
+14. Incident reconstruction: rebuild what the site looked like at a chosen moment
+15. Black-box flight recorder: rolling 15-minute site state, saved when something goes wrong
+16. Diff-the-database: compare two backups line by line
+17. Tamper alarms on rules: alert if database rules change outside a deploy
+18. Forensic accountant: reconcile coin balances against the ledger, flag unsourced gains
+19. Event timeline stitcher: logs, reports, bans and chat in one second-by-second story
+20. Case export dossier: clean printable packet for one investigation
+
+##Behavioral analysis
+21. Stylometry alt-matching: compare writing habits to suggest shared authors
+22. Typing-cadence fingerprint: compare message timing rhythms across accounts
+23. Pattern-of-life baselines: learn normal hours/rooms, flag sharp deviations
+24. Sleeper detector: dormant accounts that suddenly wake up and act oddly
+25. Account-takeover detector: sudden change in device, style and hours
+26. Burner detector: new accounts copying a banned account's habits
+27. Escalation predictor: score how a conflict is trending
+28. Evasion-spelling harvester: learns new ways to dodge the word filter, suggests additions
+29. Coordination detector: several accounts doing the same thing within seconds
+30. Reputation score: private score from reports, helpfulness and age
+
+##Network & social intel
+31. Rumor tracer: where a phrase started, who spread it, how fast, as a map
+32. Community detector: finds friend clusters and cliques
+33. Influence map: who actually drives conversations
+34. Bridge finder: people who connect otherwise separate groups
+35. Conflict-edge map: pairs with repeated negative interactions
+36. Isolation alert: someone whose connections collapsed quickly (wellbeing check)
+37. Slang radar: new words and phrases spreading
+38. Meme provenance: trace a GIF/meme back to the first post
+
+##Account & access security
+39. Two-person rule: dangerous actions need a second admin to approve
+40. Duress PIN: looks like it works but silences the account and alerts supers
+41. Break-glass access: loud, logged, auto-expiring emergency admin
+42. Shamir key splitting: database secret split so 2 of 3 supers rebuild it
+43. Secret rotation wizard with checklist
+44. Admin session beacons: live map of active admin sessions with kill buttons
+45. Step-up re-auth before sensitive actions
+46. Admin device allowlist
+
+##Command & control: the war room
+47. DEFCON levels: one global threat level 5 to 1 that changes site strictness
+48. War-room mode: full-screen incident console (timeline, roster, comms, actions)
+49. Operation codenames: each investigation gets a codename, folder, owner, status
+50. Incident roles: Commander, Scribe, Comms
+51. Secure comms channel per operation
+52. Playbooks: if-this-then-that response scripts
+53. After-action reports: auto summary of what happened and what to fix
+54. Situation board: wall of live system health lights
+55. Threat register: ranked known risks with owner and mitigation
+56. Decision log: why a big call was made
+
+##Failsafes
+57. Dead-man's switch: no super check-in for X time puts the site in safe mode
+58. Auto-lockdown triggers at set thresholds
+59. Quarantine rollback: one click back to last known-good state
+60. Kill-chain breaker: cut attacker access in sequence with a checklist
+61. Panic backup: snapshot the instant panic is pressed
+62. Scorched-earth reset: gated wipe of one feature with countdown and cancel
+63. Failover drill: rehearse switching addresses
+64. Contingency cards: prewritten responses for the 10 worst-case scenarios
+
+##Red team & self-testing
+65. Rules fuzzer: bot that hammers the database rules looking for holes
+66. Privilege-escalation tester: tries every normal-user trick to reach admin data
+67. Rate-limit prober
+68. Chaos monkey for the backend: safe scheduled failures to prove recovery
+69. Regression vault: every past exploit becomes a permanent test
+70. Exposure scanner: what a signed-out visitor can read
+71. Script integrity check: page verifies its files against a signed manifest
+72. Supply-chain watch: alert when a vendored library changes
+
+##Infrastructure intel
+73. Sensor network: opted-in browsers test whether backup addresses are reachable [privacy]
+74. Block predictor: estimate how soon a domain gets blocked
+75. Block-timeline atlas: history of when each domain died
+76. Domain shelf: managed pool of spare addresses with health scores
+77. Relay health radar: live latency and failure rates
+78. Cost and quota forecaster for free tiers
+79. Dependency watchlist of outside services
+80. Outage fingerprinting: us vs Firebase vs CDN vs school network
+
+##Briefings & automation
+81. President's daily brief: one-page morning intel digest
+82. Alert correlation: merge related alerts into one incident
+83. Noise filter: learns which alerts you ignore
+84. Smart escalation to the next admin if unanswered
+85. Watch orders: "tell me if this person does X"
+86. Scheduled nightly sweeps with a pass/fail report
+87. Weekly threat summary
+88. Natural-command console: plain commands, rule-based, no AI
+
+##Eye candy: mission-control UI
+89. Classified-style theme (black, amber, green terminal)
+90. Live radar sweep showing activity pulses by room
+91. Event ticker tape
+92. Redaction-bar reveal: sensitive fields are black bars until clicked, and the reveal is logged
+93. Evidence corkboard: pins and red string between people, messages and events
+94. Hologram-style user dossier with threat meter
+95. Severity-tuned alert sounds
+96. Typewriter case-file reveal
+97. Night-ops mode: dim red admin theme
+98. Mission clock and uptime countdown
+99. Admin achievement medals with a private trophy shelf
+100. Operation splash screens with a codename title card
+
+#TOP 10 FOR PURE WOW
+1. Canary messages + invisible watermarks (1, 2)
+2. Hash-chained audit ledger (11)
+3. Stylometry alt-matching (21)
+4. Rumor tracer (31)
+5. Two-person rule + duress PIN (39, 40)
+6. DEFCON levels + war-room mode (47, 48)
+7. Dead-man's switch (57)
+8. Rules fuzzer + privilege-escalation tester (65, 66)
+9. Sensor network + block predictor (73, 74)
+10. Evidence corkboard (93)
