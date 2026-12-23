@@ -1,0 +1,88 @@
+/* ============================================================
+   Admin cleanup (Dec 22 2026, owner's request: "clean up the Admin tab a LOT").
+   Styling ONLY — nothing removed, no JS. Everything is scoped under `#tots #admin` so it can't touch
+   visitor pages, and it only uses tokens that already exist (nova.css: --nv-a/--nv-card/--nv-line, with fallbacks).
+   Loaded after the other admin*.css files (index.html), never edits nova.css / orbit.css / ios.css.
+   ============================================================ */
+#tots #admin { --ac-gap: 14px; --ac-line: var(--nv-line, rgba(255,255,255,.08)); --ac-card: var(--nv-card, #151a25); --ac-a: var(--nv-a, #7c8cff); }
+#tots #admin, #tots #admin * { box-sizing: border-box; }
+#tots #admin .ad-power { max-width: 1180px; gap: var(--ac-gap); margin-bottom: 20px; min-width: 0; }
+
+/* ---- page tabs: one calm bar, two tidy rows, sideways scroll instead of wrapping ---- */
+#tots #admin .ad-jump { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 16px; border: 1px solid var(--ac-line); background: color-mix(in srgb, var(--ac-card) 92%, transparent); box-shadow: none; max-width: 100%; }
+#tots #admin .ad-secs, #tots #admin .ad-subs { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; max-width: 100%; }
+#tots #admin .ad-secs::-webkit-scrollbar, #tots #admin .ad-subs::-webkit-scrollbar { display: none; }
+#tots #admin .ad-jump button { flex: 0 0 auto; white-space: nowrap; padding: 6px 12px; font-size: 12.5px; font-weight: 600; border: 1px solid transparent; background: transparent; color: var(--tt-dim, #a2a8b6); }
+#tots #admin .ad-jump button:hover { background: rgba(255,255,255,.06); color: var(--tt-text, #e9ebf0); border-color: transparent; }
+#tots #admin .ad-secs button.active { background: color-mix(in srgb, var(--ac-a) 22%, transparent); color: #fff; border-color: color-mix(in srgb, var(--ac-a) 45%, transparent); }
+#tots #admin .ad-subs { padding-top: 6px; border-top: 1px solid var(--ac-line); }
+#tots #admin .ad-subs button { font-size: 12px; padding: 5px 10px; }
+#tots #admin .ad-subs button.active { background: rgba(255,255,255,.08); color: #fff; box-shadow: inset 0 -2px 0 var(--ac-a); border-radius: 8px 8px 0 0; }
+#tots #admin .ad-nav-badge { margin-left: 2px; }
+
+/* ---- cards: one rhythm for spacing, borders and headings ---- */
+#tots #admin .ad-card { padding: 16px 18px; border-radius: 16px; border: 1px solid var(--ac-line); background: var(--ac-card); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; min-width: 0; max-width: 100%; }
+#tots #admin .ad-head { margin-bottom: 10px; }
+#tots #admin .ad-head h2, #tots #admin .ad-card > h2, #tots #admin .ad-card > h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; letter-spacing: 0; }
+#tots #admin .ad-head h2 { margin-bottom: 0; }
+#tots #admin .ad-sub { margin: 14px 0 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tt-dim, #a2a8b6); }
+#tots #admin .ad-muted { font-size: 12.5px; line-height: 1.45; }
+#tots #admin .ad-row { gap: 6px; margin-top: 8px; }
+
+/* ---- no walls of buttons: tame button rows inside cards ---- */
+#tots #admin .ad-card .ad-row > button, #tots #admin .ad-card button.ad-btn { padding: 6px 12px; font-size: 12.5px; border-radius: 10px; }
+
+/* ---- Admin Home category grid: quieter tiles ---- */
+#tots #admin .ad-cats-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+#tots #admin .ad-cat { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--ac-line); }
+#tots #admin .ad-cat:hover { border-color: color-mix(in srgb, var(--ac-a) 60%, transparent); background: rgba(255,255,255,.05); }
+#tots #admin .ad-cat small { opacity: .55; }
+
+/* ---- wide things scroll inside their card instead of the page ---- */
+#tots #admin table { max-width: 100%; }
+#tots #admin .ad-card :is(.ad-table, .ad-tablewrap, .ap-table, .hq-table, .dir-wrap) { overflow-x: auto; max-width: 100%; }
+#tots #admin pre, #tots #admin code { overflow-wrap: anywhere; white-space: pre-wrap; }
+#tots #admin img, #tots #admin canvas, #tots #admin video { max-width: 100%; }
+
+/* ---- phone (≤ 600px): nothing wider than the screen ---- */
+@media (max-width: 600px) {
+    #tots #admin .ad-power { gap: 10px; }
+    #tots #admin .ad-jump { padding: 6px 8px; border-radius: 14px; position: sticky; top: 4px; }
+    #tots #admin .ad-card { padding: 12px; border-radius: 14px; }
+    #tots #admin .ad-cats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #tots #admin .ad-row { flex-wrap: wrap; }
+    #tots #admin .ad-row .ad-input, #tots #admin .ad-input, #tots #admin select, #tots #admin textarea { min-width: 0; max-width: 100%; width: 100%; }
+    #tots #admin .ad-head { flex-wrap: wrap; }
+    #tots #admin .ad-card :is(table) { display: block; overflow-x: auto; }
+}
+
+/* ---- calmer Admin Home: compact "Since you were gone" strip + a quiet (still visible) no-self-give notice ---- */
+#tots #admin #briefCard { position: static; width: auto; max-width: 100%; margin: 0 0 var(--ac-gap); padding: 10px 14px; border-radius: 14px; border: 1px solid var(--ac-line); background: var(--ac-card); box-shadow: none; }
+#tots #admin #briefCard .brief-head { margin-bottom: 6px; font-size: 13px; }
+#tots #admin #briefCard .brief-rows { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+#tots #admin #briefCard .brief-row { display: inline-flex; align-items: center; gap: 6px; padding: 0; font-size: 12.5px; min-width: 0; }
+#tots #admin #briefCard .brief-row b { font-size: 14px; }
+#tots #admin #adNoSelfGive { margin: 0 0 var(--ac-gap) !important; padding: 8px 12px !important; border-width: 1px !important; border-radius: 12px !important; background: rgba(239,68,68,.07) !important; color: #fca5a5 !important; font-size: 12.5px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-align: left !important; }
+#tots #admin #adNoSelfGive * { font-size: inherit !important; }
+#tots #admin #hqBar { flex-wrap: wrap; row-gap: 8px; max-width: 100%; }
+#tots #admin #hqBar > * { min-width: 0; }
+
+/* ---- collapsible cards (admin-clean.js): header-only when collapsed; cards stay in the DOM so search/deep links still find them ---- */
+#tots #admin .ad-card.acl-ready > .acl-hd { cursor: pointer; display: flex; align-items: center; gap: 8px; user-select: none; }
+#tots #admin .ad-card.acl-ready > .acl-hd:focus-visible { outline: 2px solid var(--ac-a); outline-offset: 3px; border-radius: 8px; }
+#tots #admin .acl-chev { flex: 0 0 auto; display: inline-block; width: 18px; text-align: center; font-size: 13px; color: var(--tt-dim, #a2a8b6); transition: transform .15s; }
+#tots #admin .ad-card.acl-c > .acl-hd .acl-chev { transform: rotate(-90deg); }
+#tots #admin .ad-card.acl-c > :not(.acl-hd) { display: none !important; }
+#tots #admin .ad-card.acl-c { padding-top: 11px; padding-bottom: 11px; }
+#tots #admin .ad-card.acl-c > .acl-hd, #tots #admin .ad-card.acl-c > .acl-hd h2, #tots #admin .ad-card.acl-c > .acl-hd h3 { margin-bottom: 0; }
+#tots #admin .ad-card.acl-c > .acl-hd::after { content: 'tap to open'; margin-left: auto; font-size: 11px; color: var(--tt-faint, #6b7280); font-weight: 500; }
+#tots #admin .ad-card.acl-d { order: 50; }      /* rarely-used cards sink below the open ones (#adPower is a flex column) */
+#tots #admin #aclBar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; font-size: 12px; color: var(--tt-dim, #a2a8b6); margin: -4px 0 0; }
+#tots #admin #aclBar .acl-n { margin-right: auto; }
+#tots #admin #aclBar button { padding: 4px 10px; font-size: 12px; border-radius: 8px; border: 1px solid var(--ac-line); background: transparent; color: inherit; cursor: pointer; }
+#tots #admin #aclBar button:hover { background: rgba(255,255,255,.06); color: var(--tt-text, #e9ebf0); }
+
+/* 🧪 Labs / unfinished: hidden unless the ⭐ Start page switch is on */
+html:not(.acl-labs) #tots #admin .ad-card.acl-lab { display: none !important; }
+#tots #admin .ad-card.acl-lab > .acl-hd::before { content: '🧪 Labs · '; font-size: 11px; color: var(--tt-faint, #6b7280); font-weight: 600; }
+#tots #admin #adStart .stg-fav { flex-wrap: wrap; gap: 8px; }
