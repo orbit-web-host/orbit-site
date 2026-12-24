@@ -1,0 +1,9 @@
+/* Orbit — 🎁 Flash Giveaway (flashgiveaway.js) */
+#fgBanner { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 99987; display: flex; align-items: center; gap: 10px; width: min(380px, calc(100vw - 24px)); background: linear-gradient(135deg, rgba(60,30,10,.96), rgba(45,15,45,.96)); border: 1px solid rgba(255,209,102,.55); border-radius: 14px; padding: 9px 13px; box-shadow: 0 10px 34px rgba(0,0,0,.45); color: #fff; animation: dropIn .35s ease; }
+.fg-ico { font-size: 28px; }
+.fg-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fg-mid b { font-size: 13px; } .fg-mid small { font-size: 11px; color: rgba(255,255,255,.65); }
+.fg-btn { font: inherit; font-weight: 800; cursor: pointer; padding: 9px 15px; border-radius: 10px; border: none; color: #2a1405; background: linear-gradient(135deg,#ffd166,#ffb347); }
+.fg-btn:active { transform: scale(.93); }
+.fg-won { color: #5ef0c0; font-weight: 700; font-size: 13px; } .fg-gone { color: #ff8aa0; font-size: 13px; }
+@media (max-width: 560px) { #fgBanner { bottom: 150px; } }
