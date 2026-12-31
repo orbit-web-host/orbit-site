@@ -1,0 +1,88 @@
+/* Phones only (Dec 29 2026): speed + fit. Loaded LAST. Nothing here touches desktop.
+   The four #tots ids are there to beat the older !important glass rules. */
+@media (max-width: 900px) {
+  /* 1. No frosted-glass blur: it was on up to 230 things at once and was the lag */
+  html#tots#tots#tots#tots *, html#tots#tots#tots#tots *::before, html#tots#tots#tots#tots *::after {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  /* without blur, floating panels need a solid fill so text doesn't show through */
+  html#tots#tots#tots#tots :is(.top-bar, .tt-rail, .sidebar, #pmSheet, #cmpSheet, .toast, #toast, .cb-toast) { background-color: var(--tt-surface, #141925) !important; }
+
+  /* 2. No full-screen blurred, forever-moving background */
+  html#tots body::before { filter: none !important; animation: none !important; }
+  html#tots#tots #orBg { filter: none !important; }
+
+  /* 3. Page switches: quick fade instead of blurring the whole page */
+  html#tots#tots .tab-content.active { animation: mbIn .18s ease-out !important; filter: none !important; }
+  html#tots#tots .tab-content.active > * { animation: none !important; }
+
+  /* 4. Off-screen game cards aren't drawn until you scroll to them */
+  html#tots .game-card { content-visibility: auto; contain-intrinsic-size: auto 190px; }
+
+  /* 5. Glowing Turbo rings / sliding rainbow names repaint every frame: keep the look, stop the motion */
+  html#tots#tots :is(.message-avatar, .rw-prof-avatar, .message-author.tbn) { animation: none !important; }
+
+  /* 6. Fit the screen */
+  html#tots, html#tots body { overflow-x: clip; max-width: 100%; }
+  html#tots #userPill { max-width: 46px; padding-left: 6px !important; padding-right: 6px !important; justify-content: center; }
+  html#tots #userPill:has(#userPillAvatar[src]) #userPillName { display: none; }
+  html#tots #userPillName { max-width: 34px; overflow: hidden; white-space: nowrap; }
+  html#tots .message .rw-title-tag { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 7. Chat: the ✨ AI bubble sat on top of Send. (Orbit AI is still in the You tab.) */
+  html#tots[data-hub="chat"] #oaiBubble { display: none !important; }
+
+  /* 8. Member list covers the whole chat cleanly instead of squishing it into a sliver */
+  html#tots#tots #general .dc:not(.dc-nomembers) .dc-members { left: 0; right: 0; width: auto; box-shadow: none; }
+
+  /* 9. Home: sharp village (no live blur), buttons get room */
+  html#tots#tots#tots#tots .wv-scene .wv-sky { filter: none !important; transform: none !important; }
+  html#tots#tots .wv-pills { flex-wrap: wrap; }
+  html#tots#tots .wv-pill { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
+
+  /* 10. No photo: the profile pill shows one clean letter */
+  html#tots#tots #userPillName { display: inline-block; max-width: none; font-size: 0; }
+  html#tots#tots #userPillName::first-letter { font-size: 16px; }
+
+  /* 11. Scrolling: drop the full-screen texture layers and per-card shadows */
+  html#tots body::before, html#tots body::after { display: none !important; }
+  html#tots#tots :is(.game-card, .neo-tile, .rw-card) { box-shadow: none !important; }
+}
+@keyframes mbIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Arcade: keep the ☆ above the game picture so it can be tapped */
+@media (max-width: 900px) { html#tots #gameSelectGrid .game-card .game-fav-btn { z-index: 4; } }
+
+/* Dec 31 phone pass */
+@media (max-width: 900px) {
+  /* Home: the Library block was auto-placed in a second column, a whole screen off to the right */
+  html#tots#tots #home .neo-home { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: none !important; }
+  html#tots#tots #home .neo-home > * { grid-column: 1 / -1 !important; min-width: 0; }
+
+  /* iPhone Safari zooms the whole page when you tap a box with text under 16px */
+  html#tots#tots#tots#tots :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) { font-size: 16px !important; }
+
+  /* ✨ bubble sat on music controls (Orbit AI is still in the You tab) */
+  html#tots[data-hub="watch"] #oaiBubble { display: none !important; }
+
+  /* finger-sized targets */
+  html#tots #adSide .as-x { min-width: 44px; min-height: 40px; }
+  html#tots#tots :is(button.rf-q) { min-width: 40px; }
+  html#tots#tots #rfViews { min-height: 40px; }
+}
+/* short phones: Orbit AI welcome screen fits above the typing box */
+@media (max-width: 900px) and (max-height: 760px) {
+  html#tots .oap-hero { padding: 6px 0; }
+  html#tots .oap-hero h1 { font-size: 22px; }
+  html#tots .oap-hero p { margin-bottom: 10px; }
+  html#tots .oap-chips { gap: 6px; }
+  html#tots .oap-chips button { padding: 8px 12px; font-size: 13px; }
+}
+
+/* Jan 1 2027: the boss: remove the garland */
+.wv-garland{display:none!important}
+.wv-lights,.wv-bulb{display:none!important}
+/* Jan 1 2027: the Orbit / Orbit Work switch lives in .oap-top, which was display:none on desktop, so the boss could not see it */
+@media (min-width: 901px) {
+  .oap-top:has(.aem-sw) { display: flex !important; }
+  .oap-top:has(.aem-sw) #oapMenu, .oap-top:has(.aem-sw) #oapNew2 { display: none; }
+}

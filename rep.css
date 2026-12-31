@@ -1,0 +1,6 @@
+/* Orbit — ⭐ Reputation (rep.js) */
+.rep-box { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 8px 0; }
+.rep-count { font-size: 13px; color: var(--neo-dim, rgba(235,235,245,.8)); }
+.rep-count b { color: #ffd166; font-size: 15px; }
+.rep-give { font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 5px 13px; border-radius: 999px; border: 1px solid rgba(255,209,102,.5); background: rgba(255,209,102,.14); color: #ffd166; }
+.rep-give:disabled { opacity: .7; cursor: default; border-color: rgba(52,232,176,.4); background: rgba(52,232,176,.12); color: #5ef0c0; }

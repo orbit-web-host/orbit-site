@@ -1,0 +1,19 @@
+/* skymood.css — time-of-day wash, weather pill, mood room buttons (Wave 1). No blur. */
+html[data-tod] #home .or-hero { position: relative; }
+html[data-tod] #home .or-hero::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; opacity: .5; transition: opacity 2s; }
+html[data-tod="dawn"] #home .or-hero::after { background: linear-gradient(180deg, rgba(255,170,140,.28), rgba(255,214,150,.08) 60%, transparent); }
+html[data-tod="day"] #home .or-hero::after { background: linear-gradient(180deg, rgba(130,200,255,.16), transparent 55%); }
+html[data-tod="golden"] #home .or-hero::after { background: linear-gradient(180deg, rgba(255,184,96,.30), rgba(255,120,90,.10) 60%, transparent); }
+html[data-tod="dusk"] #home .or-hero::after { background: linear-gradient(180deg, rgba(150,90,220,.30), rgba(255,100,150,.10) 60%, transparent); }
+html[data-tod="night"] #home .or-hero::after { background: linear-gradient(180deg, rgba(10,16,48,.38), rgba(20,10,60,.12) 60%, transparent); }
+html[data-wx="rain"] #home .or-hero::after, html[data-wx="storm"] #home .or-hero::after { background-image: linear-gradient(180deg, rgba(70,90,130,.30), transparent 60%), repeating-linear-gradient(105deg, rgba(200,220,255,.10) 0 1px, transparent 1px 14px); }
+html[data-wx="snow"] #home .or-hero::after { background-image: linear-gradient(180deg, rgba(220,235,255,.22), transparent 60%); }
+html[data-wx="fog"] #home .or-hero::after, html[data-wx="cloud"] #home .or-hero::after { background-image: linear-gradient(180deg, rgba(150,160,180,.20), transparent 60%); }
+.sk-bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 2px; }
+.sk-wx { padding: 6px 12px; border-radius: 999px; font: 600 12.5px var(--tt-font, inherit); background: var(--tt-surface, rgba(255,255,255,.08)); border: 1px solid var(--tt-line, rgba(255,255,255,.1)); color: var(--tt-text, #fff); }
+.sk-mood { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.sk-m { border: 1px solid var(--tt-line, rgba(255,255,255,.12)); background: var(--tt-surface, rgba(255,255,255,.08)); color: var(--tt-text, #fff); border-radius: 999px; padding: 6px 13px; font: 600 12.5px var(--tt-font, inherit); cursor: pointer; transition: transform .25s cubic-bezier(.3,.7,.2,1), background .2s; }
+.sk-m:hover { transform: translateY(-2px); background: var(--tt-hover, rgba(255,255,255,.14)); }
+.sk-m.on { background: var(--tt-accent, #8b7cff); border-color: transparent; color: #fff; }
+@media (max-width: 900px) { html[data-tod] #home .or-hero::after { transition: none; } .sk-m { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sk-m, html[data-tod] #home .or-hero::after { transition: none; } }
