@@ -1,0 +1,14 @@
+/* userquick.css — styles for userquick.js */
+.uq-calc { position: fixed; right: 20px; bottom: 20px; z-index: 99970; width: 250px; padding: 12px; border-radius: 18px; background: var(--tt-surface, #1b1b25); color: var(--tt-text, #fff); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+.uq-ch { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 8px; }
+.uq-cx { background: none; border: 0; color: inherit; cursor: pointer; opacity: .6; }
+.uq-ci { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.06); color: inherit; font-size: 18px; text-align: right; }
+.uq-cr { min-height: 20px; text-align: right; font-size: 13px; opacity: .7; padding: 4px 2px; }
+.uq-ck { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.uq-ck button { padding: 10px 0; border: 0; border-radius: 10px; background: rgba(255,255,255,.08); color: inherit; font-size: 15px; cursor: pointer; }
+.uq-ck button:hover { background: rgba(255,255,255,.16); }
+.uq-ck .uq-eq { grid-column: span 4; background: var(--tt-accent, #7c5cff); color: #fff; }
+.uq-idle { position: fixed; inset: 0; z-index: 99995; background: #05050a; color: #e8e8f0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: .96; }
+.uq-it { font-size: min(22vw, 200px); font-weight: 200; letter-spacing: -.03em; }
+.uq-id { font-size: 20px; opacity: .5; }
+@media (max-width: 900px) { .uq-calc { right: 10px; bottom: 90px; } }

@@ -1,0 +1,31 @@
+/* myday.css — styles for myday.js (Home "My Day" tile) */
+.md-tile { grid-column: span 2; }
+.md-body { display: flex; flex-direction: column; gap: 12px; }
+.md-flame { display: flex; align-items: baseline; gap: 6px; font-size: 14px; }
+.md-flame b { font-size: 26px; }
+.md-flame em, .md-h em { font-style: normal; opacity: .6; font-size: 12px; margin-left: auto; }
+.md-fl { font-size: 22px; animation: md-flick 1.6s ease-in-out infinite alternate; display: inline-block; }
+@keyframes md-flick { from { transform: scale(1) rotate(-3deg); } to { transform: scale(1.12) rotate(3deg); } }
+.md-h { display: flex; font-size: 12px; opacity: .8; margin-bottom: 6px; }
+.md-goal { display: flex; align-items: center; gap: 8px; padding: 5px 2px; font-size: 14px; cursor: pointer; }
+.md-goal span { flex: 1; overflow-wrap: anywhere; }
+.md-done span { text-decoration: line-through; opacity: .5; }
+.md-x { background: none; border: 0; color: inherit; opacity: .4; cursor: pointer; }
+.md-x:hover { opacity: 1; }
+.md-add { display: flex; gap: 6px; margin-top: 4px; }
+.md-add input { flex: 1; min-width: 0; padding: 7px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.06); color: inherit; }
+.md-add button { padding: 0 12px; border: 0; border-radius: 10px; background: var(--tt-accent, #7c5cff); color: #fff; cursor: pointer; }
+.md-moods { display: flex; gap: 6px; }
+.md-m { font-size: 22px; padding: 4px 8px; border-radius: 12px; border: 2px solid transparent; background: rgba(255,255,255,.06); cursor: pointer; transition: transform .12s; }
+.md-m:hover { transform: scale(1.12); }
+.md-m.on { border-color: var(--tt-accent, #7c5cff); }
+.md-week { display: flex; gap: 8px; margin-top: 6px; font-size: 16px; }
+.md-empty { opacity: .3; }
+.md-q { font-size: 14px; line-height: 1.4; }
+.md-q em { opacity: .6; font-style: normal; }
+.md-wyr { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.md-w { flex: 1 1 140px; padding: 8px 10px; border-radius: 12px; border: 2px solid transparent; background: rgba(255,255,255,.06); color: inherit; cursor: pointer; font-size: 13px; }
+.md-w.on { border-color: var(--tt-accent, #7c5cff); }
+.md-or { font-size: 11px; opacity: .6; }
+@media (max-width: 900px) { .md-tile { grid-column: auto; } }
+@media (prefers-reduced-motion: reduce) { .md-fl { animation: none; } }

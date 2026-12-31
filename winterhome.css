@@ -1,0 +1,196 @@
+/* winterhome.css — everything is gated by html[data-winter="on"] (set by winterhome.js). Remove that attribute = old Home. */
+html#tots[data-winter="on"] #home .or-hero{position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;
+  gap:16px!important;min-height:clamp(520px,calc(100vh / var(--pro-z,1) - 150px),720px)!important;padding:54px clamp(22px,5vw,72px) 150px!important;overflow:hidden!important;isolation:isolate;
+  border-radius:30px!important;border:1px solid rgba(255,255,255,.12)!important;background:#070c24!important;box-shadow:0 20px 60px rgba(0,0,0,.4)!important;margin-bottom:18px}
+html#tots[data-winter="on"] #home .or-hero>:not(.wv-scene){position:relative;z-index:3}
+html#tots[data-winter="on"] .or-chips,html#tots[data-winter="on"] .or-hero-foot{display:none!important}
+.wv-scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.wv-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 78% 100%,#3a4a96 0,transparent 55%),linear-gradient(180deg,#050a22 0,#10194a 55%,#26357a 100%)}
+.wv-svg{position:absolute;inset:0;width:100%;height:100%}
+.wv-snow{position:absolute;inset:0;width:100%;height:100%}
+.wv-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,28,.82) 0,rgba(5,9,28,.5) 34%,transparent 62%)}
+/* gentle parallax drift + twinkle */
+.wv-far{animation:wvFar 70s ease-in-out infinite alternate}
+.wv-mid{animation:wvMid 46s ease-in-out infinite alternate}
+@keyframes wvFar{to{transform:translateX(-26px)}}
+@keyframes wvMid{to{transform:translateX(-12px)}}
+.wv-stars .tw{animation:wvTw 3.2s ease-in-out infinite}
+.wv-bulb{animation:wvTw 1.8s ease-in-out infinite}.wv-bulb.b1{animation-delay:.45s}.wv-bulb.b2{animation-delay:.9s}.wv-bulb.b3{animation-delay:1.35s}
+@keyframes wvTw{0%,100%{opacity:1}50%{opacity:.25}}
+/* countdown sign */
+.wv-sign{position:absolute;top:0;left:clamp(380px,50%,720px);width:250px;display:flex;flex-direction:column;align-items:center;z-index:4}
+.wv-rope{position:absolute;top:0;width:2px;height:46px;background:#8a6a45;transform-origin:top}
+.wv-rope.l{left:44px;transform:rotate(8deg)}.wv-rope.r{right:44px;transform:rotate(-8deg)}
+.wv-board{position:relative;margin-top:40px;width:100%;padding:24px 14px 12px;border-radius:14px;background:linear-gradient(180deg,#8d3a2e,#6a251f);border:3px solid #c98a52;box-shadow:0 12px 24px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.25);text-align:center;animation:wvSwing 6s ease-in-out infinite;transform-origin:50% -40px}
+@keyframes wvSwing{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+.wv-cap{position:absolute;left:-6px;right:-6px;top:-16px;height:22px;border-radius:14px 14px 8px 8px;background:#f4f8ff;box-shadow:0 3px 0 rgba(160,180,230,.6)}
+.wv-cap::before,.wv-cap::after{content:"";position:absolute;bottom:-9px;width:18px;height:14px;border-radius:0 0 12px 12px;background:#f4f8ff}.wv-cap::before{left:24px}.wv-cap::after{right:38px;height:10px}
+.wv-st{font:700 13px/1 var(--tt-font,system-ui);color:#ffe7c2;letter-spacing:.04em;margin-bottom:9px}
+.wv-dig{display:flex;gap:6px;justify-content:center}
+.wv-dig b{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:48px;padding:7px 2px 4px;border-radius:8px;background:#1a1220;border:2px solid #d9a85f}
+.wv-dig em{font:700 26px/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal;color:#fff;text-shadow:0 0 8px rgba(255,220,150,.5)}
+.wv-dig small{font:600 9px/1 var(--tt-font,system-ui);color:#d9b98a}
+.wv-wx{margin-top:12px;padding:7px 14px;border-radius:999px;background:rgba(10,14,36,.82);border:1px solid rgba(255,255,255,.2);color:#fff;font:600 13px/1 var(--tt-font,system-ui);pointer-events:auto;cursor:default;white-space:nowrap}
+/* train along the track */
+.wv-train{position:absolute;left:0;bottom:46px;display:flex;align-items:flex-end;transform:translateX(-120%);animation:wvTrain 90s linear infinite;z-index:2}
+@keyframes wvTrain{to{transform:translateX(calc(var(--wv-w,1600px) + 40px))}}
+.wv-cars{display:flex;align-items:flex-end}
+.wv-car{position:relative;width:104px;height:92px;margin-right:6px}
+.wv-tile{position:absolute;left:18px;bottom:30px;width:68px;height:68px;border-radius:16px;overflow:hidden;background:#1d2850;border:3px solid #f4f8ff;box-shadow:0 6px 12px rgba(0,0,0,.4);display:grid;place-items:center;font-size:34px}
+.wv-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.wv-bed{position:absolute;left:0;right:0;bottom:14px;height:18px;border-radius:5px;background:linear-gradient(180deg,#2f8f5f,#1f6b47);border-bottom:4px solid #14263a}
+.wv-w{position:absolute;bottom:0;width:22px;height:22px;border-radius:50%;background:#14192e;border:3px solid #8a93b8}.wv-w.a{left:16px}.wv-w.b{right:16px}
+.wv-loco{flex:0 0 auto;margin-bottom:-2px;transform:scaleX(-1)}
+/* wordmark + tagline + search + pills */
+.wv-wordwrap{position:relative;display:inline-block}
+html#tots[data-winter="on"] .wv-wordwrap .or-word{font-size:clamp(64px,8vw,128px)!important;font-weight:800!important;text-transform:capitalize;letter-spacing:-.04em!important;line-height:1.05!important;
+  background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;text-shadow:0 4px 24px rgba(120,160,255,.45)!important;margin:0!important;padding:0 .04em}
+.wv-wl{position:absolute;left:-8px;right:-8px;top:6%;height:20px;transform:rotate(-2.2deg);pointer-events:none;
+  background:linear-gradient(#1b2236,#1b2236) 0 3px/100% 2px no-repeat}
+.wv-wl.a{background-image:linear-gradient(#1b2236,#1b2236),radial-gradient(circle 6px at 10px 14px,#ff4d5a 97%,transparent),radial-gradient(circle 6px at 46px 14px,#4dd6ff 97%,transparent),radial-gradient(circle 6px at 82px 14px,#ffd34d 97%,transparent);
+  background-size:100% 2px,108px 20px,108px 20px,108px 20px;background-position:0 3px,0 0,0 0,0 0;background-repeat:no-repeat,repeat-x,repeat-x,repeat-x;animation:wvTw 1.6s ease-in-out infinite}
+.wv-wl.b{background-image:radial-gradient(circle 6px at 28px 14px,#7dff8a 97%,transparent),radial-gradient(circle 6px at 64px 14px,#ff8bd8 97%,transparent),radial-gradient(circle 6px at 100px 14px,#ffd34d 97%,transparent);
+  background-size:108px 20px;background-repeat:repeat-x;animation:wvTw 1.6s ease-in-out infinite .8s}
+.wv-tag{margin:0;max-width:440px;font:500 clamp(16px,1.5vw,21px)/1.4 var(--tt-font,system-ui);color:rgba(240,244,255,.92);text-shadow:0 2px 10px rgba(0,0,0,.6)}
+html#tots[data-winter="on"] #home .or-hero-search{width:min(480px,100%)!important;height:56px!important;border-radius:999px!important;font-size:16px!important;background:rgba(10,14,36,.7)!important;border:1px solid rgba(255,255,255,.28)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;color:rgba(255,255,255,.75)!important}
+.wv-pills{display:flex;flex-wrap:wrap;gap:12px}
+.wv-pill{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.3)!important;background:rgba(10,14,36,.7)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff!important;font:650 16px/1 var(--tt-font,system-ui)!important;cursor:pointer;box-shadow:none!important;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s!important}
+.wv-pill span{opacity:.8}.wv-pill:hover{transform:translateY(-3px) scale(1.04)}
+.wv-pill.hot{background:linear-gradient(135deg,#ef3b4c,#b81d3a)!important;border-color:rgba(255,255,255,.45)!important}
+/* light string across the top of the page */
+.wv-garland{position:fixed;left:0;right:0;top:0;height:46px;pointer-events:none;z-index:1985}
+html#tots[data-layout="top"] .wv-garland{top:57px}
+.wv-garland i{position:absolute;inset:0;background-repeat:repeat-x;background-size:140px 46px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.wv-garland i:nth-child(2){animation:wvTw 1.9s ease-in-out infinite alternate}.wv-garland i:nth-child(3){animation:wvTw 1.9s ease-in-out infinite alternate-reverse}
+html#tots:not([data-winter="on"]) .wv-garland{display:none}
+/* calm modes: lite Chromebooks + reduced motion */
+html.tt-lite .wv-far,html.tt-lite .wv-mid,html.tt-lite .wv-board,html.tt-lite .wv-bulb,html.tt-lite .wv-stars .tw,html.tt-lite .wv-wl,html.tt-lite .wv-garland i{animation:none!important}
+html.tt-lite .wv-train{animation:none!important;transform:translateX(38%)!important}
+@media (prefers-reduced-motion:reduce){
+  .wv-far,.wv-mid,.wv-board,.wv-bulb,.wv-stars .tw,.wv-wl,.wv-garland i{animation:none!important}
+  .wv-train{animation:none!important;transform:translateX(38%)!important}
+}
+@media (max-width:1100px){.wv-sign{left:auto;right:14px;transform:scale(.82);transform-origin:top right}.wv-scrim{background:linear-gradient(90deg,rgba(5,9,28,.85),rgba(5,9,28,.35))}}
+@media (max-width:900px){html#tots[data-winter="on"] #home .or-hero{padding-bottom:130px!important;min-height:520px!important}.wv-sign{display:none}.wv-garland{display:none}}
+
+/* fix: pro.css gives .or-hero-search flex:1 1 320px, which in this column hero made it 320px TALL */
+html#tots[data-winter="on"] #home .or-hero .or-hero-search{flex:0 0 56px!important;order:0!important;height:56px!important;min-height:0!important;max-height:56px!important;width:min(480px,100%)!important;align-self:flex-start!important;justify-content:flex-start!important;padding:0 22px!important}
+html#tots[data-winter="on"] #home .or-hero .wv-pills{flex:0 0 auto}
+/* left third blurred + dimmed, village sharpens toward the right (the train and text sit above this layer) */
+html#tots[data-winter="on"] .wv-scrim{
+  background:linear-gradient(90deg,rgba(5,9,28,.72) 0,rgba(5,9,28,.45) 30%,rgba(5,9,28,.12) 46%,transparent 56%);
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 22%,rgba(0,0,0,.55) 34%,transparent 46%);mask-image:linear-gradient(90deg,#000 0,#000 22%,rgba(0,0,0,.55) 34%,transparent 46%)}
+/* no blur on slow devices / reduced motion: plain gradient only */
+html.tt-lite[data-winter="on"] .wv-scrim{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;
+  background:linear-gradient(90deg,rgba(5,9,28,.82) 0,rgba(5,9,28,.5) 34%,transparent 62%)!important}
+@media (prefers-reduced-motion:reduce){
+  html#tots[data-winter="on"] .wv-scrim{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;
+    background:linear-gradient(90deg,rgba(5,9,28,.82) 0,rgba(5,9,28,.5) 34%,transparent 62%)!important}
+}
+/* v2: the houses sit at ~30-50% width, so the blur must stay strong to ~42% and only fade out before the tree (~58%) */
+html#tots[data-winter="on"] .wv-scrim{
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 42%,rgba(0,0,0,.5) 50%,transparent 57%);mask-image:linear-gradient(90deg,#000 0,#000 42%,rgba(0,0,0,.5) 50%,transparent 57%);
+  background:linear-gradient(90deg,rgba(5,9,28,.72) 0,rgba(5,9,28,.5) 36%,rgba(5,9,28,.18) 52%,transparent 60%)}
+html.tt-lite[data-winter="on"] .wv-scrim{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;background:linear-gradient(90deg,rgba(5,9,28,.82) 0,rgba(5,9,28,.5) 34%,transparent 62%)!important}
+@media (prefers-reduced-motion:reduce){html#tots[data-winter="on"] .wv-scrim{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;background:linear-gradient(90deg,rgba(5,9,28,.82) 0,rgba(5,9,28,.5) 34%,transparent 62%)!important}}
+
+/* v3 (PM: blur the village itself): crisp copy fades in toward the right, blurred copies fade out. Strongest 0-20%, ~3px around 25%. */
+html#tots[data-winter="on"] .wv-scrim{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;
+  background:linear-gradient(90deg,rgba(5,9,28,.7) 0,rgba(5,9,28,.42) 30%,rgba(5,9,28,.1) 48%,transparent 58%)!important}
+html#tots[data-winter="on"] .wv-svg.wv-crisp{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 16%,#000 42%);mask-image:linear-gradient(90deg,transparent 0,transparent 16%,#000 42%)}
+html#tots[data-winter="on"] .wv-svg.wv-b3{filter:blur(3px);-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 26%,#000 30%,transparent 46%);mask-image:linear-gradient(90deg,transparent 8%,#000 26%,#000 30%,transparent 46%)}
+html#tots[data-winter="on"] .wv-svg.wv-b6{filter:blur(6px);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 14%,transparent 32%);mask-image:linear-gradient(90deg,#000 0,#000 14%,transparent 32%)}
+.wv-svg.wv-b3,.wv-svg.wv-b6{display:none}
+html#tots[data-winter="on"] .wv-svg.wv-b3,html#tots[data-winter="on"] .wv-svg.wv-b6{display:block}
+
+/* ===== image-art slots (files in winter/, see winterhome.js). Nothing here shows unless a file actually loaded. ===== */
+.wv-svg g[data-art]>:not(image){display:none}
+.wv-sky[data-art]{background-size:cover;background-position:right bottom;background-repeat:no-repeat}
+.wv-stage{position:absolute;right:0;bottom:0;pointer-events:none}
+.wv-sp{position:absolute;height:auto;display:block;transform-origin:50% 100%;will-change:transform,opacity;-webkit-user-drag:none;user-select:none}
+.wv-sp.flip{--fx:-1}
+.wv-sp.top{transform-origin:50% 0}
+.wv-sp.bob{animation:wvBob 3.2s ease-in-out infinite}
+.wv-sp.sway{animation:wvSway 4.4s ease-in-out infinite}
+.wv-sp.twinkle{animation:wvSpark 2.6s ease-in-out infinite}
+.wv-sp.fall{animation:wvFall 14s linear infinite;opacity:.9}
+@keyframes wvBob{0%,100%{transform:scaleX(var(--fx,1)) translateY(0)}50%{transform:scaleX(var(--fx,1)) translateY(-5px)}}
+@keyframes wvSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes wvSpark{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(25deg)}}
+@keyframes wvFall{0%{transform:translate3d(0,-6%,0);opacity:0}10%{opacity:.9}100%{transform:translate3d(-40px,70vh,0) rotate(180deg);opacity:0}}
+.has-wagon .wv-bed,.has-wagon .wv-w{display:none}
+.has-wagon .wv-car::after{content:"";position:absolute;left:0;bottom:0;width:104px;height:40px;background:var(--wv-wagon) center/100% 100% no-repeat}
+.wv-locoart{flex:0 0 auto;width:170px;height:104px;margin-bottom:-2px;background:center/100% 100% no-repeat}
+.has-loco .wv-loco{display:none}
+.wv-hat{position:absolute;right:-6%;top:-26%;width:30%;height:auto;transform:rotate(14deg);pointer-events:none}
+html.tt-lite .wv-sp.fall,html.tt-lite .wv-sp.twinkle{display:none}
+html.tt-lite .wv-sp{animation:none!important}
+@media (prefers-reduced-motion:reduce){.wv-sp{animation:none!important}.wv-sp.fall{display:none}}
+@media (max-width:900px){.wv-sp.fall{display:none}}
+
+/* ===== one-picture mode (winter/scene.webp): the painted scene replaces the drawn village ===== */
+html#tots[data-winter="on"] .wv-scene.has-scene .wv-svg{display:none!important}
+.wv-scene.has-scene .wv-sky{background-size:cover;background-position:right center;background-repeat:no-repeat;filter:blur(2.5px) saturate(.92);transform:scale(1.02)}
+.wv-sceneblur{display:none;position:absolute;inset:0;background-size:cover;background-position:right center;background-repeat:no-repeat;filter:blur(9px);transform:scale(1.05);
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 50%);mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 50%)}
+.wv-scene.has-scene .wv-sceneblur{display:block}
+html.tt-lite .wv-sceneblur{display:none!important}
+.wv-scene.has-scene .wv-sign{left:auto;right:24px}
+html#tots[data-winter="on"] .wv-scene.has-scene .wv-scrim{background:linear-gradient(90deg,rgba(5,9,28,.62) 0,rgba(5,9,28,.34) 30%,rgba(5,9,28,.06) 46%,transparent 56%)!important}
+
+/* ===== phone layout for one-picture mode: text sits on a dark top band, the painting shows below, train rides at the bottom ===== */
+@media (max-width:900px){
+  html#tots[data-winter="on"] #home .or-hero{min-height:680px!important;padding:34px 20px 210px!important;gap:12px!important}
+  .wv-scene.has-scene .wv-sky{background-position:52% bottom;background-size:auto 70%;background-color:#07102e}
+  .wv-scene.has-scene .wv-sceneblur{display:none!important}
+  html#tots[data-winter="on"] .wv-scene.has-scene .wv-scrim{background:linear-gradient(180deg,rgba(5,9,28,.9) 0,rgba(5,9,28,.78) 38%,rgba(5,9,28,.2) 62%,transparent 80%)!important}
+  html#tots[data-winter="on"] .wv-wordwrap .or-word{font-size:clamp(56px,17vw,84px)!important}
+  .wv-tag{font-size:15px;max-width:none}
+  .wv-pills{flex-wrap:nowrap;gap:8px;width:100%}
+  .wv-pill{flex:1 1 0;min-width:0;height:44px;padding:0 8px!important;font-size:13px!important;justify-content:center;gap:4px;white-space:nowrap}
+  .wv-pill span{display:none}
+  .wv-train{bottom:22px;transform-origin:left bottom}
+  .wv-car{transform:scale(.78);transform-origin:left bottom;margin-right:-16px}
+}
+
+.wv-trainfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* owner: no tile train in front of the painting (Dec 29 2026) */
+.wv-scene.has-scene .wv-train{display:none!important}
+@media (max-width:900px){html#tots[data-winter="on"] #home .or-hero{min-height:620px!important;padding-bottom:160px!important}}
+
+.wv-train3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Dec 29 2026: real glowing bulbs on a sagging cable above the wordmark */
+html#tots .wv-wl{height:30px!important;top:-6%!important;background-size:72px 30px!important;background-repeat:repeat-x!important;background-position:0 0!important}
+html#tots .wv-wl.a{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2272%22%20height%3D%2230%22%20viewBox%3D%220%200%2072%2030%22%3E%3Cpath%20d%3D%22M0%204%20Q36%2012%2072%204%22%20fill%3D%22none%22%20stroke%3D%22%2310331f%22%20stroke-width%3D%222.4%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2215%22%20r%3D%229%22%20fill%3D%22%23ff4d5a%22%20opacity%3D%22.22%22/%3E%3Crect%20x%3D%2210%22%20y%3D%226%22%20width%3D%224%22%20height%3D%224%22%20rx%3D%221%22%20fill%3D%22%230b2517%22/%3E%3Cpath%20d%3D%22M12%2010%20C6%2014%208%2021%2012%2021%20C16%2021%2018%2014%2012%2010Z%22%20fill%3D%22%23ff4d5a%22/%3E%3Cellipse%20cx%3D%2210.4%22%20cy%3D%2215%22%20rx%3D%221.1%22%20ry%3D%222.2%22%20fill%3D%22%23fff%22%20opacity%3D%22.65%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2217%22%20r%3D%229%22%20fill%3D%22%234dd6ff%22%20opacity%3D%22.22%22/%3E%3Crect%20x%3D%2234%22%20y%3D%228%22%20width%3D%224%22%20height%3D%224%22%20rx%3D%221%22%20fill%3D%22%230b2517%22/%3E%3Cpath%20d%3D%22M36%2012%20C30%2016%2032%2023%2036%2023%20C40%2023%2042%2016%2036%2012Z%22%20fill%3D%22%234dd6ff%22/%3E%3Cellipse%20cx%3D%2234.4%22%20cy%3D%2217%22%20rx%3D%221.1%22%20ry%3D%222.2%22%20fill%3D%22%23fff%22%20opacity%3D%22.65%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2215%22%20r%3D%229%22%20fill%3D%22%23ffd34d%22%20opacity%3D%22.22%22/%3E%3Crect%20x%3D%2258%22%20y%3D%226%22%20width%3D%224%22%20height%3D%224%22%20rx%3D%221%22%20fill%3D%22%230b2517%22/%3E%3Cpath%20d%3D%22M60%2010%20C54%2014%2056%2021%2060%2021%20C64%2021%2066%2014%2060%2010Z%22%20fill%3D%22%23ffd34d%22/%3E%3Cellipse%20cx%3D%2258.4%22%20cy%3D%2215%22%20rx%3D%221.1%22%20ry%3D%222.2%22%20fill%3D%22%23fff%22%20opacity%3D%22.65%22/%3E%3C/svg%3E")!important}
+html#tots .wv-wl.b{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2272%22%20height%3D%2230%22%20viewBox%3D%220%200%2072%2030%22%3E%3Cpath%20d%3D%22M0%204%20Q36%2012%2072%204%22%20fill%3D%22none%22%20stroke%3D%22%2310331f%22%20stroke-width%3D%222.4%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2216%22%20r%3D%229%22%20fill%3D%22%237dff8a%22%20opacity%3D%22.22%22/%3E%3Crect%20x%3D%2222%22%20y%3D%227%22%20width%3D%224%22%20height%3D%224%22%20rx%3D%221%22%20fill%3D%22%230b2517%22/%3E%3Cpath%20d%3D%22M24%2011%20C18%2015%2020%2022%2024%2022%20C28%2022%2030%2015%2024%2011Z%22%20fill%3D%22%237dff8a%22/%3E%3Cellipse%20cx%3D%2222.4%22%20cy%3D%2216%22%20rx%3D%221.1%22%20ry%3D%222.2%22%20fill%3D%22%23fff%22%20opacity%3D%22.65%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2216%22%20r%3D%229%22%20fill%3D%22%23ff8bd8%22%20opacity%3D%22.22%22/%3E%3Crect%20x%3D%2246%22%20y%3D%227%22%20width%3D%224%22%20height%3D%224%22%20rx%3D%221%22%20fill%3D%22%230b2517%22/%3E%3Cpath%20d%3D%22M48%2011%20C42%2015%2044%2022%2048%2022%20C52%2022%2054%2015%2048%2011Z%22%20fill%3D%22%23ff8bd8%22/%3E%3Cellipse%20cx%3D%2246.4%22%20cy%3D%2216%22%20rx%3D%221.1%22%20ry%3D%222.2%22%20fill%3D%22%23fff%22%20opacity%3D%22.65%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2213%22%20r%3D%229%22%20fill%3D%22%23ffb347%22%20opacity%3D%22.22%22/%3E%3Crect%20x%3D%2270%22%20y%3D%224%22%20width%3D%224%22%20height%3D%224%22%20rx%3D%221%22%20fill%3D%22%230b2517%22/%3E%3Cpath%20d%3D%22M72%208%20C66%2012%2068%2019%2072%2019%20C76%2019%2078%2012%2072%208Z%22%20fill%3D%22%23ffb347%22/%3E%3Cellipse%20cx%3D%2270.4%22%20cy%3D%2213%22%20rx%3D%221.1%22%20ry%3D%222.2%22%20fill%3D%22%23fff%22%20opacity%3D%22.65%22/%3E%3C/svg%3E")!important;background-color:transparent!important}
+
+/* Dec 30 2026: wordmark lights = a dark wire with hanging glossy bulbs (matches the reference picture) */
+html#tots .wv-wl{height:34px!important;top:-9%!important;transform:none!important;background-size:64px 34px!important;background-repeat:repeat-x!important;background-color:transparent!important}
+html#tots .wv-wl.a{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2234%22%20viewBox%3D%220%200%2064%2034%22%3E%3Cpath%20d%3D%22M0%203%20Q16%2013%2032%203%20T64%203%22%20fill%3D%22none%22%20stroke%3D%22%230a0c12%22%20stroke-width%3D%222%22/%3E%3Cg%20transform%3D%22translate%2816%208%29%20rotate%286%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%229%22%20r%3D%229%22%20fill%3D%22%23ff3b3b%22%20opacity%3D%22.28%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%220%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221.2%22%20fill%3D%22%233a3f4d%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%221.6%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%231a1d26%22/%3E%3Cpath%20d%3D%22M-4.4%205%20C-8%2010%20-5.5%2017%200%2017%20C5.5%2017%208%2010%204.4%205Z%22%20fill%3D%22%23ff3b3b%22/%3E%3Cpath%20d%3D%22M-3%207%20C-4.8%2010.5%20-3.8%2014%20-1.8%2015%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.75%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%208%29%20rotate%28-6%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%229%22%20r%3D%229%22%20fill%3D%22%23ffd23a%22%20opacity%3D%22.28%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%220%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221.2%22%20fill%3D%22%233a3f4d%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%221.6%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%231a1d26%22/%3E%3Cpath%20d%3D%22M-4.4%205%20C-8%2010%20-5.5%2017%200%2017%20C5.5%2017%208%2010%204.4%205Z%22%20fill%3D%22%23ffd23a%22/%3E%3Cpath%20d%3D%22M-3%207%20C-4.8%2010.5%20-3.8%2014%20-1.8%2015%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.75%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E")!important}
+html#tots .wv-wl.b{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2234%22%20viewBox%3D%220%200%2064%2034%22%3E%3Cg%20transform%3D%22translate%280%203%29%20rotate%280%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%229%22%20r%3D%229%22%20fill%3D%22%2335c8ff%22%20opacity%3D%22.28%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%220%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221.2%22%20fill%3D%22%233a3f4d%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%221.6%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%231a1d26%22/%3E%3Cpath%20d%3D%22M-4.4%205%20C-8%2010%20-5.5%2017%200%2017%20C5.5%2017%208%2010%204.4%205Z%22%20fill%3D%22%2335c8ff%22/%3E%3Cpath%20d%3D%22M-3%207%20C-4.8%2010.5%20-3.8%2014%20-1.8%2015%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.75%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2832%203%29%20rotate%280%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%229%22%20r%3D%229%22%20fill%3D%22%235cff6a%22%20opacity%3D%22.28%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%220%22%20width%3D%226%22%20height%3D%225%22%20rx%3D%221.2%22%20fill%3D%22%233a3f4d%22/%3E%3Crect%20x%3D%22-3%22%20y%3D%221.6%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%231a1d26%22/%3E%3Cpath%20d%3D%22M-4.4%205%20C-8%2010%20-5.5%2017%200%2017%20C5.5%2017%208%2010%204.4%205Z%22%20fill%3D%22%235cff6a%22/%3E%3Cpath%20d%3D%22M-3%207%20C-4.8%2010.5%20-3.8%2014%20-1.8%2015%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.75%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E")!important}
+/* garland + lights must sit UNDER dropdown menus and pop-ups */
+.wv-garland{z-index:5!important}
+/* search button in the top bar is gone (Ctrl/Cmd+K still works) */
+html#tots .cmd-trigger{display:none!important}
+
+html#tots:has(.vt-dd.open) .wv-garland,html#tots:has(#notifPanel:not(.hidden)) .wv-garland{opacity:0;transition:opacity .12s}
+
+/* Dec 30 2026: new wordmark lights (SVG sized to the word) replace the tiled ones */
+html#tots .wv-wl{display:none!important}
+.wv-lights{position:absolute;left:0;top:-20px;filter:saturate(1.25) drop-shadow(0 0 4px rgba(255,255,255,.18));pointer-events:none;overflow:visible;z-index:2}
+.wv-lights .la{animation:wvLt 1.8s ease-in-out infinite}.wv-lights .lb{animation:wvLt 1.8s ease-in-out infinite .9s}@keyframes wvLt{0%,100%{opacity:1}50%{opacity:.62}}
+html.tt-lite .wv-lights .la,html.tt-lite .wv-lights .lb{animation:none}
+
+/* hero card: script-font clock/greeting/date; old greeting card + weather + General Chat buttons gone (owner, Dec 29) */
+html#tots .neo-hero{display:none!important}
+html#tots .wv-wx,html#tots #neoWeather{display:none!important}
+.wv-me{margin-top:26px;color:#fff;font-family:'Snell Roundhand','Segoe Script','Brush Script MT','Lucida Handwriting',cursive;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.wv-me-time{font-size:54px;line-height:1;font-weight:700;letter-spacing:.02em}
+.wv-me-greet{font-size:30px;margin-top:6px}
+.wv-me-greet #neoName{color:#8ec5ff;margin-left:.3em}
+.wv-me-date{font-size:20px;opacity:.85;margin-top:4px}
+@media (max-width:900px){.wv-me-time{font-size:40px}.wv-me-greet{font-size:24px}}

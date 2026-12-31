@@ -1,0 +1,68 @@
+/* polish2.css — UI polish pass (Dec 31 2026): focus rings, scrollbars, skeletons, empty states, notification panel, settings cards,
+   dark/light consistency, press feedback, back-to-top, offline pill. No blur/backdrop-filter; transforms + opacity only. Link after cursorfx.css. */
+
+/* 1. keyboard focus rings — one consistent look, only for keyboard users */
+html#tots :is(a, button, input, select, textarea, summary, [tabindex]):focus { outline: none; }
+html#tots :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--neo-accent, #8ab4ff) !important; outline-offset: 2px !important; box-shadow: 0 0 0 5px color-mix(in srgb, var(--neo-accent, #8ab4ff) 25%, transparent); }
+
+/* 2. dark/light consistency */
+html#tots { color-scheme: dark; }
+html#tots[data-tt-theme="light"] { color-scheme: light; }
+@media (prefers-color-scheme: light) { html#tots:not([data-tt-theme]) { color-scheme: light; } }
+html#tots ::placeholder { color: var(--tt-faint, #7d8596); opacity: 1; }
+html#tots ::selection { background: color-mix(in srgb, var(--neo-accent, #8ab4ff) 40%, transparent); color: inherit; }
+html#tots { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--tt-text, #fff) 24%, transparent) transparent; }
+html#tots * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--tt-text, #fff) 22%, transparent) transparent; }
+
+/* 3. press feedback */
+html#tots :is(.nav-btn, .mu-btn, .mu-chip, .br-rb, .tt-hub, .settings-save-btn):active { transform: scale(.97); transition: transform .08s; }
+
+/* 4. loading skeletons: <div class="cb-sk" style="height:16px;width:60%"> or ChatBaseUI.skeleton(el, rows) */
+.cb-sk { position: relative; overflow: hidden; border-radius: 10px; background: rgba(127,127,127,.16); min-height: 14px; }
+.cb-sk::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.16) 50%, transparent 80%); transform: translateX(-100%); animation: cbSk 1.3s ease-in-out infinite; }
+@keyframes cbSk { to { transform: translateX(100%); } }
+.cb-sk-wrap { display: grid; gap: 10px; padding: 6px 2px; }
+.cb-sk-row { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; }
+.cb-sk-row .cb-sk:first-child { width: 44px; height: 44px; border-radius: 12px; }
+
+/* 5. empty states: <div class="cb-empty"> or ChatBaseUI.empty(el, '🔔', 'Title', 'sub') */
+.cb-empty { display: grid; justify-items: center; gap: 6px; padding: 34px 18px; text-align: center; color: var(--tt-dim, #9aa3b5); }
+.cb-empty-ic { font-size: 40px; line-height: 1; filter: grayscale(.2); animation: cbFloat 3.4s ease-in-out infinite; }
+.cb-empty b { color: var(--tt-text, inherit); font-size: 16px; }
+.cb-empty small { font-size: 13px; max-width: 280px; }
+@keyframes cbFloat { 50% { transform: translateY(-5px); } }
+#cbBellList:empty::before { content: "🔔"; display: block; text-align: center; font-size: 38px; padding-top: 26px; animation: cbFloat 3.4s ease-in-out infinite; }
+#cbBellList:empty::after { content: "You're all caught up ✨"; display: block; text-align: center; padding: 8px 12px 30px; color: var(--tt-dim, #9aa3b5); font-size: 14px; }
+
+/* 6. notification panel */
+html#tots .cb-bell-panel { border-radius: 22px; overflow: hidden; }
+html#tots .cb-bell-head { padding: 14px 16px; border-bottom: 1px solid var(--tt-line, rgba(255,255,255,.1)); }
+html#tots .cb-n { position: relative; border-radius: 14px; transition: background .15s, transform .2s cubic-bezier(.3,.7,.2,1); }
+html#tots .cb-n:hover { background: rgba(127,127,127,.14); transform: translateX(2px); }
+html#tots .cb-n.unread { background: color-mix(in srgb, var(--neo-accent, #8ab4ff) 12%, transparent); }
+html#tots .cb-n.unread::before { content: ""; position: absolute; left: 5px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--neo-accent, #8ab4ff); }
+html#tots .cb-bell-count { animation: cbPop .35s cubic-bezier(.3,.7,.2,1); }
+@keyframes cbPop { from { transform: scale(.4); } }
+
+/* 7. settings cards */
+html#tots .settings-card { border-radius: 22px; transition: border-color .2s, box-shadow .25s; }
+html#tots .settings-card:hover { border-color: color-mix(in srgb, var(--neo-accent, #8ab4ff) 40%, var(--tt-line, rgba(255,255,255,.1))); box-shadow: 0 14px 34px -20px var(--neo-accent, #8ab4ff); }
+html#tots .settings-card-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--neo-accent, #8ab4ff) 18%, transparent); }
+html#tots .settings-row { padding: 14px 4px; border-radius: 12px; transition: background .15s; }
+html#tots .settings-row:hover { background: rgba(127,127,127,.08); }
+html#tots .settings-row + .settings-row { border-top: 1px solid color-mix(in srgb, var(--tt-line, #fff) 60%, transparent); }
+html#tots .settings-row-desc { line-height: 1.45; }
+
+/* 8. back-to-top + offline pill (built by polish2.js) */
+#p2Top { position: fixed; right: 22px; bottom: 26px; z-index: 900; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--tt-line, rgba(255,255,255,.14));
+  background: var(--tt-raised, #1c2230); color: var(--tt-text, #fff); font-size: 20px; cursor: pointer; opacity: 0; transform: translateY(14px) scale(.85); pointer-events: none;
+  transition: opacity .25s, transform .3s cubic-bezier(.3,.7,.2,1); box-shadow: 0 10px 26px rgba(0,0,0,.3); }
+#p2Top.on { opacity: 1; transform: none; pointer-events: auto; }
+#p2Top:hover { transform: translateY(-3px); }
+#p2Off { position: fixed; left: 50%; top: 14px; z-index: 99990; padding: 9px 18px; border-radius: 999px; background: #3b2a12; color: #ffd48a; border: 1px solid #7a5a22;
+  font: 600 13px var(--tt-font, system-ui); transform: translate(-50%, -80px); transition: transform .35s cubic-bezier(.3,.7,.2,1); pointer-events: none; }
+#p2Off.on { transform: translate(-50%, 0); }
+@media (max-width: 900px) { #p2Top { bottom: calc(96px + env(safe-area-inset-bottom)); right: 14px; width: 42px; height: 42px; } .cb-sk::after, .cb-empty-ic, #cbBellList:empty::before { animation: none; } }
+html.tt-lite .cb-sk::after, html.tt-lite .cb-empty-ic { animation: none; }
+@media (prefers-reduced-motion: reduce) { .cb-sk::after, .cb-empty-ic, #cbBellList:empty::before, html#tots .cb-bell-count { animation: none !important; } #p2Top, #p2Off { transition: none; } }
