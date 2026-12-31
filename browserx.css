@@ -1,0 +1,16 @@
+/* browserx.css — pinned tabs, tab search, tab context menu. Transforms/opacity only. */
+#browser .br-tab.bx-pin { order: -1; flex: 0 0 52px !important; min-width: 52px; max-width: 52px; padding: 0 10px !important; justify-content: center; }
+#browser .br-tab.bx-pin .br-tname, #browser .br-tab.bx-pin .br-tx { display: none !important; }
+#browser .br-tab.bx-pin::after { content: "📌"; position: absolute; top: -2px; right: 2px; font-size: 9px; }
+.bx-menu { position: fixed; z-index: 99985; min-width: 180px; padding: 6px; border-radius: 14px; background: var(--tt-raised, #1c2230); border: 1px solid var(--tt-line, rgba(255,255,255,.14)); box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+.bx-menu button { display: block; width: 100%; text-align: left; padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--tt-text, #fff); font: 500 14px inherit; cursor: pointer; }
+.bx-menu button:hover { background: rgba(127,127,127,.2); }
+.bx-modal { position: fixed; inset: 0; z-index: 99975; display: grid; align-items: start; justify-items: center; padding-top: 14vh; background: rgba(0,0,0,.5); }
+.bx-box { width: min(560px, 92vw); padding: 14px; border-radius: 20px; background: var(--tt-raised, #1c2230); border: 1px solid var(--tt-line, rgba(255,255,255,.14)); color: var(--tt-text, #fff); box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+.bx-box input { width: 100%; box-sizing: border-box; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--tt-line, rgba(255,255,255,.16)); background: rgba(127,127,127,.12); color: inherit; font: 500 16px inherit; }
+.bx-list { margin: 10px 0 6px; max-height: 46vh; overflow-y: auto; display: grid; gap: 3px; }
+.bx-row { display: grid; grid-template-columns: 24px minmax(0,1fr) auto; gap: 4px 10px; align-items: center; text-align: left; padding: 10px 12px; border: 0; border-radius: 12px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.bx-row b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .bx-row em { grid-column: 2; font-style: normal; font-size: 12px; color: var(--tt-dim, #9aa3b5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bx-row i { grid-column: 3; grid-row: 1; font-style: normal; font-size: 11px; padding: 2px 8px; border-radius: 99px; background: color-mix(in srgb, var(--neo-accent, #8ab4ff) 25%, transparent); }
+.bx-row:hover, .bx-row.on { background: color-mix(in srgb, var(--neo-accent, #8ab4ff) 18%, transparent); }
+.bx-box small, .bx-box p { color: var(--tt-dim, #9aa3b5); font-size: 12px; margin: 4px 4px 0; }

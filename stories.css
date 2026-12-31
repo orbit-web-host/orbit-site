@@ -1,0 +1,58 @@
+/* Orbit — 📸 Stories v2 (stories.js). TikTok/Instagram-style. No backdrop-filter (phones). */
+.st-rings, .st-strip { display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.st-rings::-webkit-scrollbar, .st-strip::-webkit-scrollbar { display: none; }
+.st-ring { background: none; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; color: inherit; width: 68px; flex: 0 0 68px; padding: 0; font: inherit; }
+.st-ring-av { position: relative; width: 62px; height: 62px; border-radius: 50%; padding: 3px; box-sizing: border-box; background: conic-gradient(from 210deg, #ff3d77, #ffb347, #34e8b0, #5b8cff, #c86dd7, #ff3d77); display: block; transition: transform .25s cubic-bezier(.3,.7,.2,1); }
+.st-ring:hover .st-ring-av { transform: scale(1.06); }
+.st-ring.seen .st-ring-av { background: rgba(255,255,255,.22); }
+.st-ring-av img, .st-ring-av b { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; color: #fff; border: 3px solid var(--tt-bg, #12131c); box-sizing: border-box; }
+.st-ring-av img { display: block; }
+.st-add .st-ring-av { background: none; padding: 0; }
+.st-add .st-ring-av b { background: linear-gradient(135deg, #5b8cff, #c86dd7); border: 0; font-size: 28px; font-weight: 400; }
+.st-ring small { font-size: 11px; opacity: .85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 66px; }
+
+/* composer (full screen, like a phone camera editor) */
+.st-comp { position: fixed; inset: 0; z-index: 100000; background: #0b0c12; color: #fff; display: flex; flex-direction: column; max-width: 560px; margin: 0 auto; }
+.st-comp-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
+.st-comp-top b { flex: 1; text-align: center; }
+.st-ic { background: rgba(255,255,255,.12); border: 0; color: #fff; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 16px; }
+.st-post { background: linear-gradient(135deg, #ff3d77, #ff7a45); border: 0; color: #fff; font-weight: 800; padding: 9px 18px; border-radius: 999px; cursor: pointer; font-size: 14px; }
+.st-post:disabled { opacity: .5; }
+.st-stage { position: relative; flex: 1 1 auto; min-height: 220px; margin: 0 12px; border-radius: 22px; overflow: hidden; background: #1b1d29; touch-action: none; }
+.st-stage-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.st-pick { background: rgba(255,255,255,.1); border: 2px dashed rgba(255,255,255,.35); color: #fff; padding: 22px 26px; border-radius: 20px; cursor: pointer; font: inherit; font-size: 15px; font-weight: 700; line-height: 1.8; }
+.st-stage-text { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-size: 28px; font-weight: 800; padding: 6px 18px; word-break: break-word; text-shadow: 0 2px 10px rgba(0,0,0,.6); cursor: grab; touch-action: none; user-select: none; z-index: 2; }
+.st-stage-stk { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.st-s { position: absolute; transform: translate(-50%, -50%); font-size: 46px; line-height: 1; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; filter: drop-shadow(0 2px 5px rgba(0,0,0,.45)); }
+.st-v-stk .st-s { pointer-events: none; }
+.st-comp-tools { padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 9px; max-height: 38vh; overflow-y: auto; }
+.st-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.st-row[hidden], .st-opt[hidden] { display: none; }
+.st-tool { background: rgba(255,255,255,.1); border: 0; color: #fff; padding: 8px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 700; font-size: 13px; }
+.st-tool.on { background: #fff; color: #111; }
+.st-color, .st-tcolor { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); cursor: pointer; padding: 0; }
+.st-color.on, .st-tcolor.on { border-color: #fff; transform: scale(1.18); }
+.st-stkrow { gap: 4px; }
+.st-stk-b { background: none; border: 0; font-size: 26px; cursor: pointer; padding: 2px 4px; transition: transform .2s cubic-bezier(.3,.7,.2,1); }
+.st-stk-b:hover { transform: scale(1.25); }
+#stText, #stGif { flex: 1; width: 100%; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #fff; font: inherit; box-sizing: border-box; }
+.st-hint { opacity: .55; font-size: 11px; }
+#stGifPicks { max-height: 90px; overflow-y: auto; }
+
+/* viewer */
+#stViewer { position: fixed; inset: 0; z-index: 100000; background: #000; display: flex; flex-direction: column; max-width: 560px; margin: 0 auto; }
+.st-v-bars { display: flex; gap: 4px; padding: 12px 12px 4px; }
+.st-v-bar { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.3); overflow: hidden; }
+.st-v-bar i { display: block; height: 100%; width: 0; background: #fff; }
+.st-v-bar.done i { width: 100%; }
+.st-v-head { display: flex; align-items: center; gap: 10px; padding: 6px 14px; color: #fff; }
+.st-v-head b { flex: 0 1 auto; }
+.st-v-head small { flex: 1; opacity: .65; }
+.st-v-av { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; display: block; flex: 0 0 34px; }
+.st-v-av img, .st-v-av b { width: 100%; height: 100%; object-fit: cover; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; border-radius: 50%; }
+.st-v-del, .st-v-x { background: rgba(255,255,255,.16); border: none; color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 15px; }
+.st-v-content { position: relative; flex: 1; margin: 6px 8px; border-radius: 22px; overflow: hidden; }
+.st-v-text { position: absolute; left: 0; right: 0; transform: translateY(-50%); text-align: center; font-size: 28px; font-weight: 800; text-shadow: 0 2px 10px rgba(0,0,0,.65); padding: 6px 20px; word-break: break-word; }
+.st-v-stk { position: absolute; inset: 0; }
+.st-v-foot { padding: 6px 14px calc(14px + env(safe-area-inset-bottom)); text-align: center; color: rgba(255,255,255,.6); font-size: 12px; min-height: 40px; }
+.st-v-prof { background: rgba(255,255,255,.16); border: 0; color: #fff; padding: 9px 20px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 700; }
