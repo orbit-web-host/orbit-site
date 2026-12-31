@@ -1,0 +1,43 @@
+/* Orbit — 🪪 Profile plus (profileplus.js) */
+.rw-prof-banner.pp-has-banner { background-size: cover !important; background-position: center !important; }
+.pp-box { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+.pp-show { display: flex; gap: 8px; justify-content: center; }
+.pp-sbadge { display: flex; flex-direction: column; align-items: center; min-width: 78px; padding: 8px 6px; border-radius: 12px; background: var(--tt-raised, #2b2d31); border: 1px solid var(--tt-line, #333); }
+.pp-sbadge span { font-size: 26px; line-height: 1.1; }
+.pp-sbadge small { font-size: 11px; font-weight: 700; text-align: center; }
+.pp-song { display: flex; align-items: center; gap: 6px; width: 100%; text-align: left; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--tt-line, #333); background: var(--tt-raised, #2b2d31); color: var(--tt-text, #eee); cursor: pointer; font-size: 13px; }
+.pp-song b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+.pp-song span { margin-left: auto; color: var(--tt-accent, #5865f2); font-weight: 700; }
+.pp-about { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pp-about div { padding: 6px 10px; border-radius: 8px; background: var(--tt-raised, #2b2d31); font-size: 13px; }
+.pp-about small { display: block; color: var(--tt-dim, #999); font-size: 11px; }
+.pp-best small { color: var(--tt-dim, #999); font-size: 12px; }
+.pp-bestlist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.pp-chip { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--tt-line, #333); background: none; color: var(--tt-text, #eee); cursor: pointer; font-size: 12px; }
+.pp-views { font-size: 12px; color: var(--tt-dim, #999); }
+.pp-link { background: none; border: 0; padding: 0; color: var(--tt-accent, #5865f2); cursor: pointer; font: inherit; text-decoration: underline; }
+.pp-visitors { font-size: 13px; display: flex; flex-direction: column; gap: 3px; }
+.pp-visitors small { color: var(--tt-dim, #999); }
+
+.pp-modal { position: fixed; inset: 0; z-index: 100001; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.pp-card { position: relative; width: 100%; max-width: 480px; max-height: 85vh; overflow-y: auto; background: var(--tt-surface, #1e1f22); color: var(--tt-text, #eee); border-radius: 14px; padding: 18px; }
+.pp-card h3 { margin: 0 0 10px; }
+.pp-x { position: absolute; top: 10px; right: 12px; background: none; border: 0; color: inherit; font-size: 18px; cursor: pointer; }
+.pp-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+.pp-tabs button { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--tt-line, #333); background: none; color: var(--tt-text, #eee); cursor: pointer; font-size: 12px; font-weight: 600; }
+.pp-tabs button.on { background: var(--tt-accent, #5865f2); border-color: transparent; color: #fff; }
+.pp-card section { display: flex; flex-direction: column; gap: 8px; }
+.pp-card section[hidden] { display: none; }
+.pp-dim { color: var(--tt-dim, #999); font-size: 13px; margin: 0; }
+.pp-bprev { height: 110px; border-radius: 10px; background: var(--tt-raised, #2b2d31) center / cover no-repeat; }
+.pp-lab { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 600; }
+.pp-picks { display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow-y: auto; }
+.pp-pick { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.pp-songnow { font-size: 13px; }
+
+.pp-suggest { margin: 10px 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--tt-surface, #1e1f22); border: 1px solid var(--tt-line, #333); }
+.pp-suggest h3 { margin: 0 0 8px; font-size: 15px; }
+.pp-sglist { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.pp-sg { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 10px; background: var(--tt-raised, #2b2d31); }
+.pp-sg small { color: var(--tt-dim, #999); font-size: 11px; }
+@media (max-width: 500px) { .pp-about { grid-template-columns: 1fr; } .pp-show { flex-wrap: wrap; } }

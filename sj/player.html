@@ -1,0 +1,273 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tots player</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#cfd3ff;font:14px system-ui,sans-serif;overflow:hidden}
+#msg{position:fixed;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding:0 24px;background:#000}
+/* The frame starts invisible so YouTube's own page never shows: it's revealed only
+   once #movie_player is up and sized. opacity (not visibility/display) so the video
+   still loads and autoplays behind the loading screen. */
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;opacity:0;transition:opacity .18s ease}
+iframe.on{opacity:1}
+</style>
+<script src="scram/scramjet.all.js"></script>
+<script src="baremux/index.js"></script>
+</head>
+<body>
+<div id="msg">Loading video…</div>
+<script>
+// YouTube player for MyTube and Movies, through Scramjet + our Wisp relay, so the
+// browser never talks to youtube.com itself (the school filter blocks that).
+// ytproxy.js (on Tots) loads sj/player.html?v=<id>&start=<s>&loop=1 from the
+// bucket's own origin, same as the Browser tab's chatbase.html.
+// YouTube's /embed refuses to play when proxied (Error 153), so this opens the real
+// watch page and CSS-hides everything but #movie_player. The proxied page is the
+// same origin as this one, so we drive #movie_player's own API directly
+// (getCurrentTime, seekTo...).
+// Talks to Tots by postMessage: sends {cb:'yt', type:'ready'|'tick'|'error', t, d, s},
+// takes {cb:'yt', cmd:'play'|'pause'|'seek'|'load', t, v}. See CLAUDE.md → "YouTube through the relay".
+(async function () {
+    // HOME: the owner's Mac at home (homerelay/), reached through the Oracle VM.
+    // YouTube "Sign in to confirm you're not a bot"-blocks most videos coming from
+    // cloud servers, so a home connection is the one that really works; it's tried
+    // first. The rest are chatbase.html's relays (keep in sync) as a fallback when
+    // the Mac is off — only some videos play through those.
+    // Oct 16 2026: reached directly (router → Caddy on the Mac), the Oracle route is dead
+    var HOME = 'wss://tots-relay.croatianholidays.eu/home/';
+    var OWN = 'wss://150-136-178-82.sslip.io/wisp/';
+    var WISP = [HOME, OWN].concat([
+        'cirrusbk6l.planet35.com',
+        'driftgpxh.myswedenhost.xyz',
+        'flint7boq.irqsistemas.net',
+        'driftz9ip.abratec.com.br',
+        'onyxjbxy.sakidumarwana.com.np',
+        'ember3iwj.giseler.com.tr',
+        'pixelup83.khimbahadurpun.com.np',
+        'drifttt82.chickenkiller.com'
+    ].map(function (h) { return 'wss://' + h + '/w/'; }).concat([
+        'wss://wisp.mercurywork.shop/',
+        'wss://anura.pro/',
+        'wss://nebulaproxy.io/wisp/',
+        'wss://wisp.terbiumon.top/wisp/'
+    ]));
+    var LAST = 'chatbase_yt_wisp';
+    // Only the player shows: everything else is made invisible (invisible = can't be
+    // clicked either). Just raising the player's z-index isn't enough — in YouTube's
+    // wide layout the header, title and suggestions still draw on top of it. Also
+    // hides the in-player suggestion cards/end screens so nobody wanders off to
+    // another video.
+    var CSS = 'html,body{overflow:hidden!important;background:#000!important}' +
+        'body *:not(#movie_player, #movie_player *){visibility:hidden!important}' +
+        '#movie_player{visibility:visible!important;position:fixed!important;inset:0!important;width:100vw!important;' +
+        'height:100vh!important;z-index:2147483647!important;background:#000!important}' +
+        '#movie_player :is(.ytp-ce-element, .ytp-endscreen-content, .ytp-autonav-endscreen, .ytp-fullscreen-grid,' +
+        ' .ytp-pause-overlay, .ytp-suggested-action, .ytp-paid-content-overlay, .ytp-chrome-top){display:none!important}' +
+        // YouTube's player JS keeps writing inline pixel width/height/left/top on the
+        // video and its container, sized for its own page layout — that fought the
+        // 100vw/100vh above and made the video snap in and out a few times before
+        // settling. Pin both to fill and let object-fit letterbox it instead, so the
+        // size never depends on YouTube's maths (works for tall Shorts too).
+        '#movie_player .html5-video-container{position:absolute!important;inset:0!important;' +
+        'width:100%!important;height:100%!important;transform:none!important}' +
+        '#movie_player video{position:absolute!important;left:0!important;top:0!important;' +
+        'width:100%!important;height:100%!important;object-fit:contain!important;transform:none!important}';
+
+    var msg = document.getElementById('msg');
+    function tell(m) {
+        if (parent === window) return;
+        m.cb = 'yt';
+        try { parent.postMessage(m, '*'); } catch (e) {}
+    }
+    function fail(text, err) {
+        msg.textContent = text;
+        msg.style.display = 'grid'; // the frame may already be showing — put this back on top
+        if (frame && frame.frame) frame.frame.classList.remove('on');
+        tell({ type: 'error', msg: text });
+        if (err) console.error(err);
+    }
+    function here(p) { return new URL(p, location.href).pathname; }
+    function validId(v) { return /^[\w-]{11}$/.test(v || '') ? v : ''; }
+
+    // first relay to answer wins; home gets a head start, then the Oracle relay
+    function pickWisp() {
+        var last = null;
+        try { last = localStorage.getItem(LAST); } catch (e) {}
+        return new Promise(function (resolve) {
+            var left = WISP.length, done = false, sockets = [];
+            function finish(url) {
+                if (done) return;
+                done = true;
+                sockets.forEach(function (s) { try { s.close(); } catch (e) {} });
+                resolve(url);
+            }
+            WISP.forEach(function (url) {
+                setTimeout(function () {
+                    if (done) return;
+                    var ws;
+                    try { ws = new WebSocket(url); } catch (e) { if (--left === 0) finish(null); return; }
+                    sockets.push(ws);
+                    ws.onmessage = function () { finish(url); };
+                    ws.onerror = ws.onclose = function () { ws.onerror = ws.onclose = null; if (--left === 0) finish(null); };
+                }, url === HOME ? 0 : url === OWN ? 800 : url === last ? 1000 : 1500);
+            });
+            setTimeout(function () { finish(null); }, 8000);
+        });
+    }
+
+    var q = new URLSearchParams(location.search);
+    var vid = validId(q.get('v'));
+    var start = Math.max(0, parseInt(q.get('start'), 10) || 0);
+    var loop = !!q.get('loop');
+    if (!vid) return fail('No video picked.');
+    if (!('serviceWorker' in navigator)) return fail('This browser can\'t run the player here.');
+
+    var scramjet, frame;
+    try {
+        var wisp = pickWisp();
+        var ScramjetController = $scramjetLoadController().ScramjetController;
+        scramjet = new ScramjetController({
+            prefix: here('scramjet/'),
+            files: { wasm: here('scram/scramjet.wasm.wasm'), all: here('scram/scramjet.all.js'), sync: here('scram/scramjet.sync.js') }
+        });
+        await scramjet.init();
+        await navigator.serviceWorker.register('sw.js', { scope: './' });
+        await navigator.serviceWorker.ready;
+        wisp = await wisp;
+        if (!wisp) return fail('Can\'t reach the video servers right now.');
+        try { localStorage.setItem(LAST, wisp); } catch (e) {}
+        await new BareMux.BareMuxConnection(here('baremux/worker.js')).setTransport(here('libcurl/libcurl.js'), [{ websocket: wisp }]);
+    } catch (e) {
+        return fail('Couldn\'t start the player here.', e);
+    }
+
+    frame = scramjet.createFrame();
+    frame.frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+    frame.frame.allowFullscreen = true;
+    document.body.appendChild(frame.frame);
+
+    var mp = null, ready = false, shown = false, foundAt = 0, giveUp = null;
+    function doc() { try { return frame.frame.contentWindow.document; } catch (e) { return null; } }
+
+    // Put the hiding CSS in as early as there is a <head> to put it in — waiting for
+    // the frame's 'load' event was far too late: YouTube paints its whole watch page
+    // (header, title, suggestions) long before load fires, which is the flash of "the
+    // entire YouTube website" people saw. Runs on a fast timer because each frame.go
+    // makes a brand new document, and re-adds the tag if that document replaced it.
+    function styleInto() {
+        var d = doc();
+        if (!d || !d.head || d.getElementById('cb-hide')) return;
+        var s = d.createElement('style');
+        s.id = 'cb-hide';
+        s.textContent = CSS;
+        d.head.appendChild(s);
+    }
+    setInterval(styleInto, 40);
+    frame.frame.addEventListener('load', function () { mp = null; styleInto(); });
+
+    // Show the frame only once the player is really up, after one resize so it has
+    // settled at full size. Everything before that stays behind the loading screen.
+    function reveal() {
+        if (shown) return;
+        shown = true;
+        try { frame.frame.contentWindow.dispatchEvent(new frame.frame.contentWindow.Event('resize')); } catch (e) {}
+        setTimeout(function () {
+            frame.frame.classList.add('on');
+            msg.style.display = 'none';
+        }, 240);
+    }
+    // Back to the loading screen — used when switching video/short, so the next
+    // watch page doesn't flash through on the way in.
+    function hide() {
+        shown = false;
+        ready = false;
+        mp = null;
+        lastState = -2;
+        frame.frame.classList.remove('on');
+        msg.textContent = 'Loading video…';
+        msg.style.display = 'grid';
+        clearTimeout(giveUp);
+        giveUp = setTimeout(function () { if (!ready) fail('The video didn\'t load.'); }, 30000);
+    }
+    function findPlayer() {
+        var d = doc(), p = d && d.getElementById('movie_player');
+        if (!p || typeof p.getPlayerState !== 'function') return null;
+        if (p !== mp) {
+            mp = p;
+            try { frame.frame.contentWindow.dispatchEvent(new frame.frame.contentWindow.Event('resize')); } catch (e) {}
+            try { if (p.setAutonav) p.setAutonav(false); } catch (e) {} // don't jump to another video at the end
+        }
+        return p;
+    }
+
+    // YouTube's bot wall (cloud-server relay): say so instead of spinning forever
+    var wallChecked = 0;
+    function botWall() {
+        var now = Date.now();
+        if (now - wallChecked < 2000) return false;
+        wallChecked = now;
+        var d = doc(), boxes = d ? d.querySelectorAll('.ytp-error, yt-playability-error-supported-renderers, #error-screen') : [];
+        for (var i = 0; i < boxes.length; i++) if (/not a bot/i.test(boxes[i].textContent || '')) return true;
+        return false;
+    }
+
+    var lastState = -2, walled = false;
+    setInterval(function () {
+        if (!walled && botWall()) {
+            walled = true;
+            ready = true; // stop the give-up timer from firing a second error
+            clearTimeout(giveUp);
+            fail('YouTube is blocking this video right now (the home video server may be off). Try again later.');
+            return;
+        }
+        var p = findPlayer();
+        if (!p) return;
+        if (!ready) {
+            ready = true;
+            foundAt = Date.now();
+            clearTimeout(giveUp);
+            tell({ type: 'ready' });
+            try { p.playVideo(); } catch (e) {}
+        }
+        var s = p.getPlayerState();
+        // 1 = playing, 3 = buffering: the picture is live, so it's safe to show. The
+        // timeout is the safety net for when autoplay is refused and it sits unstarted.
+        if (!shown && (s === 1 || s === 3 || Date.now() - foundAt > 1800)) reveal();
+        if (s === 0 && lastState !== 0) {
+            if (loop) { p.seekTo(0, true); p.playVideo(); }
+            else p.pauseVideo();
+        }
+        lastState = s;
+        tell({ type: 'tick', t: p.getCurrentTime() || 0, d: p.getDuration() || 0, s: s });
+    }, 500);
+
+    window.addEventListener('message', function (e) {
+        if (e.source !== parent || !e.data || e.data.cb !== 'yt') return;
+        var c = e.data.cmd, p = findPlayer();
+        if (c === 'load') {
+            var v = validId(e.data.v);
+            if (!v) return;
+            vid = v;
+            loop = !!e.data.loop;
+            walled = false;
+            var t = Math.max(0, +e.data.t || 0);
+            // a fresh page load, not #movie_player.loadVideoById — that trips
+            // YouTube's "Sign in to confirm you're not a bot" check through the proxy
+            hide();
+            frame.go('https://www.youtube.com/watch?v=' + v + (t ? '&t=' + Math.floor(t) + 's' : ''));
+            return;
+        }
+        if (!p) return;
+        if (c === 'play') p.playVideo();
+        else if (c === 'pause') p.pauseVideo();
+        else if (c === 'seek') p.seekTo(Math.max(0, +e.data.t || 0), true);
+    });
+
+    giveUp = setTimeout(function () { if (!ready) fail('The video didn\'t load.'); }, 30000);
+    frame.go('https://www.youtube.com/watch?v=' + vid + (start ? '&t=' + start + 's' : ''));
+})();
+</script>
+</body>
+</html>

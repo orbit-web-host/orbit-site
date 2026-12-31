@@ -1,0 +1,205 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tots Browser</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0d17;color:#cfd3ff;font:15px system-ui,sans-serif;overflow:hidden}
+#msg{height:100%;display:grid;place-items:center;text-align:center;padding:0 24px}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+</style>
+<script src="scram/scramjet.all.js"></script>
+<script src="baremux/index.js"></script>
+</head>
+<body>
+<div id="msg">Loading…</div>
+<script>
+// Tots's Browser tab loads sj/helper.html?url=... in its iframe, from the
+// helper origin (https://paper.150-136-178-82.sslip.io, see hosting.js) — NOT Tots's
+// own origin, so proxied sites can never read Tots's sign-in.
+// It registers Scramjet's service worker, connects it to the first Wisp server
+// that answers, and opens the site in a Scramjet frame. It reports the real URL
+// to Tots and takes go/back/forward/reload commands from it. Opened on its
+// own (pop-out), it just fills the tab. See CLAUDE.md → "Browser tab".
+(async function () {
+    // Our own Wisp relay: since Oct 16 2026 the owner's Mac at home (homerelay/, home internet, only accepts Tots
+    // origins). The Oracle VM relay (sslip.io) is blocked at school and no longer accepts the new helper origin.
+    var OWN = 'wss://tots-relay.croatianholidays.eu/wisp/';
+    // Backup public relays. The first 8 are one SerumOS server under different
+    // domain names (if a school filter blocks one name, the next one still
+    // works); the rest are other providers.
+    var WISP = [OWN].concat([
+        'cirrusbk6l.planet35.com',
+        'driftgpxh.myswedenhost.xyz',
+        'flint7boq.irqsistemas.net',
+        'driftz9ip.abratec.com.br',
+        'onyxjbxy.sakidumarwana.com.np',
+        'ember3iwj.giseler.com.tr',
+        'pixelup83.khimbahadurpun.com.np',
+        'drifttt82.chickenkiller.com'
+    ].map(function (h) { return 'wss://' + h + '/w/'; }).concat([
+        'wss://wisp.mercurywork.shop/',     // MercuryWorkshop (Scramjet's makers)
+        'wss://anura.pro/',
+        'wss://nebulaproxy.io/wisp/',
+        'wss://wisp.terbiumon.top/wisp/'
+    ]));
+    var LAST = 'chatbase_sj_wisp';
+    // Admin "force a relay" (/config/forceRelay → browser.js adds &relay=…): only a relay already in this list is
+    // honoured (a crafted link can't send people's browsing through a stranger's server). It gets a 2.5s head start;
+    // the others still race after that, so a dead forced relay doesn't break the Browser.
+    var FORCED = new URLSearchParams(location.search).get('relay');
+    if (WISP.indexOf(FORCED) === -1) FORCED = null;
+
+    var embedded = parent !== window;
+    var msg = document.getElementById('msg');
+    function tell(m) {
+        if (!embedded) return;
+        m.cb = 'sj';
+        try { parent.postMessage(m, '*'); } catch (e) {}
+    }
+    function fail(text, err) {
+        msg.textContent = text;
+        tell({ type: 'error', msg: text });
+        if (err) console.error(err);
+    }
+    function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : 'https://www.google.com/'; }
+    function here(p) { return new URL(p, location.href).pathname; }
+
+    // Try every relay; the first to send Wisp's opening packet wins. Ours starts
+    // right away, the last backup that worked shortly after, the rest after 1.5s,
+    // so backups only win when ours is blocked or down.
+    function pickWisp() {
+        var last = null;
+        try { last = localStorage.getItem(LAST); } catch (e) {}
+        return new Promise(function (resolve) {
+            var left = WISP.length, done = false, sockets = [];
+            function finish(url) {
+                if (done) return;
+                done = true;
+                sockets.forEach(function (s) { try { s.close(); } catch (e) {} });
+                resolve(url);
+            }
+            WISP.forEach(function (url) {
+                setTimeout(function () {
+                    if (done) return;
+                    var ws;
+                    try { ws = new WebSocket(url); } catch (e) { if (--left === 0) finish(null); return; }
+                    sockets.push(ws);
+                    ws.onmessage = function () { finish(url); };
+                    ws.onerror = ws.onclose = function () { ws.onerror = ws.onclose = null; if (--left === 0) finish(null); };
+                }, FORCED ? (url === FORCED ? 0 : 2500) : url === OWN ? 0 : url === last ? 400 : 1500);
+            });
+            setTimeout(function () { finish(null); }, 8000);
+        });
+    }
+
+    tell({ type: 'start' });
+    var target = safeUrl(new URLSearchParams(location.search).get('url'));
+    if (!('serviceWorker' in navigator)) {
+        return fail('This browser blocks the tech the Tots Browser needs here. Try the pop-out button (↗) or a different browser.');
+    }
+
+    var scramjet, frame;
+    try {
+        var wisp = pickWisp();
+        var ScramjetController = $scramjetLoadController().ScramjetController;
+        scramjet = new ScramjetController({
+            prefix: here('scramjet/'),
+            files: { wasm: here('scram/scramjet.wasm.wasm'), all: here('scram/scramjet.all.js'), sync: here('scram/scramjet.sync.js') }
+        });
+        await scramjet.init();
+        await navigator.serviceWorker.register('sw.js', { scope: './' });
+        await navigator.serviceWorker.ready;
+        wisp = await wisp;
+        tell({ type: 'relay', url: wisp || '', forced: FORCED || '' });   // which relay won (counted for Admin → relay uptime)
+        if (!wisp) return fail('Can\'t reach any of the browser\'s servers right now (they might be down or blocked on this network). Try again in a bit.');
+        try { localStorage.setItem(LAST, wisp); } catch (e) {}
+        // Epoxy (rustls) instead of libcurl: libcurl's built-in certificate list rejected
+        // sites like narrow.one / play2048.co ("error code 60"); epoxy loads them fine.
+        await new BareMux.BareMuxConnection(here('baremux/worker.js')).setTransport(here('epoxy/index.js'), [{ wisp: wisp }]);
+    } catch (e) {
+        return fail('Couldn\'t start the browser here (your browser may block it inside Tots). Try the pop-out button (↗).', e);
+    }
+
+    frame = scramjet.createFrame();
+    frame.frame.allow = 'autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture; gamepad';
+    frame.frame.allowFullscreen = true;
+    msg.remove();
+    document.body.appendChild(frame.frame);
+
+    function currentUrl() { try { return frame.url.href; } catch (e) { return ''; } }
+    function pageDoc() { try { return frame.frame.contentDocument; } catch (e) { return null; } }
+    function pageTitle() { var d = pageDoc(); return d ? String(d.title || '').slice(0, 200) : ''; }
+    frame.addEventListener('urlchange', function (e) { tell({ type: 'url', url: e.url }); });
+    var titleTimer = null;
+    frame.frame.addEventListener('load', function () {
+        var u = currentUrl();
+        if (!u) return;
+        document.title = u;
+        tell({ type: 'load', url: u, title: pageTitle() });
+        // lots of sites set their title a moment after load — send it again (a 'url' message isn't a new page)
+        clearTimeout(titleTimer);
+        titleTimer = setTimeout(function () { var v = currentUrl(); if (v) tell({ type: 'url', url: v, title: pageTitle() }); }, 1500);
+    });
+
+    // Reader mode (📖 in the Browser tab): only Tots's own pages may ask for the
+    // page's text, and the answer goes back to exactly that origin — never '*'.
+    // Add a new Tots address here when the site moves (hosting.js mirrors).
+    var TOTS = /^(https:\/\/(cdn\.jsdelivr\.net|iready\.help|tots\.croatianholidays\.eu|tots\.mykol\.com|tots\.kitkat\.com|tots\.mediatriumph\.com|tots\.surge\.sh|xn--xpu734e\.surge\.sh)|http:\/\/(localhost|127\.0\.0\.1):8765)$/;
+    function readerBlocks() {
+        var doc = pageDoc();
+        if (!doc || !doc.body) return [];
+        // the biggest <article>, else <main>, else the whole page
+        var root = null, best = 0;
+        var arts = doc.querySelectorAll('article, main, [role="main"]');
+        for (var a = 0; a < arts.length; a++) {
+            var len = (arts[a].textContent || '').length;
+            if (len > best) { best = len; root = arts[a]; }
+        }
+        if (!root || best < 400) root = doc.body;
+        var out = [], total = 0;
+        var nodes = root.querySelectorAll('h1,h2,h3,h4,p,li,blockquote,pre');
+        for (var i = 0; i < nodes.length && out.length < 800 && total < 60000; i++) {
+            var n = nodes[i];
+            if (n.closest('nav,footer,aside,form,noscript,[aria-hidden="true"],[hidden]')) continue;
+            if (n.parentElement && n.parentElement.closest('li,blockquote,pre,p')) continue; // already inside one we take
+            var tag = n.tagName.toLowerCase();
+            var x = tag === 'pre' ? (n.textContent || '').replace(/\s+$/, '') : (n.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!x || (tag === 'li' && x.length < 3)) continue;
+            x = x.slice(0, 5000);
+            total += x.length;
+            out.push({ k: /^h\d$/.test(tag) ? 'h' : tag === 'blockquote' ? 'q' : tag === 'pre' ? 'pre' : tag === 'li' ? 'li' : 'p', x: x });
+        }
+        if (out.length < 3) { // no real markup (some apps): fall back to the visible text, line by line
+            out = [];
+            var lines = String(doc.body.innerText || '').split(/\n+/);
+            for (var j = 0; j < lines.length && out.length < 800; j++) {
+                var l = lines[j].trim();
+                if (l.length > 1) out.push({ k: 'p', x: l.slice(0, 5000) });
+            }
+        }
+        return out;
+    }
+
+    window.addEventListener('message', function (e) {
+        if (!embedded || e.source !== parent || !e.data || e.data.cb !== 'sj') return;
+        var c = e.data.cmd;
+        if (c === 'go') frame.go(safeUrl(e.data.url));
+        else if (c === 'back') frame.back();
+        else if (c === 'forward') frame.forward();
+        else if (c === 'reload') frame.reload();
+        else if (c === 'reader') {
+            if (!TOTS.test(e.origin)) return;
+            var blocks = [];
+            try { blocks = readerBlocks(); } catch (err) {}
+            try { parent.postMessage({ cb: 'sj', type: 'reader', id: e.data.id, url: currentUrl(), title: pageTitle(), blocks: blocks }, e.origin); } catch (err) {}
+        }
+    });
+
+    frame.go(target);
+    tell({ type: 'ready' });
+})();
+</script>
+</body>
+</html>

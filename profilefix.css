@@ -1,0 +1,50 @@
+/* Orbit — profile card clean-up (profilefix.css). Loaded LAST-ish (after tkprofile/chat380b/profilestudio/pro).
+   Fixes: Ask/Guestbook inputs (small black bars), Posts/Liked/About tab row, Follow/Message row, views line,
+   My Studio strip. Scoped to the profile card (.rw-prof) so nothing else changes. To turn off, remove the <link>. */
+html#tots .rw-prof{--pf-surf:var(--tt-raised,rgba(128,128,160,.12));--pf-line:var(--tt-line,rgba(128,128,160,.24));--pf-acc:var(--neo-accent,#ff3d77)}
+html#tots .rw-prof .rw-prof-body{display:flex;flex-direction:column;gap:12px}
+html#tots .rw-prof .rw-prof-body>*{margin-top:0;margin-bottom:0}
+html#tots .rw-prof .rw-prof-body>.rw-prof-avatar{margin-top:-46px;margin-bottom:0}
+
+/* 1) inputs + their buttons */
+html#tots .rw-prof .c3-ama{margin:0;padding:14px;border-radius:18px;background:var(--pf-surf);border:1px solid var(--pf-line);display:flex;flex-direction:column;gap:8px}
+html#tots .rw-prof .c3-ama>b{font-size:14px}
+html#tots .rw-prof .c3-ama small{display:block;margin:0;opacity:.7;font-size:12px;line-height:1.4}
+html#tots .rw-prof .c3-ama .c3-row{display:flex;flex-wrap:nowrap;gap:8px;align-items:stretch;margin:0;width:100%}
+html#tots .rw-prof .c3-ama input{flex:1 1 auto!important;width:auto!important;min-width:0!important;height:42px!important;box-sizing:border-box!important;padding:0 14px!important;border-radius:14px!important;background:rgba(128,128,160,.1)!important;color:inherit!important;border:1px solid var(--pf-line)!important;font:inherit;font-size:14px;outline:0;box-shadow:none}
+html#tots .rw-prof .c3-ama input::placeholder{color:inherit;opacity:.5}
+html#tots .rw-prof .c3-ama input:focus{border-color:var(--pf-acc)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--pf-acc) 25%,transparent)}
+html#tots .rw-prof .c3-ama .c3-row button,html#tots .rw-prof .c3-ama .c3-pri{flex:0 0 auto;height:42px!important;padding:0 18px!important;border-radius:14px!important;font:inherit;font-size:14px;font-weight:700;border:0!important;cursor:pointer;color:#fff;background:var(--pf-acc)}
+html#tots .rw-prof .c3-ama .c3-row button[data-rm]{background:var(--pf-surf);color:inherit;padding:0 12px}
+html#tots .rw-prof .c3-qa{margin:0;padding:10px 12px;border-radius:14px;background:rgba(128,128,160,.1);font-size:13px;display:flex;flex-direction:column;gap:4px}
+html#tots .rw-prof .s3-prof{gap:12px}
+html#tots .rw-prof .s3-prof>div{margin:0}
+html#tots .rw-prof .s3-hype{display:flex;align-items:center;gap:10px}
+html#tots .rw-prof .s3-hype small{display:inline;margin:0}
+
+/* 2) Posts / Liked / About tabs: equal width, one underline, no stray borders */
+html#tots .rw-prof .tkp-tabs{display:flex;gap:0;margin:4px 0 0;padding:0;border:0;border-bottom:1px solid var(--pf-line)}
+html#tots .rw-prof .tkp-tabs button{flex:1 1 0;min-width:0;margin:0 0 -1px;padding:12px 4px;background:none!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;box-shadow:none!important;outline:0;color:inherit;opacity:.55;font:inherit;font-weight:700;font-size:14px;text-align:center;white-space:nowrap}
+html#tots .rw-prof .tkp-tabs button:hover{opacity:.85}
+html#tots .rw-prof .tkp-tabs button.on{opacity:1;border-bottom-color:var(--pf-acc)!important}
+html#tots .rw-prof .tkp-tabs button:focus-visible{outline:2px solid var(--pf-acc);outline-offset:-3px;border-radius:8px!important}
+
+/* 3) counts / Follow+Message / chips / views / studio */
+html#tots .rw-prof .tkp-counts{margin:4px 0 0;gap:clamp(14px,6vw,32px)}
+html#tots .rw-prof .tkp-main{margin:0;gap:10px;width:100%}
+html#tots .rw-prof .tkp-main .tkp-follow,html#tots .rw-prof .tkp-main .tkp-msg{flex:1 1 0;max-width:none;min-width:0;height:44px;padding:0 14px;display:flex;align-items:center;justify-content:center;font-size:15px}
+html#tots .rw-prof .tkp-main .tkp-msg{background:var(--pf-surf);border:1px solid var(--pf-line);color:inherit}
+html#tots .rw-prof .tkp-sec{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0}
+html#tots .rw-prof .tkp-sec .rw-btn{height:34px;padding:0 14px;border-radius:999px;font-size:13px;display:inline-flex;align-items:center}
+html#tots .rw-prof .pp-views{text-align:center;margin:0;font-size:12px;opacity:.7}
+html#tots .rw-prof .ps-wrap{margin:0;padding:14px;border-radius:18px;background:var(--pf-surf);border:1px solid var(--pf-line)}
+html#tots .rw-prof .ps-head{margin-bottom:10px}
+html#tots .rw-prof .ps-grid{gap:10px}
+html#tots .rw-prof .ps-w{background:rgba(128,128,160,.1);border-radius:14px}
+html#tots .rw-prof .tkp-about{padding-top:4px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:600px){
+  html#tots .rw-prof .rw-prof-body{padding:0 16px 18px;gap:10px}
+  html#tots .rw-prof .c3-ama{padding:12px}
+  html#tots .rw-prof .c3-ama input,html#tots .rw-prof .c3-ama .c3-row button{height:44px!important}
+  html#tots .rw-prof .tkp-tabs button{font-size:13px}
+}

@@ -1,0 +1,10 @@
+/* browserplus.css — styles for browserplus.js */
+.bp-home { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.bp-home:empty { display: none; }
+.bp-h { font-size: 12px; opacity: .7; }
+.bp-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.bp-site { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 0; border-radius: 999px; background: rgba(255,255,255,.08); color: inherit; cursor: pointer; font-size: 13px; transition: transform .15s, background .15s; }
+.bp-site:hover { transform: translateY(-2px); background: rgba(255,255,255,.14); }
+.bp-site img { width: 18px; height: 18px; border-radius: 4px; }
+.bp-restore { padding: 10px 16px; border: 0; border-radius: 999px; background: var(--tt-accent, #7c5cff); color: #fff; cursor: pointer; font-size: 13px; }
+.bp-restore b { opacity: .85; font-weight: 600; margin-left: 4px; }

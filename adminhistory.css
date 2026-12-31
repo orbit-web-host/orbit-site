@@ -1,0 +1,5 @@
+/* Orbit — 🕰️ History (adminhistory.js) */
+.hist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 8px; }
+.hist-tile { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; }
+.hist-tile b { font-size: 22px; }
+.hist-tile span { font-size: 11.5px; color: var(--neo-dim, rgba(235,235,245,.6)); }
