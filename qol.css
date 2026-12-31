@@ -1,0 +1,13 @@
+/* Orbit — ✨ Quick controls (qol.js). Focus/Calm mode. */
+html.cb-calm #neoSpace,
+html.cb-calm #tbWall,
+html.cb-calm .neo-glow,
+html.cb-calm #neoGlow { display: none !important; }
+html.cb-calm, html.cb-calm body { background: #0b0b12 !important; }
+html.cb-calm *, html.cb-calm *::before, html.cb-calm *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.08s !important;
+    scroll-behavior: auto !important;
+}
+html.cb-calm .card-tilt, html.cb-calm [data-tilt] { transform: none !important; }

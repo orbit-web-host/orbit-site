@@ -1,0 +1,17 @@
+/* Orbit — Profile Studio. Off switch: localStorage orbit_profilestudio='off' (JS never mounts). */
+.ps-wrap{margin:12px 0;padding:10px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.ps-head{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px;margin-bottom:8px}
+.ps-add,.ps-pick button,.ps-form button{border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;color:inherit;background:rgba(255,255,255,.12);transition:transform .2s cubic-bezier(.3,.7,.2,1),background .2s}
+.ps-add:hover,.ps-pick button:hover,.ps-form button:hover{transform:translateY(-2px);background:rgba(255,255,255,.2)}
+.ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ps-w{position:relative;display:flex;gap:8px;padding:10px;border-radius:14px;background:rgba(255,255,255,.07);font-size:12px;line-height:1.35;min-width:0}
+.ps-ico{font-size:20px}.ps-body{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
+.ps-body ol{margin:2px 0 0 16px;padding:0}.ps-big{font-size:20px;font-weight:800}
+.ps-tools{position:absolute;top:4px;right:4px;display:none;gap:2px}.ps-w:hover .ps-tools,.ps-w:focus-within .ps-tools{display:flex}
+.ps-tools button{border:0;border-radius:8px;width:22px;height:22px;cursor:pointer;color:inherit;background:rgba(0,0,0,.35);font-size:11px}
+@media(hover:none){.ps-tools{display:flex}}
+.ps-empty{grid-column:1/-1;opacity:.7;font-size:12px;text-align:center;padding:8px}
+.ps-pick,.ps-form{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.ps-form input{flex:1 1 100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.2);color:inherit;font:inherit;font-size:13px}
+.ps-form div{display:flex;gap:6px}
+html.tt-lite .ps-add,html.tt-lite .ps-pick button,html.tt-lite .ps-form button{transition:none}

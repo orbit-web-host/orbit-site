@@ -1,0 +1,5 @@
+/* Orbit — 🎨 Sitewide Accent (siteaccent.js) */
+.sa-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.sa-sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); cursor: pointer; }
+.sa-sw:hover { transform: scale(1.1); }
+#saCustom { width: 36px; height: 30px; border: none; background: none; cursor: pointer; }

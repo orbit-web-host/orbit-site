@@ -1,0 +1,11 @@
+/* musicplus.css — styles for musicplus.js */
+.mp-recent { margin: 0 0 10px; }
+.mp-recent[hidden] { display: none; }
+.mp-rh { font-size: 12px; opacity: .7; margin: 0 0 6px; }
+.mp-rrow { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.mp-rc { flex: 0 0 96px; background: rgba(255,255,255,.06); border: 0; border-radius: 10px; padding: 4px; color: inherit; cursor: pointer; text-align: left; transition: transform .15s; }
+.mp-rc:hover { transform: translateY(-2px); }
+.mp-rc img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 7px; display: block; }
+.mp-rc span { display: block; font-size: 11px; margin-top: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mp-skip { font-size: 15px; }
+.mp-loop.mp-on { outline: 2px solid var(--tt-accent, #7c5cff); }

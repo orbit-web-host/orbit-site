@@ -1,0 +1,10 @@
+/* Orbit — Surprise Me. */
+.sp-btn{display:inline-flex;align-items:center;gap:10px;margin:8px 0;padding:10px 18px;border:0;border-radius:999px;cursor:pointer;color:inherit;font:inherit;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);transition:transform .25s cubic-bezier(.3,.7,.2,1),background .2s}
+.sp-btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.18)}
+.sp-btn:active{transform:scale(.97)}
+.sp-name{min-width:9ch;text-align:left}
+.sp-die{display:inline-block;font-size:20px}
+.sp-spin .sp-die{animation:spRoll .5s linear infinite}
+@keyframes spRoll{to{transform:rotate(360deg)}}
+html.tt-lite .sp-btn{transition:none}html.tt-lite .sp-spin .sp-die{animation:none}
+@media (prefers-reduced-motion:reduce){.sp-btn{transition:none}.sp-spin .sp-die{animation:none}}
