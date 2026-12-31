@@ -1,0 +1,26 @@
+/* Orbit — Admin pack 1 (adminpack1.js) */
+.ap1-list { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.ap1-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 8px; background: var(--tt-raised, rgba(255,255,255,.04)); }
+.ap1-day { margin: 10px 0 4px; font-size: 13px; opacity: .8; }
+.ap1-acts { flex-wrap: wrap; gap: 6px; }
+.ap1-bar { display: grid; grid-template-columns: minmax(120px, 1fr) 3fr auto; align-items: center; gap: 8px; font-size: 13px; margin: 3px 0; }
+.ap1-bar i { display: block; height: 10px; border-radius: 6px; background: var(--tt-accent, #f97316); }
+.ap1-flag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(239,68,68,.15); color: #ef4444; }
+.ap1-ctx { position: fixed; z-index: 99995; min-width: 200px; padding: 6px; border-radius: 12px; background: var(--tt-surface, #151a2e); color: var(--tt-text, #fff); border: 1px solid var(--tt-line, rgba(255,255,255,.12)); box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+.ap1-ctx-h { font-size: 12px; font-weight: 700; padding: 4px 8px 6px; opacity: .8; }
+.ap1-ctx button { display: block; width: 100%; text-align: left; padding: 7px 10px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.ap1-ctx button:hover { background: var(--tt-hover, rgba(255,255,255,.08)); }
+/* adminpack2.js */
+.ap2-scroll { max-height: 320px; overflow: auto; }
+.ap2-memes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+.ap2-meme { display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 10px; background: var(--tt-raised, rgba(255,255,255,.04)); }
+.ap2-meme img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; }
+.ap2-meme span { display: flex; gap: 4px; }
+.ap2-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.ap2-day { display: flex; flex-direction: column; gap: 3px; padding: 8px; border-radius: 10px; background: var(--tt-raised, rgba(255,255,255,.04)); min-height: 70px; }
+.ap2-day small { font-size: 11px; opacity: .8; }
+.ap2-eotd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.ap2-eotd label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
+@media (max-width: 700px) { .ap2-week, .ap2-eotd { grid-template-columns: repeat(2, 1fr); } }
+.ap3-diff s { opacity: .55; font-size: 12px; word-break: break-all; }
+.ap3-diff span { font-size: 12px; word-break: break-all; }

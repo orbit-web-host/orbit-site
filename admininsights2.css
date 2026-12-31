@@ -1,0 +1,9 @@
+/* Orbit — 🔀 Compare + 🕐 Busy Hours (admininsights2.js) */
+.ci2-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.ci2-table th { text-align: left; font-size: 12px; color: var(--neo-dim, rgba(235,235,245,.6)); padding: 6px 10px; }
+.ci2-table td { padding: 6px 10px; font-size: 13.5px; border-top: 1px solid rgba(255,255,255,.06); }
+.ci2-table td.ci2-hi { color: #5ef0c0; font-weight: 700; }
+.ci2-hours { display: flex; align-items: flex-end; gap: 2px; height: 80px; margin-top: 8px; }
+.ci2-hbar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.ci2-hbar span { width: 70%; background: linear-gradient(180deg,#8ab4ff,#34e8b0); border-radius: 3px 3px 0 0; }
+.ci2-hbar small { font-size: 8px; color: var(--neo-dim, rgba(235,235,245,.5)); margin-top: 2px; }

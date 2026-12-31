@@ -1,0 +1,174 @@
+/* Orbit — legal pages (privacy, terms) */
+
+body.legal-page {
+    display: block;
+    overflow-y: auto;
+    padding: 0;
+}
+
+.legal-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 56px 26px 96px;
+    color: rgba(244, 246, 255, 0.9);
+    font-size: 15.5px;
+    line-height: 1.72;
+}
+
+.legal-back {
+    display: inline-block;
+    margin-bottom: 30px;
+    padding: 8px 17px;
+    border-radius: var(--lg-r-pill);
+    border: 1px solid var(--lg-rim);
+    background: var(--lg-glass-2);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
+    color: rgba(244, 246, 255, 0.85);
+    font-size: 13px;
+    font-weight: 620;
+    text-decoration: none;
+    transition: all 0.26s var(--lg-ease);
+}
+
+.legal-back:hover { background: var(--lg-glass-4); transform: translateY(-2px); color: #fff; }
+
+.legal-wrap h1 {
+    font-size: clamp(32px, 6vw, 46px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin: 0 0 8px;
+    background: linear-gradient(120deg, #fff 20%, var(--lg-violet) 62%, var(--lg-cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.legal-date {
+    margin: 0 0 30px;
+    font-size: 13px;
+    color: rgba(233, 237, 255, 0.45);
+}
+
+.legal-lead {
+    padding: 18px 22px;
+    margin-bottom: 34px;
+    border-radius: var(--lg-r-lg);
+    background: var(--lg-glass-2);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--lg-rim);
+    box-shadow: var(--lg-specular);
+    font-size: 15px;
+}
+
+.legal-wrap h2 {
+    margin: 42px 0 12px;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.028em;
+    color: #fff;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--lg-rim-soft);
+}
+
+.legal-wrap h3 {
+    margin: 24px 0 8px;
+    font-size: 16px;
+    font-weight: 680;
+    letter-spacing: -0.018em;
+    color: rgba(244, 246, 255, 0.96);
+}
+
+.legal-wrap p { margin: 0 0 14px; }
+.legal-wrap ul { margin: 0 0 16px; padding-left: 22px; }
+.legal-wrap li { margin-bottom: 7px; }
+.legal-wrap strong { color: #fff; font-weight: 650; }
+
+.legal-wrap a {
+    color: var(--lg-cyan);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+.legal-wrap a:hover { border-bottom-color: var(--lg-cyan); }
+
+/* Callouts for the things people most need to actually read */
+.legal-callout {
+    margin: 20px 0;
+    padding: 18px 22px;
+    border-radius: var(--lg-r-lg);
+    background: rgba(160, 107, 255, 0.09);
+    border: 1px solid rgba(160, 107, 255, 0.3);
+    border-left: 3px solid var(--lg-violet);
+}
+
+.legal-callout h3 { margin-top: 0; color: #fff; }
+.legal-callout p:last-child { margin-bottom: 0; }
+
+/* "What changed" notice at the top of a policy, added on every revision */
+.legal-changes {
+    margin: 0 0 30px;
+    padding: 18px 22px;
+    border-radius: var(--lg-r-lg);
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    border-left: 3px solid var(--lg-cyan);
+}
+
+.legal-wrap .legal-changes h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    color: #fff;
+}
+
+.legal-changes ul { margin-bottom: 0; }
+.legal-changes li:last-child { margin-bottom: 0; }
+
+.legal-todo {
+    padding: 15px 19px;
+    border-radius: var(--lg-r-md);
+    background: rgba(255, 180, 67, 0.11);
+    border: 1px dashed rgba(255, 180, 67, 0.55);
+    color: rgba(255, 220, 170, 0.95);
+}
+
+.legal-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 20px;
+    font-size: 14px;
+    display: block;
+    overflow-x: auto;
+}
+
+.legal-table th, .legal-table td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--lg-rim-soft);
+    vertical-align: top;
+}
+
+.legal-table th {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(233, 237, 255, 0.5);
+}
+
+.legal-table tbody tr:hover { background: var(--lg-glass-1); }
+
+.legal-foot {
+    margin-top: 52px;
+    padding-top: 22px;
+    border-top: 1px solid var(--lg-rim-soft);
+    font-size: 13.5px;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+    .legal-wrap { padding: 34px 18px 70px; font-size: 15px; }
+    .legal-wrap h2 { font-size: 19px; }
+}

@@ -1,0 +1,60 @@
+/* locker.css — Locker page, XP track, avatar rings, profile banner, FX canvas (Wave 1). No backdrop-filter. */
+#lkFx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2147483000; }
+html.tt-lite #lkFx { display: none; }
+
+.lk-page { max-width: 1040px; margin: 0 auto; padding: 8px 4px 40px; }
+.lk-head h2 { margin: 0 0 4px; font-size: 26px; }
+.lk-head p { margin: 0 0 16px; color: var(--tt-dim, #9aa3b5); }
+.lk-track { background: var(--tt-surface, #151a24); border: 1px solid var(--tt-line, rgba(255,255,255,.08)); border-radius: 20px; padding: 16px 18px; margin-bottom: 20px; }
+.lk-trackhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.lk-trackhead b { font-size: 18px; }
+.lk-trackhead span { color: var(--tt-dim, #9aa3b5); font-size: 13px; }
+.lk-bar { height: 10px; border-radius: 99px; background: var(--tt-raised, #1c2230); overflow: hidden; }
+.lk-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #5ef2ff, #7c5cff, #ff4fd8); transition: width .8s cubic-bezier(.3,.7,.2,1); }
+.lk-nodes { display: flex; gap: 8px; overflow-x: auto; padding: 14px 2px 4px; scrollbar-width: thin; }
+.lk-node { flex: 0 0 54px; text-align: center; opacity: .5; }
+.lk-node i { display: grid; place-items: center; height: 46px; border-radius: 14px; background: var(--tt-raised, #1c2230); font-style: normal; font-size: 18px; border: 1px solid var(--tt-line, rgba(255,255,255,.08)); }
+.lk-node span { display: block; font: 700 11px var(--tt-font, inherit); margin-top: 4px; color: var(--tt-faint, #7b8498); }
+.lk-node.done { opacity: 1; }
+.lk-node.done i { border-color: var(--tt-accent, #8b7cff); }
+.lk-node.now i { box-shadow: 0 0 0 2px var(--tt-accent, #8b7cff), 0 0 18px rgba(124,92,255,.5); }
+.lk-sec { margin-bottom: 20px; }
+.lk-sec h3 { margin: 0; font-size: 17px; }
+.lk-sec p { margin: 2px 0 10px; color: var(--tt-dim, #9aa3b5); font-size: 13px; }
+.lk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 10px; }
+.lk-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px; border-radius: 16px; border: 1px solid var(--tt-line, rgba(255,255,255,.08)); background: var(--tt-surface, #151a24); color: var(--tt-text, #fff); cursor: pointer; font: inherit; transition: transform .3s cubic-bezier(.3,.7,.2,1), border-color .2s, box-shadow .3s; }
+.lk-tile:hover { transform: translateY(-4px); border-color: var(--tt-accent, #8b7cff); }
+.lk-tile.on { border-color: var(--tt-accent, #8b7cff); box-shadow: 0 0 0 2px rgba(124,92,255,.35); }
+.lk-tile.locked { opacity: .5; }
+.lk-tile b { font-size: 13px; }
+.lk-tile small { font-size: 11.5px; color: var(--tt-dim, #9aa3b5); }
+.lk-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--tt-raised, #1c2230); font-size: 24px; }
+.lk-pv { display: block; width: 100%; height: 52px; border-radius: 12px; }
+.lk-note { color: var(--tt-dim, #9aa3b5); font-size: 13px; }
+.lk-try { position: relative; margin-top: 18px; border: 1px dashed var(--tt-line, rgba(255,255,255,.18)); border-radius: 18px; padding: 34px; text-align: center; color: var(--tt-dim, #9aa3b5); }
+
+/* avatar rings (profile card, sidebar avatar, anywhere .lk-pring is put) */
+.lk-pring { border-radius: 50%; position: relative; }
+.lk-pring-glow { box-shadow: 0 0 0 3px rgba(124,92,255,.75), 0 0 16px rgba(124,92,255,.6); }
+.lk-pring-gold { box-shadow: 0 0 0 3px #ffd34d, 0 0 0 5px #8a5a00, 0 0 16px rgba(255,211,77,.7); }
+.lk-pring-spin, .lk-pring-aurora, .lk-pring-prism { box-shadow: none; }
+.lk-pring-spin::after, .lk-pring-aurora::after, .lk-pring-prism::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; padding: 3px; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.lk-pring-spin::after { background: conic-gradient(#5ef2ff, #7c5cff, #ff4fd8, #5ef2ff); animation: lkSpin 3s linear infinite; }
+.lk-pring-aurora::after { background: conic-gradient(#0fb98a, #6a5cff, #ff4fd8, #0fb98a); animation: lkSpin 6s linear infinite; }
+.lk-pring-prism::after { background: conic-gradient(#ff5c5c, #ffd34d, #7dff9b, #5ef2ff, #7c5cff, #ff4fd8, #ff5c5c); animation: lkSpin 2.2s linear infinite; }
+@keyframes lkSpin { to { transform: rotate(360deg); } }
+.lk-ringprev { border-radius: 50%; }
+html.tt-lite .lk-pring::after, .lk-still .lk-pring::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .lk-pring::after { animation: none !important; } .lk-tile, .lk-bar i { transition: none; } }
+.lk-banner { height: 64px; margin: -1px -1px 8px; border-radius: 16px 16px 0 0; }
+
+@media (max-width: 900px) {
+  .lk-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .lk-tile { transition: none; }
+  .lk-pring::after { animation: none; }
+}
+
+/* toasts (e.g. "Chill room on") always sit bottom-centre above everything */
+html#tots #toast { top: auto !important; bottom: calc(28px + env(safe-area-inset-bottom)) !important; left: 50% !important; z-index: 2147483100 !important; }
+@media (max-width: 900px) { html#tots #toast { bottom: calc(104px + env(safe-area-inset-bottom)) !important; } }

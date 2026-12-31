@@ -1,0 +1,63 @@
+/* Orbit — 🎬 Watch & Listen pack shared bits (r2watch.js). The pop-up look (.yt-pop, .yt-pill) is in mytube.css. */
+.r2w-places { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ▶ playlist / 🎧 invite cards under chat messages */
+.r2w-card {
+    display: flex; align-items: center; gap: 10px; margin: 6px 0 2px; padding: 8px; max-width: 420px;
+    border-radius: 12px; background: var(--tt-raised, rgba(255,255,255,.06)); border: 1px solid var(--tt-line, rgba(255,255,255,.12));
+    color: var(--tt-text, #f5f5f7);
+}
+.r2w-card-img {
+    position: relative; flex: none; width: 96px; aspect-ratio: 16 / 9; border-radius: 8px;
+    background: var(--tt-hover, #222) center / cover no-repeat;
+}
+.r2w-card-img i { position: absolute; right: 4px; bottom: 2px; font-style: normal; font-size: 14px; }
+.r2w-la-img { width: 54px; display: flex; align-items: center; justify-content: center; background: var(--tt-accent-soft, rgba(91,124,250,.2)); }
+.r2w-la-img i { position: static; font-size: 22px; }
+.r2w-card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.r2w-card-body b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r2w-card-body small { font-size: 12px; color: var(--tt-dim, #aab); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r2w-card-play {
+    flex: none; border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 13px;
+    background: var(--tt-accent, #5b7cfa); color: var(--tt-accent-ink, #fff);
+}
+.r2w-card-play:hover { filter: brightness(1.1); }
+@media (max-width: 520px) { .r2w-card-first { display: none; } .r2w-card-img { width: 72px; } }
+
+/* 🎧 listen along box in Music's now-playing panel */
+.r2la { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--tt-raised, rgba(255,255,255,.05)); border: 1px solid var(--tt-line, rgba(255,255,255,.1)); color: var(--tt-text, #f5f5f7); }
+.r2la-h { font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+.r2la-now { font-size: 13px; margin-bottom: 6px; }
+.r2la-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.r2la-btns .mu-btn, .r2la-row .mu-btn { padding: 6px 10px; font-size: 12px; }
+.r2la-tip { font-size: 12px; color: var(--tt-dim, #aab); margin-top: 6px; }
+.r2la-list { margin-top: 10px; border-top: 1px solid var(--tt-line, rgba(255,255,255,.1)); padding-top: 8px; }
+.r2la-sub { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--tt-dim, #aab); margin-bottom: 4px; }
+.r2la-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.r2la-row span { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 13px; }
+.r2la-row small { color: var(--tt-dim, #aab); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r2la-prof {
+    display: block; width: 100%; margin-top: 12px; padding: 10px 12px; border-radius: 12px; cursor: pointer; text-align: left;
+    border: 1px solid var(--tt-accent, #5b7cfa); background: var(--tt-accent-soft, rgba(91,124,250,.16)); color: var(--tt-text, #f5f5f7);
+    font-family: inherit; font-size: 13px;
+}
+
+/* 😴 sleep button state (Music + MyTube) */
+[data-r2sleep].on { border-color: var(--tt-accent, #5b7cfa) !important; color: var(--tt-accent, #5b7cfa) !important; }
+
+/* Admin cards (r2watchadmin.js) */
+.r2wa [hidden] { display: none !important; }
+.r2wa-chips { display: flex; flex-direction: column; gap: 6px; }
+.r2wa-chip { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.r2wa-chip .ad-input { min-width: 0; flex: 1 1 120px; }
+.r2wa-chip .r2wa-ic { flex: 0 0 52px; text-align: center; }
+.r2wa-chip .r2wa-pl { flex: 2 1 200px; }
+.r2wa-chip .r2wa-pg { flex: 0 0 auto; width: auto; }
+.r2wa-scroll { overflow-x: auto; margin-top: 12px; }
+.r2wa-table { border-collapse: collapse; font-size: 12px; min-width: 100%; }
+.r2wa-table th, .r2wa-table td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--tt-line, rgba(255,255,255,.1)); white-space: nowrap; }
+.r2wa-table th:first-child, .r2wa-table td:first-child { text-align: left; }
+.r2wa-banner {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; padding: 10px 14px; border-radius: 12px;
+    background: color-mix(in srgb, var(--tt-warn, #f59e0b) 18%, transparent); border: 1px solid var(--tt-warn, #f59e0b); color: var(--tt-text, #f5f5f7); font-size: 14px;
+}

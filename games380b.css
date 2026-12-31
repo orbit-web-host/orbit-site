@@ -1,0 +1,11 @@
+.g3-box{max-width:640px;width:94vw;max-height:88vh;overflow:auto}
+.g3-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.g3-tabs button,.g3-chips button{border:1px solid rgba(128,128,128,.35);background:none;color:inherit;border-radius:999px;padding:5px 12px;cursor:pointer}
+.g3-tabs button.on,.g3-chips button.on{background:rgba(124,156,255,.25);border-color:#7c9cff}
+.g3-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.g3-dim{opacity:.7;font-size:13px}.g3-in{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:8px 10px;border-radius:8px;border:1px solid rgba(128,128,128,.4);background:rgba(128,128,128,.1);color:inherit}
+.g3-btn{border:0;border-radius:8px;padding:6px 12px;background:#7c9cff;color:#fff;cursor:pointer;margin:4px 0}
+.g3-list{max-height:260px;overflow:auto;margin:8px 0}.g3-list>div{padding:4px 0;border-bottom:1px solid rgba(128,128,128,.15)}
+.g3-rings{display:flex;flex-wrap:wrap;gap:14px}.g3-ring{text-align:center;font-size:12px;width:84px}
+.g3-ach{display:grid;grid-template-columns:1fr 1fr;gap:6px}.g3-ach div{padding:6px 8px;border-radius:8px;background:rgba(128,128,128,.1);opacity:.65}.g3-ach .on{opacity:1}
+.g3-bar{display:flex;align-items:center;gap:8px;margin:4px 0}.g3-bar span{width:110px;font-size:13px;overflow:hidden;text-overflow:ellipsis}.g3-bar i{display:block;height:10px;border-radius:5px;background:#7c9cff}.g3-bar b{font-size:12px}
+.g3-em{font-size:28px}.g3-chat{height:160px}.g3-br{display:flex;gap:14px;overflow:auto;margin-top:6px}.g3-m{font-size:13px}.g3-m .w{font-weight:700;color:#4caf50}
