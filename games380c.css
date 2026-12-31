@@ -1,0 +1,30 @@
+/* Orbit — duel games (games380c.css) */
+html#tots .g3-box{max-width:560px;width:94vw;max-height:90vh;overflow:auto}
+html#tots .g3-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+html#tots .g3-p{padding:2px 8px;border-radius:10px;background:rgba(127,127,127,.18)}html#tots .g3-p.on{background:#4ade80;color:#052e16;font-weight:700}
+html#tots .g3-turn{color:#4ade80;font-weight:700}html#tots .g3-res{font-size:18px;font-weight:700}
+html#tots .g3-foot{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+/* chess */
+html#tots .g3-chess{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,420px);margin:6px auto;border-radius:8px;overflow:hidden}
+html#tots .g3-sq{aspect-ratio:1;border:0;padding:0;font-size:clamp(18px,5.4vw,34px);line-height:1;cursor:pointer;position:relative}
+html#tots .g3-sq.l{background:#f0d9b5}html#tots .g3-sq.d{background:#b58863}html#tots .g3-sq.sel{background:#facc15!important}html#tots .g3-sq.lm{box-shadow:inset 0 0 0 3px rgba(59,130,246,.7)}
+html#tots .g3-sq.tg::after{content:'';position:absolute;left:35%;top:35%;width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.35)}
+html#tots .g3-sq .w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}html#tots .g3-sq .k{color:#111}
+/* battleship */
+html#tots .g3-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){html#tots .g3-two{grid-template-columns:1fr}}
+html#tots .g3-bsg{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+html#tots .g3-bc{aspect-ratio:1;border:0;border-radius:3px;background:rgba(96,165,250,.35);font-size:12px;padding:0;line-height:1}
+html#tots .g3-bc.ship{background:#64748b}html#tots .g3-bc.hit{background:#ef4444}html#tots .g3-bc.miss{background:rgba(148,163,184,.4)}html#tots .g3-bc.ok{cursor:crosshair;outline:1px solid rgba(255,255,255,.2)}
+/* cards */
+html#tots .g3-uno{display:grid;gap:10px}html#tots .g3-urow{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+html#tots .g3-mid{display:flex;gap:20px;justify-content:center;align-items:center}
+html#tots .g3-card{width:44px;height:64px;border-radius:8px;border:2px solid #fff;color:#fff;font-weight:800;font-size:18px;cursor:pointer;text-shadow:0 1px 2px #000}
+html#tots .g3-card.big{width:62px;height:90px;font-size:26px;cursor:default}
+html#tots .g3-curcol{width:100%;height:6px;border-radius:3px;margin-top:4px}
+html#tots .g3-wild{display:flex;gap:6px;align-items:center;justify-content:center}html#tots .g3-wild button{width:34px;height:34px;border-radius:50%;border:2px solid #fff}
+/* puzzle */
+html#tots .g3-slide{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(100%,260px);margin:6px auto}
+html#tots .g3-tile{aspect-ratio:1;border:0;border-radius:10px;background:#6366f1;color:#fff;font-size:28px;font-weight:800;cursor:pointer}html#tots .g3-tile.blank{background:transparent;cursor:default}
+/* telephone */
+html#tots .g3-cv{display:block;max-width:100%;border-radius:8px;background:#fff;touch-action:none;margin:6px 0}
+html#tots .g3-chain{display:grid;gap:8px}html#tots .g3-step img{max-width:100%;border-radius:8px;background:#fff}

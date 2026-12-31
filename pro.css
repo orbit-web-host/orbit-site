@@ -1,0 +1,201 @@
+/* pro.css — Dec 28 2026, owner: "not AI-looking, professional, use the whole screen, less clutter".
+   Linked LAST. One system font, thin borders. (Dec 28 later: FINAL LOOK block at the bottom = rounded, frosted glass, wallpaper + snow kept, floating sidebar/top bar.)
+   Desktop rules are inside min-width:901px so the phone layout (bottom rail + sheet) is untouched. */
+html#tots{
+  --pro-bg:#0f1114; --pro-panel:#151820; --pro-card:#171a21; --pro-raise:#1d212a; --pro-line:#262b35; --pro-line2:#323946;
+  --pro-text:#e6e8ec; --pro-dim:#98a0ad; --pro-faint:#6b7380; --pro-accent:#4c8dff; --pro-accent-h:#6aa0ff;
+  --pro-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+  --pro-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --tt-font:var(--pro-font); --ios-font:var(--pro-font);
+}
+html#tots{background:#000!important}
+html#tots body{background:transparent!important;color:var(--pro-text)!important;font-family:var(--pro-font)!important;font-size:14px}
+html#tots *{font-family:var(--pro-font)}
+html#tots code,html#tots kbd,html#tots pre,html#tots .mono{font-family:var(--pro-mono)!important}
+/* no decoration */
+html#tots *{text-shadow:none!important}
+html#tots h1,html#tots h2,html#tots h3,html#tots h4,html#tots .settings-card-title{font-family:var(--pro-font)!important;font-style:normal!important;letter-spacing:0!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+
+@media (min-width:901px){
+  /* sidebar = flat, attached to the left edge */
+  html#tots #orPanel{left:0!important;top:0!important;bottom:0!important;height:calc(100vh / var(--pro-z,1))!important;width:208px!important;border-radius:0!important;border:0!important;border-right:1px solid var(--pro-line)!important;background:var(--pro-panel)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html#tots #orPanel .or-brand,html#tots #orPanel [class*=brand]{font-weight:600}
+  html#tots #orPanel .nav-btn,html#tots #orPanel button,html#tots #orPanel a{border-radius:12px!important;box-shadow:none!important;font-size:13.5px}
+  html#tots #orPanel .nav-btn.active{background:var(--pro-accent)!important;color:#fff!important}
+  /* top bar = flat strip */
+  html#tots #topBar{left:208px!important;right:0!important;top:0!important;width:auto!important;height:46px!important;border-radius:0!important;border:0!important;border-bottom:1px solid var(--pro-line)!important;background:var(--pro-panel)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  /* content fills everything that's left */
+  html#tots .main-content{margin:0 0 0 208px!important;padding:62px 20px 20px!important;max-width:none!important;width:auto!important}
+  html#tots .tab-content,html#tots .tab-content>*{max-width:none!important}
+  html#tots #home{padding:0!important}
+  html#tots .or-hero{padding:6px 0 10px!important;min-height:0!important}
+      /* chat uses the full height */
+  html#tots #general .dc{height:calc(100vh / var(--pro-z,1) - 84px)!important;border-radius:20px!important}
+}
+/* surfaces: one look for every card/panel/modal */
+html#tots .neo-card,html#tots .neo-tile,html#tots .neo-hero,html#tots .quick-tool-card,html#tots .or-hero-search,html#tots .neo-tile,html#tots .tile,html#tots .settings-card,html#tots .ad-card,html#tots .card,html#tots [class^="neo-"][class$="card"],html#tots .rw-card,html#tots .sc-box,html#tots .du-box,html#tots .modal-content,html#tots .poll-create-modal>*{
+  background:var(--pro-card)!important;border:1px solid var(--pro-line)!important;border-radius:20px!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html#tots button,html#tots .btn,html#tots input,html#tots select,html#tots textarea{border-radius:12px!important;box-shadow:none!important}
+html#tots input,html#tots select,html#tots textarea{background:var(--pro-raise)!important;border:1px solid var(--pro-line2)!important;color:var(--pro-text)!important}
+html#tots a{color:var(--pro-accent)}
+/* buttons: solid, no gradients */
+html#tots .btn-primary,html#tots .primary,html#tots button[class*=primary]{background:var(--pro-accent)!important;background-image:none!important;border:0!important;color:#fff!important}
+html#tots .btn-primary:hover,html#tots .primary:hover{background:var(--pro-accent-h)!important}
+/* stop animated flourish */
+html#tots{scrollbar-color:var(--pro-line2) transparent}
+
+/* Home: flat grid that uses the whole width */
+html#tots .or-hero-search{width:100%!important;max-width:none!important;height:38px!important;justify-content:flex-start!important;padding:0 12px!important;background:var(--pro-raise)!important;color:var(--pro-dim)!important}
+html#tots .neo-home{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))!important;gap:14px!important;padding:0!important;margin:0!important}
+html#tots .neo-home>.neo-hero{grid-column:1/-1}
+html#tots .neo-hero{padding:18px 20px!important;min-height:0!important}
+html#tots .neo-time{font-size:34px!important;font-weight:600!important}
+html#tots .neo-greet{font-size:16px!important;font-weight:600!important}
+html#tots .neo-tile{padding:14px 16px!important;min-height:0!important}
+html#tots .neo-tile-head h3,html#tots .neo-tile-label{font-size:12px!important;text-transform:uppercase;letter-spacing:.06em!important;color:var(--pro-dim)!important;font-weight:600!important}
+html#tots .neo-btn-primary{background:var(--pro-accent)!important;background-image:none!important;border:0!important;color:#fff!important;border-radius:12px!important}
+/* chat panels: flat, no blue gradient */
+html#tots #general .dc-main,html#tots #general .chat-messages{background:rgba(10,12,16,.55)!important}
+html#tots #general .dc-members,html#tots #general .dc-side{background:var(--pro-panel)!important}
+html#tots .neo-card,html#tots .neo-tile,html#tots .neo-hero,html#tots .settings-card,html#tots .ad-card,html#tots .card,html#tots #orPanel,html#tots #topBar{background-image:none!important}
+html#tots .neo-tile button,html#tots .neo-jump a,html#tots .neo-jump button{background:var(--pro-raise)!important;background-image:none!important;border:1px solid var(--pro-line2)!important;border-radius:12px!important}
+/* Pass 2 (Dec 28): tighter home, tiles in columns, wider game grid */
+@media (min-width:901px){
+  html#tots .or-hero{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 16px!important;padding:2px 0 12px!important}
+  html#tots .or-hero .or-word{font-size:40px!important;line-height:1!important;margin:0!important;order:1}
+  html#tots .or-hero-search{order:2;flex:1 1 320px!important;width:auto!important;height:38px!important;align-self:center!important}
+  html#tots .or-hero .or-chips{order:3;display:flex!important;gap:8px!important;margin:0!important}
+  html#tots .or-hero-foot{display:none!important}
+  html#tots .neo-home>.neo-tile,html#tots .neo-home>.neo-board,html#tots .neo-home>.neo-jump{grid-column:auto!important;width:auto!important;max-width:none!important}
+  html#tots .neo-home>.neo-hero{grid-column:1/-1!important}
+  html#tots .neo-hero{display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;gap:6px 28px!important}
+  html#tots .neo-hero-actions{justify-self:end}
+  html#tots #gameGrid,html#tots .gaming-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important;gap:12px!important}
+  html#tots #gameGrid>*,html#tots .gaming-grid>*{width:auto!important;max-width:none!important;aspect-ratio:1/1;height:auto!important}
+}
+/* Pass 3 (Dec 28): fill big screens — tiles stretch to use all the width and height */
+@media (min-width:901px){
+  html#tots .neo-home{grid-template-columns:repeat(auto-fit,minmax(360px,1fr))!important;grid-auto-rows:auto!important;align-items:stretch!important}
+  html#tots .neo-home>.neo-tile{min-height:230px}
+  html#tots .neo-home>*:not(.neo-tile):not(.neo-hero){grid-column:1/-1!important;min-height:0!important;height:auto!important}
+  html#tots .neo-home>.neo-hero{grid-auto-rows:auto;min-height:0}
+  html#tots .neo-home>.dc-moreRow{grid-column:1/-1;grid-row:auto;min-height:0!important}
+  html#tots .neo-tile{display:flex!important;flex-direction:column!important}
+  html#tots .neo-tile>*:last-child{flex:1 1 auto}
+}
+@media (min-width:1800px){
+  html#tots .neo-home{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))!important;grid-auto-rows:auto!important}
+  html#tots .neo-home>.neo-tile{min-height:280px}
+  html#tots .or-hero .or-word{font-size:52px!important}
+  html#tots .neo-time{font-size:44px!important}
+  html#tots .neo-greet{font-size:20px!important}
+}
+
+/* Pass 4 (Dec 28): "make everything bigger" — scale the whole UI up on big monitors (CSS zoom, desktop only) */
+@media (min-width:1700px){ html#tots{zoom:1.25;--pro-z:1.25;--lp-zoom:1.25} }
+@media (min-width:2200px){ html#tots{zoom:1.5;--pro-z:1.5;--lp-zoom:1.5} }
+@media (min-width:3000px){ html#tots{zoom:2;--pro-z:2;--lp-zoom:2} }
+@media (min-width:1700px){ html#tots .app-container,html#tots .main-content{min-height:calc(100vh / var(--pro-z,1))} }
+/* Pass 5: Settings fills the page (was capped at 880px) */
+@media (min-width:901px){
+  html#tots .neo-set-body,html#tots #neoSetBody{max-width:none!important;width:100%!important}
+  html#tots .neo-set-body .settings-card{width:100%!important;max-width:none!important}
+  html#tots .neo-set-body .or-row,html#tots .neo-set-body .settings-row,html#tots .neo-set-body .setting-item{padding-top:16px!important;padding-bottom:16px!important;font-size:15px}
+  html#tots .neo-settings{grid-template-columns:300px minmax(0,1fr)!important;gap:28px!important}
+}
+html#tots .neo-set-body .settings-card{background:rgba(20,23,30,.88)!important;background-image:none!important;border:1px solid var(--pro-line)!important;border-radius:18px!important}
+/* Pass 6: the settings menu is a real panel too (solid, bordered) */
+@media (min-width:901px){
+  html#tots #neoSetNav,html#tots .neo-set-nav{background:rgba(20,23,30,.88)!important;border:1px solid var(--pro-line)!important;border-radius:18px!important;padding:14px 12px!important;align-self:start}
+  html#tots .neo-set-body .settings-card{margin-bottom:16px!important}
+}
+/* Pass 7: no ghost panels — lists/containers get a solid body + border everywhere */
+html#tots .dm-list,html#tots .dch-list,html#tots .contacts-list,html#tots .xt-list,html#tots .br-apps-grid,html#tots .br-quick-grid,html#tots #orbitai>.tab-inner,html#tots #orbitai>div,html#tots #orbit-ai>div,html#tots .oai-pg,html#tots .rw-grid2>*{
+  background:rgba(20,23,30,.88)!important;background-image:none!important;border:1px solid var(--pro-line)!important;border-radius:18px!important;box-shadow:none!important}
+html#tots .dm-list,html#tots .dch-list,html#tots .contacts-list{padding:8px!important}
+
+/* fun pass: round everything, bouncy hovers, wiggly logo */
+html#tots input,html#tots select,html#tots textarea{border-radius:14px!important}
+html#tots .send-btn,html#tots .neo-btn-primary,html#tots .tt-hub,html#tots #topBar .or-avatar{border-radius:999px!important}
+html#tots #orPanel .nav-btn{border-radius:14px!important}
+html#tots .neo-card,html#tots .neo-tile,html#tots .quick-tool-card,html#tots .settings-card{transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s!important}
+@media (hover:hover){
+  html#tots .neo-card:hover,html#tots .neo-tile:hover,html#tots .quick-tool-card:hover{transform:translateY(-4px) scale(1.015)!important;box-shadow:0 14px 34px rgba(80,140,255,.22)!important}
+  html#tots button:not(.nav-btn):active{transform:scale(.94)!important}
+  html#tots #orPanel .or-logo:hover,html#tots #orPanel .tt-mark:hover{animation:proWig .5s ease}
+}
+@keyframes proWig{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) scale(1.1)}75%{transform:rotate(14deg) scale(1.1)}}
+
+
+/* ===== FINAL LOOK (Dec 28, Theme Changes): rounded + fun + frosted glass. Wins over everything above. ===== */
+html#tots{
+  --tt-r-sm:14px; --tt-r:20px; --tt-r-lg:26px; --nv-r:20px; --ios-r:20px;
+  --pro-glass:rgba(24,27,40,.82); --pro-glass2:rgba(34,38,54,.84);
+  --pro-blur:blur(32px) saturate(185%) brightness(1.04);
+}
+/* anything that looks like a card/tile/panel/box gets big round corners (class-name sweep, skips overlays + tiny chips) */
+html#tots :is([class*="card"],[class*="tile"],[class*="panel"],[class*="-box"],[class*="modal"],[class*="popup"],[class*="widget"],[class*="bento"]):not([class*="backdrop"]):not([class*="overlay"]):not([class*="mask"]):not([class*="icon"]):not([class*="badge"]):not([class*="tag"]):not([class*="dot"]){
+  border-radius:22px;
+}
+html#tots :is(.neo-card,.neo-tile,.neo-hero,.quick-tool-card,.settings-card,.ad-card,.card,.rw-card,.sc-box,.du-box,.modal-content,.poll-create-modal>*,.neo-set-body .settings-card){
+  background:var(--pro-glass)!important;
+  -webkit-backdrop-filter:var(--pro-blur)!important;backdrop-filter:var(--pro-blur)!important;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:22px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.28)!important;
+}
+html#tots :is(#neoSetNav,.neo-set-nav,.dm-list,.dch-list,.contacts-list,.xt-list,.br-apps-grid,.br-quick-grid,.oai-pg){
+  background:var(--pro-glass)!important;-webkit-backdrop-filter:var(--pro-blur)!important;backdrop-filter:var(--pro-blur)!important;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:22px!important;
+}
+html#tots :is(button,.btn,.neo-pill-btn,.du-btn,.or-seg,.mm-views,.mm-sorts,.or-addr){border-radius:14px!important}
+html#tots :is(input,select,textarea){border-radius:16px!important;background:rgba(10,12,20,.55)!important}
+html#tots :is(.send-btn,.neo-btn-primary,.tt-hub,.sign-in-btn,.user-pill,#userPill,.or-chip,.or-chips>*){border-radius:999px!important}
+@media (min-width:901px){
+  /* floating rounded sidebar + top bar again */
+  html#tots #orPanel{left:12px!important;top:12px!important;bottom:12px!important;height:calc(100vh / var(--pro-z,1) - 24px)!important;width:208px!important;
+    border:1px solid rgba(255,255,255,.12)!important;border-radius:28px!important;background:var(--pro-glass)!important;
+    -webkit-backdrop-filter:var(--pro-blur)!important;backdrop-filter:var(--pro-blur)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 40px rgba(0,0,0,.35)!important}
+  html#tots #topBar{left:232px!important;right:12px!important;top:12px!important;height:48px!important;
+    border:1px solid rgba(255,255,255,.12)!important;border-radius:999px!important;background:var(--pro-glass)!important;
+    -webkit-backdrop-filter:var(--pro-blur)!important;backdrop-filter:var(--pro-blur)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.28)!important}
+  html#tots .main-content{margin:0 0 0 232px!important;padding:74px 14px 16px!important}
+  html#tots #general .dc{height:calc(100vh / var(--pro-z,1) - 98px)!important;border-radius:24px!important;overflow:hidden}
+  html#tots #orPanel .nav-btn,html#tots #orPanel button,html#tots #orPanel a{border-radius:16px!important}
+  html#tots #orPanel .nav-btn.active{background:linear-gradient(135deg,#4c8dff,#8b5cf6)!important;box-shadow:0 6px 18px rgba(76,141,255,.4)!important}
+}
+html#tots #general :is(.dc-main,.chat-messages){border-radius:0}
+html#tots .neo-tile button,html#tots .neo-jump a,html#tots .neo-jump button{border-radius:999px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important}
+/* bouncy + fun on every card */
+@media (hover:hover){
+  html#tots :is(.neo-card,.neo-tile,.quick-tool-card):hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 18px 44px rgba(90,120,255,.28)!important}
+}
+/* phone: rounded sheet + dock stay round */
+@media (max-width:900px){
+  html#tots :is(.neo-card,.neo-tile,.neo-hero,.settings-card){border-radius:24px!important}
+}
+
+/* Dec 29 2026: Settings breathing room (owner: "why is it so tight ... make it look professional") */
+html#tots .neo-set-body{padding:8px 44px 56px 40px!important}
+html#tots .neo-set-body .settings-card{padding:26px 38px 14px!important;margin-bottom:24px!important;border-radius:20px!important}
+html#tots .neo-set-body .settings-card-title{display:flex!important;align-items:center;gap:14px;padding:0 0 18px!important;margin:0 0 4px!important;font-size:19px!important;border-bottom:1px solid var(--tt-line)}
+html#tots .neo-set-body .or-kicker{margin:20px 0 2px!important;font-size:11.5px!important}
+html#tots .neo-set-body :is(.or-row,.settings-row,.setting-item){padding:22px 4px!important;gap:36px!important}
+html#tots .neo-set-body :is(.or-row,.settings-row):last-child{border-bottom:0!important}
+html#tots .neo-set-body .or-row b{font-size:15.5px!important;margin-bottom:3px}
+html#tots .neo-set-body .or-row small{font-size:13.5px!important;line-height:1.5;max-width:560px}
+html#tots .neo-set-body :is(.or-select,.or-in,.or-btn){min-height:40px;padding-left:16px;padding-right:16px;border-radius:12px}
+@media(max-width:900px){html#tots .neo-set-body{padding:8px 14px 90px!important}html#tots .neo-set-body .settings-card{padding:18px 16px 8px!important}html#tots .neo-set-body :is(.or-row,.settings-row){padding:16px 2px!important}}
+
+/* Dec 29 2026: until Jan 31 every page except Home gets a still starry snowy night (no moving wallpapers) */
+html[data-still-night] #orBg,html[data-still-night] #neoSpace{display:none!important}
+html#tots[data-still-night],html#tots[data-still-night] body{background-image:radial-gradient(1.3px 1.3px at 82% 41%,#cfe0ff 96%,transparent),radial-gradient(1.3px 1.3px at 58% 7%,#cfe0ff 96%,transparent),radial-gradient(1.3px 1.3px at 88% 33%,#fff 96%,transparent),radial-gradient(2px 2px at 47% 82%,#fff 96%,transparent),radial-gradient(2.2px 2.2px at 26% 33%,#dfe9ff 96%,transparent),radial-gradient(2.2px 2.2px at 72% 30%,#fff 96%,transparent),radial-gradient(2.2px 2.2px at 70% 33%,#cfe0ff 96%,transparent),radial-gradient(2.2px 2.2px at 23% 44%,#fff 96%,transparent),radial-gradient(2px 2px at 84% 17%,#fff 96%,transparent),radial-gradient(2px 2px at 24% 93%,#dfe9ff 96%,transparent),radial-gradient(2px 2px at 55% 25%,#fff 96%,transparent),radial-gradient(2.2px 2.2px at 41% 84%,#fff 96%,transparent),radial-gradient(1.6px 1.6px at 90% 40%,#cfe0ff 96%,transparent),radial-gradient(1.3px 1.3px at 58% 75%,#fff 96%,transparent),radial-gradient(1.6px 1.6px at 42% 6%,#fff 96%,transparent),radial-gradient(1.3px 1.3px at 20% 5%,#fff 96%,transparent),radial-gradient(3px 3px at 70% 6%,rgba(255,255,255,.85) 40%,rgba(255,255,255,0) 100%),radial-gradient(3.5px 3.5px at 62% 52%,rgba(255,255,255,.85) 40%,rgba(255,255,255,0) 100%),radial-gradient(3.5px 3.5px at 8% 29%,rgba(255,255,255,.85) 40%,rgba(255,255,255,0) 100%),radial-gradient(4px 4px at 7% 21%,rgba(255,255,255,.85) 40%,rgba(255,255,255,0) 100%),radial-gradient(3.5px 3.5px at 26% 9%,rgba(255,255,255,.85) 40%,rgba(255,255,255,0) 100%),radial-gradient(4.5px 4.5px at 30% 31%,rgba(255,255,255,.85) 40%,rgba(255,255,255,0) 100%),radial-gradient(3.5px 3.5px at 34% 5%,rgba(255,255,255,.85) 40%,rgba(255,255,255,0) 100%),radial-gradient(3px 3px at 45% 34%,rgba(255,255,255,.85) 40%,rgba(255,255,255,0) 100%),radial-gradient(ellipse 80% 50% at 50% 115%,rgba(120,160,255,.18),transparent 70%),linear-gradient(180deg,#050a1f 0,#0a1233 55%,#101b45 100%)!important;background-size:323px 323px,270px 270px,283px 283px,297px 297px,284px 284px,314px 314px,241px 241px,302px 302px,271px 271px,237px 237px,311px 311px,289px 289px,222px 222px,272px 272px,208px 208px,248px 248px,279px 279px,349px 349px,293px 293px,515px 515px,317px 317px,374px 374px,430px 430px,389px 389px,100% 100%,100% 100%!important;background-repeat:repeat!important;background-attachment:fixed;background-color:#070d26!important}
+html#tots[data-still-night] body{background-color:transparent!important}
+
+/* Dec 30 2026: MyTube Shorts tile is dead while the YouTube key is dead - hide it on Home */
+html#tots .neo-shorts{display:none!important}
+
+/* Dec 29 2026: owner asked to remove the round search button in the top bar (Ctrl/Cmd+K still opens search) */
+#tots .cmd-trigger, #tots .top-bar .cmd-trigger, html[data-layout] .cmd-trigger { display: none !important; }
+html#tots[data-layout="top"] #topBar .or-addr, html#tots[data-layout="top"] #topBar #orAddr { display: none !important; }

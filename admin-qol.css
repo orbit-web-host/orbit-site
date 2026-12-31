@@ -1,0 +1,25 @@
+/* Orbit — Admin quality-of-life bar (admin-qol.js). Linked after admin-shell.css. */
+#adQol { position: static; left: auto; bottom: auto; z-index: auto; border-radius: 0; background: transparent; box-shadow: none; border: 0; margin-top: 14px; padding: 10px 0 0; border-top: 1px solid var(--tt-line, rgba(255,255,255,.12)); display: flex; flex-direction: column; gap: 2px; }
+#adQol[hidden] { display: none !important; }
+#adQol .aq-h { font: 700 11px ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; opacity: .6; padding: 0 10px 4px; }
+#adQol button { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; min-height: 34px; padding: 6px 10px; border-radius: 10px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+#adQol button span { width: 20px; text-align: center; }
+#adQol button:hover { background: rgba(127,127,127,.2); }
+#adQol button.on { background: color-mix(in srgb, var(--neo-accent, #7c8cff) 35%, transparent); }
+#adQol button:focus-visible { outline: 2px solid var(--neo-accent, #7c8cff); }
+#adqModal { position: fixed; inset: 0; z-index: 99970; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.adq-box { width: min(520px, 100%); max-height: 80vh; overflow: auto; background: var(--tt-surface, #151a25); color: var(--tt-text, #eef0f6); border: 1px solid var(--tt-line, rgba(255,255,255,.14)); border-radius: 18px; padding: 14px 16px; }
+.adq-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.adq-x { border: 0; background: transparent; color: inherit; font-size: 16px; cursor: pointer; opacity: .7; }
+.adq-t { width: 100%; border-collapse: collapse; font-size: 13.5px; } .adq-t td { padding: 6px 4px; border-bottom: 1px solid var(--tt-line, rgba(255,255,255,.08)); vertical-align: top; }
+.adq-t kbd { background: rgba(127,127,127,.2); border-radius: 6px; padding: 2px 7px; font: 700 12px ui-monospace, monospace; white-space: nowrap; }
+.adq-ta { width: 100%; min-height: 220px; box-sizing: border-box; background: rgba(127,127,127,.1); color: inherit; border: 1px solid var(--tt-line, rgba(255,255,255,.14)); border-radius: 12px; padding: 10px; font: 12px ui-monospace, monospace; }
+#adqNote { position: fixed; left: 14px; bottom: 16px; z-index: 9401; width: min(320px, calc(100vw - 28px)); background: #fde68a; color: #3b2f05; border-radius: 14px; padding: 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+#adqNote textarea { width: 100%; box-sizing: border-box; min-height: 120px; resize: vertical; background: rgba(255,255,255,.55); border: 0; border-radius: 10px; padding: 8px; color: inherit; font: inherit; font-size: 13px; }
+#adqNote .adq-x { color: #3b2f05; } #adqNote .adq-s { opacity: .7; font-size: 11px; }
+/* compact mode: tighter cards */
+html.adq-compact #admin .ad-card { padding: 10px 12px !important; margin-bottom: 8px !important; }
+html.adq-compact #admin .ad-card h2 { font-size: 15px !important; margin-bottom: 6px !important; }
+html.adq-compact #admin .ad-card h3 { font-size: 13px !important; }
+html.adq-compact #admin .ad-row { gap: 6px !important; }
+@media (max-width: 900px) { #adqNote { bottom: 90px; } }

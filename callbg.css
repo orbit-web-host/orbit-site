@@ -1,0 +1,11 @@
+/* Orbit — call backgrounds picker (callbg.js). No backdrop-filter. */
+.cbg-pick { position: fixed; z-index: 100002; width: 292px; max-width: calc(100vw - 16px); background: #171826; color: #fff; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.55); animation: cbgIn .22s cubic-bezier(.3,.7,.2,1); }
+@keyframes cbgIn { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+.cbg-title { font-weight: 800; margin: 0 2px 8px; }
+.cbg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cbg-o { background: rgba(255,255,255,.07); border: 2px solid transparent; border-radius: 14px; padding: 6px 4px 7px; color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; font: inherit; transition: transform .2s cubic-bezier(.3,.7,.2,1), background .2s; }
+.cbg-o:hover { transform: translateY(-2px); background: rgba(255,255,255,.13); }
+.cbg-o.on { border-color: #ff3d77; background: rgba(255,61,119,.16); }
+.cbg-o i { width: 100%; aspect-ratio: 4/3; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 22px; background: rgba(255,255,255,.1); overflow: hidden; }
+.cbg-o span { font-size: 11px; font-weight: 700; }
+.cbg-note { display: block; margin: 8px 2px 0; opacity: .5; font-size: 11px; }

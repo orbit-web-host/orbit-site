@@ -1,0 +1,46 @@
+/* Orbit — Admin redesign: sidebar + ✨ dock + 💬 Discord page (admin-shell.js / admin-everywhere.js / admin-discord.js). Linked after admin-clean.css. */
+
+/* ---------- layout: sidebar + content ---------- */
+#tots #adminContent.as-on:not([style*="display: none"]):not([style*="display:none"]) { display: grid !important; grid-template-columns: 252px minmax(0, 1fr); column-gap: 22px; row-gap: 0; align-items: start; padding-bottom: 96px; }
+#tots #adminContent.as-on > * { grid-column: 2; min-width: 0; }
+#tots #adminContent.as-on > #adSide { grid-column: 1; grid-row: 1 / span 60; position: sticky; top: 74px; align-self: start; }
+#tots #adminContent.as-on .ad-power { max-width: 1320px; }
+#tots #adminContent.as-on #adJump { display: none !important; }
+#adSideBtn { display: none; }
+
+#adSide { background: var(--tt-surface, #151a25); border: 1px solid var(--tt-line, rgba(255,255,255,.09)); border-radius: 18px; padding: 12px; max-height: calc(100vh - 96px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+#adSide .as-top { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 10px; font-size: 15px; color: var(--tt-text, #eef0f6); }
+#adSide .as-x { display: none; background: transparent; border: 0; color: var(--tt-dim, #a2a8b6); font-size: 16px; cursor: pointer; }
+#adSide .as-q { width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--tt-line, rgba(255,255,255,.1)); background: rgba(127,127,127,.1); color: var(--tt-text, #eef0f6); font-size: 13px; margin-bottom: 8px; outline: none; }
+#adSide .as-q:focus { border-color: var(--neo-accent, #7c8cff); }
+#adSide .as-sh, #adSide .as-pg { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: transparent; border: 0; color: var(--tt-dim, #a2a8b6); font: inherit; font-size: 13px; padding: 8px 10px; border-radius: 10px; cursor: pointer; transition: background .15s, color .15s, transform .15s; }
+#adSide .as-sh { font-weight: 700; color: var(--tt-text, #eef0f6); }
+#adSide .as-sh span, #adSide .as-pg { flex: 1; }
+#adSide .as-sh i { font-style: normal; opacity: .5; transition: transform .2s; }
+#adSide .as-sec.open > .as-sh i { transform: rotate(90deg); }
+#adSide .as-sh:hover, #adSide .as-pg:hover { background: rgba(127,127,127,.14); color: var(--tt-text, #eef0f6); }
+#adSide .as-pages { margin: 0 0 6px 12px; padding-left: 8px; border-left: 1px solid var(--tt-line, rgba(255,255,255,.1)); }
+#adSide .as-pg { padding: 6px 10px; font-size: 12.5px; }
+#adSide .as-pg.on { background: color-mix(in srgb, var(--neo-accent, #7c8cff) 22%, transparent); color: var(--tt-text, #fff); font-weight: 700; box-shadow: inset 3px 0 0 var(--neo-accent, #7c8cff); }
+#adSide .as-b { font-style: normal; background: #ef4444; color: #fff; border-radius: 999px; font-size: 10.5px; padding: 1px 7px; font-weight: 700; }
+#adSide .as-none { color: var(--tt-dim, #a2a8b6); font-size: 12.5px; padding: 8px; }
+
+@media (max-width: 900px) {
+    #tots #adminContent.as-on:not([style*="display: none"]):not([style*="display:none"]) { display: block !important; padding-bottom: 150px; }
+    #adSideBtn { display: inline-flex; align-items: center; margin: 4px 0 12px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--tt-line, rgba(255,255,255,.12)); background: var(--tt-surface, #151a25); color: var(--tt-text, #eef0f6); font-weight: 700; font-size: 13px; cursor: pointer; position: sticky; top: 8px; z-index: 5; }
+    #tots #adminContent.as-on > #adSide { position: fixed; z-index: 99950; left: 0; top: 0; bottom: 0; width: min(86vw, 320px); max-height: none; border-radius: 0 18px 18px 0; transform: translateX(-105%); transition: transform .22s ease; padding-top: 16px; }
+    #tots #adminContent.as-on.as-open > #adSide { transform: none; }
+    #adSide .as-x { display: block; }
+}
+
+/* ---------- ✨ dock ---------- */
+@keyframes aeSpin { to { transform: rotate(360deg); } }
+
+/* ---------- 💬 Discord page ---------- */
+#dcCard .dc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+#dcCard .dc-tile { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 14px; background: rgba(127,127,127,.09); border: 1px solid var(--tt-line, rgba(255,255,255,.08)); }
+#dcCard .dc-tile small { text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; color: var(--tt-dim, #a2a8b6); font-weight: 700; }
+#dcCard .dc-tile b { font-size: 18px; }
+#dcCard .dc-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--tt-line, rgba(255,255,255,.07)); font-size: 13px; }
+#dcCard .dc-row em { font-style: normal; color: var(--tt-dim, #a2a8b6); white-space: nowrap; font-size: 12px; }
+#dcCard a.ad-btn { text-decoration: none; display: inline-flex; align-items: center; }

@@ -1,0 +1,14 @@
+/* Orbit — 📓 Profile Guestbook (guestbook.js) */
+.gb-box { margin-top: 14px; border-top: 1px solid rgba(255,255,255,.1); padding-top: 12px; }
+.gb-title { margin: 0 0 8px; font-size: 14px; }
+.gb-list { display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto; margin-bottom: 8px; }
+.gb-item { background: rgba(255,255,255,.04); border-radius: 10px; padding: 7px 10px; font-size: 13px; position: relative; }
+.gb-item b { font-size: 12.5px; }
+.gb-ago { font-size: 10.5px; color: var(--neo-dim, rgba(235,235,245,.5)); margin-left: 4px; }
+.gb-text { margin-top: 2px; overflow-wrap: anywhere; }
+.gb-del { position: absolute; right: 6px; top: 6px; background: none; border: none; color: rgba(255,255,255,.4); cursor: pointer; font-size: 11px; }
+.gb-del:hover { color: #ff8aa0; }
+.gb-empty { font-size: 12.5px; color: var(--neo-dim, rgba(235,235,245,.55)); }
+.gb-compose { display: flex; gap: 6px; }
+.gb-compose input { flex: 1; padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.25); color: inherit; font: inherit; }
+.gb-send { font: inherit; font-weight: 700; cursor: pointer; padding: 8px 14px; border-radius: 9px; border: none; background: var(--gradient-purple, linear-gradient(135deg,#8ab4ff,#b69cff)); color: #10132a; }
