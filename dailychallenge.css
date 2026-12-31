@@ -1,0 +1,3 @@
+/* Orbit — 🎯 Daily Challenge (dailychallenge.js). Reuses .dg-entry. */
+.dch-entry { border: 1px solid rgba(255,209,102,.35) !important; }
+.dch-entry .dg-entry-icon { filter: drop-shadow(0 0 6px rgba(255,209,102,.5)); }

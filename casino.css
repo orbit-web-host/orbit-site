@@ -1,0 +1,19 @@
+/* Orbit — 🎰 Casino (casino.js). Reuses .dg-entry / .du-modal / .du-box. */
+.cas-box { max-width: 440px; text-align: center; }
+.cas-bal { font-size: 15px; margin: 6px 0 12px; }
+.cas-bal b { color: #ffd166; }
+.cas-bet { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; }
+.cas-chip { font: inherit; font-weight: 800; cursor: pointer; padding: 7px 14px; border-radius: 999px; border: 2px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: inherit; }
+.cas-chip.cas-on { border-color: #ffd166; color: #ffd166; }
+.cas-games { display: flex; flex-direction: column; gap: 10px; }
+.cas-game { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 12px; }
+.cas-game h3 { margin: 0 0 6px; font-size: 15px; }
+.cas-mini { margin: 0 0 8px; font-size: 11.5px; color: var(--neo-dim, rgba(235,235,245,.6)); }
+.cas-row { display: flex; gap: 8px; justify-content: center; }
+.cas-play { font: inherit; font-weight: 700; cursor: pointer; padding: 9px 18px; border-radius: 10px; border: none; background: var(--gradient-purple, linear-gradient(135deg,#8ab4ff,#b69cff)); color: #10132a; }
+.cas-play:active { transform: scale(.94); }
+.cas-out { min-height: 28px; margin: 12px 0; font-size: 15px; font-weight: 700; }
+.cas-reels { font-size: 40px; letter-spacing: 8px; margin-bottom: 4px; }
+.cas-win { color: #5ef0c0; }
+.cas-lose { color: #ff8aa0; }
+.cas-note { font-size: 11px; color: var(--neo-dim, rgba(235,235,245,.5)); }

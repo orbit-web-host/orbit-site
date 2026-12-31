@@ -1,0 +1,3 @@
+html[data-holden] :is([data-tab="browser"],[data-tab="ytv"],[data-tab="audius"],[data-tab="music"],[data-tab="movies"],[data-tab="anime"],[data-tab="mytube"],[data-go="browser"],[data-go="ytv"],[data-go="audius"],[data-go="music"],[data-go="movies"],[data-go="anime"],[data-go="mytube"],.tt-hub[data-hub="watch"],.nav-section[data-hub="watch"],#muMini,.wv-pill[data-go="browser"],.neo-shorts) { display: none !important; }
+html[data-holden] :is(#browser,#ytv,#audius,#music,#movies,#anime,#mytube).tab-content { display: none !important; }
+html[data-holden]:not([data-gc]) { }

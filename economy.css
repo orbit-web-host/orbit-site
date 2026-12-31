@@ -1,0 +1,9 @@
+/* Orbit — 💰 Economy control (economy.js) */
+.econ-mult { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.econ-mult input[type=range] { width: 100%; max-width: 320px; }
+.econ-mult b { color: #ffd166; }
+.econ-big { font-size: 15px; margin: 8px 0; }
+.econ-big b { font-size: 22px; }
+.econ-bars { display: flex; align-items: flex-end; gap: 3px; height: 64px; margin: 10px 0; }
+.econ-bar { flex: 1; background: linear-gradient(180deg, #ffd166, #ff8c43); border-radius: 3px 3px 0 0; min-width: 3px; }
+.econ-warn { color: #ffc46b; font-size: 13px; }
