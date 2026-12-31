@@ -1,0 +1,53 @@
+/* Orbit — TMDB Movies. When #movies has .tm-on the old YouTube-channel list (.mv-app) is hidden. */
+#movies.tm-on>.mv-app{display:none!important}
+.tm-app{padding:4px 0 24px;color:inherit}
+.tm-setup{padding:14px 18px;margin:0 0 14px;border-radius:16px;background:rgba(128,128,160,.14);font-weight:600;text-align:center}
+.tm-top{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+#tmSearch{width:100%;box-sizing:border-box;height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--tt-line,rgba(128,128,160,.28));background:var(--tt-raised,rgba(128,128,160,.12));color:inherit;font:inherit;font-size:15px;outline:0}
+#tmSearch:focus{border-color:var(--neo-accent,#ff3d77);box-shadow:0 0 0 3px color-mix(in srgb,var(--neo-accent,#ff3d77) 25%,transparent)}
+.tm-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.tm-chips::-webkit-scrollbar{display:none}
+.tm-chip{flex:0 0 auto;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--tt-line,rgba(128,128,160,.28));background:var(--tt-raised,rgba(128,128,160,.1));color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:transform .2s cubic-bezier(.3,.7,.2,1),background .2s}
+.tm-chip:hover{transform:translateY(-2px)}
+.tm-chip.on{background:var(--neo-accent,#ff3d77);border-color:transparent;color:#fff}
+.tm-genres .tm-chip{height:30px;font-size:12px;opacity:.9}
+.tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.tm-card{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0;transition:transform .25s cubic-bezier(.3,.7,.2,1)}
+.tm-card:hover{transform:translateY(-5px)}
+.tm-poster{position:relative;display:block;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:rgba(128,128,160,.16);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tm-poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.tm-card:hover .tm-poster img{transform:scale(1.06)}
+.tm-rate{position:absolute;left:8px;top:8px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.65);color:#ffd36b;font-size:12px;font-weight:700}
+.tm-name{font-weight:700;font-size:14px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tm-yr{font-size:12px;opacity:.6}
+.tm-status{padding:30px 10px;text-align:center;opacity:.75}
+.tm-morewrap{display:flex;justify-content:center;margin:20px 0 4px}
+.tm-more,.tm-watch,.tm-back{height:42px;padding:0 22px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--neo-accent,#ff3d77)}
+.tm-more[hidden]{display:none}
+.tm-back{background:rgba(128,128,160,.2);color:inherit;margin-bottom:14px;height:38px}
+.tm-watch:disabled{opacity:.7;cursor:default}
+.tm-hero{display:flex;gap:20px;padding:20px;border-radius:20px;background:#15151d center/cover;color:#fff}
+.tm-dp{width:min(200px,32%);align-self:flex-start;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.tm-info{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1}
+.tm-info h2{margin:0;font-size:clamp(20px,3vw,30px)}
+.tm-meta{font-weight:600;opacity:.9}
+.tm-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tm-tag{padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px}
+.tm-info p{margin:0;line-height:1.5;opacity:.92}
+.tm-tag-line{opacity:.75}
+.tm-watch{align-self:flex-start}
+.tm-player{margin:16px auto 0;width:min(100%,960px,calc((100vh - 200px) * 16 / 9));aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.tm-player iframe{width:100%;height:100%;border:0}
+.tm-h{margin:20px 0 8px}
+.tm-casts{display:flex;flex-wrap:wrap;gap:8px}
+.tm-cast{padding:6px 12px;border-radius:12px;background:rgba(128,128,160,.14);font-size:13px;font-weight:600}
+.tm-cast small{font-weight:400;opacity:.65}
+.tm-credit{margin:22px 0 0;font-size:11px;opacity:.55;text-align:center}
+.tm-credit b{letter-spacing:.1em;margin-right:6px;color:#01b4e4}
+@media (max-width:600px){
+  .tm-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .tm-hero{flex-direction:column;padding:14px}.tm-dp{width:46%}
+  .tm-watch{align-self:stretch}
+}
+html.tt-lite .tm-card,html.tt-lite .tm-chip,html.tt-lite .tm-poster img{transition:none}
+@media (prefers-reduced-motion:reduce){.tm-card,.tm-chip,.tm-poster img{transition:none}}

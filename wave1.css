@@ -1,0 +1,46 @@
+/* Wave 1 (Dec 29 2026). No blur anywhere: these have to stay fast on phones. */
+.w1-ghost { position: fixed; z-index: 99960; pointer-events: none; transform-origin: 0 0; overflow: hidden; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+.w1-ghost > * { width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; object-fit: cover; display: flex; align-items: center; justify-content: center; }
+.w1-ghost img { width: 100%; height: 100%; object-fit: cover; }
+
+#w1hx { position: fixed; opacity: 0; pointer-events: none; }
+
+#w1Scrim { position: fixed; inset: 0; z-index: 99950; background: rgba(0, 0, 0, .5); }
+#w1Sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 99951; max-height: 70vh; overflow-y: auto; padding: 8px 12px calc(14px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--tt-surface, #1b1d29); color: var(--tt-text, #fff); box-shadow: 0 -8px 30px rgba(0, 0, 0, .4); animation: w1up .2s ease-out; overscroll-behavior: contain; }
+@keyframes w1up { from { transform: translateY(40px); opacity: 0; } }
+.w1-grab { display: block; width: 40px; height: 5px; margin: 2px auto 10px; border-radius: 3px; background: rgba(127, 127, 127, .5); }
+#w1Sheet .w1-row { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 0; border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: 16px; text-align: left; }
+#w1Sheet .w1-row:active { background: rgba(127, 127, 127, .2); }
+
+.w1-cached { opacity: .6; margin-top: auto; }
+.w1-msg { display: flex; gap: 8px; padding: 4px 6px; font-size: 14px; overflow-wrap: anywhere; }
+.w1-msg b { flex: none; }
+.w1-msg.me { justify-content: flex-end; }
+
+#w1Card .w1-opt { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; }
+#w1Card .w1-opt span { display: flex; flex-direction: column; gap: 2px; }
+#w1Card .w1-opt small, #w1Msg { color: var(--tt-dim, #9aa0b4); font-size: 12px; }
+#w1Card .w1-opt input { width: 22px; height: 22px; flex: none; }
+#w1Card .w1-btns { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 4px; }
+#w1Out { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; margin: 6px 0; user-select: text; }
+#w1Out:empty { display: none; }
+
+.du-box { position: relative; }
+.w1-full { position: absolute; top: 10px; left: 10px; width: 36px; height: 36px; border: 0; border-radius: 10px; background: rgba(127, 127, 127, .2); color: inherit; font-size: 18px; cursor: pointer; }
+.du-modal.w1-fs { padding: 0 !important; }
+.du-modal.w1-fs .du-box { background: var(--tt-bg, #12131c) !important; width: 100vw !important; max-width: none !important; height: 100vh; height: 100dvh; max-height: none !important; border-radius: 0 !important; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.du-modal.w1-fs canvas { width: min(94vw, 62vh) !important; height: auto !important; }
+.w1-pad { display: grid; grid-template-columns: repeat(3, 62px); grid-template-rows: repeat(2, 54px); gap: 6px; justify-content: center; margin: 12px auto 0; touch-action: none; }
+.w1-pad button { border: 0; border-radius: 14px; background: rgba(127, 127, 127, .25); color: inherit; font-size: 20px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.w1-pad button:active { background: var(--tt-accent, #6b7cff); }
+.w1-pad .w1-up { grid-area: 1 / 2; }
+.w1-pad .w1-left { grid-area: 2 / 1; }
+.w1-pad .w1-down { grid-area: 2 / 2; }
+.w1-pad .w1-right { grid-area: 2 / 3; }
+
+html.w1-lite *, html.w1-lite *::before, html.w1-lite *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.w1-lite #snowCv, html.w1-lite body::before, html.w1-lite body::after { display: none !important; }
+
+@media (max-width: 900px) {
+  #pmSheet.w1-tall, #cmpPop.w1-tall, #rwModal .rw-modal-card.w1-tall { max-height: 94vh !important; max-height: 94dvh !important; }
+}

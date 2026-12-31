@@ -1,0 +1,46 @@
+/* Orbit Party Lobbies (party.js) */
+.pty-modal .r2so-box{max-width:760px;width:94vw}
+.pty-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.pty-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.pty-card h4{margin:0 0 4px;font-size:15px}
+.pty-card label{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.06em}
+.pty-card input{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;color:inherit;font:inherit}
+.pty-code{text-align:center;letter-spacing:.3em;font-family:ui-monospace,Menlo,monospace;font-size:18px}
+.pty-seg{display:flex;gap:6px;flex-wrap:wrap}
+.pty-seg button{flex:1;min-width:56px;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;cursor:pointer;font:inherit;font-size:13px}
+.pty-seg button.on{background:rgba(120,140,255,.35);border-color:rgba(160,175,255,.7)}
+.pty-card .r2so-btn{margin-top:auto}
+.pty-err{color:#ff8a8a;font-size:12px;min-height:16px}
+.pty-room{position:fixed;inset:0;z-index:99970;background:#0b0d14;color:#eef;display:flex;flex-direction:column}
+.pty-room[hidden]{display:none}
+.pty-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+.pty-sp{flex:1}
+.pty-x{width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:transparent;color:inherit;cursor:pointer}
+.pty-body{flex:1;display:flex;min-height:0}
+.pty-side{width:230px;border-right:1px solid rgba(255,255,255,.1);padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.pty-h{font-size:11px;text-transform:uppercase;opacity:.6;letter-spacing:.08em}
+.pty-mem{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.04);font-size:14px}
+.pty-mem span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pty-dot{width:8px;height:8px;border-radius:50%;background:#4ade80}
+.pty-k{border:0;background:transparent;color:#ff9a9a;cursor:pointer}
+.pty-tools{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.pty-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.pty-tiles{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;padding:10px;overflow:auto;align-content:start}
+.pty-empty{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;opacity:.55;padding:20px}
+.pty-empty[hidden]{display:none}
+.pty-tile{position:relative;background:#000;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.pty-tile video{width:100%;display:block;max-height:70vh;object-fit:contain;background:#000}
+.pty-tile.ctl video{cursor:crosshair;outline:2px solid #7c8cff}
+.pty-tilebar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;font-size:13px;background:rgba(0,0,0,.6)}
+.pty-tilebar button{margin-left:6px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:inherit;border-radius:8px;padding:4px 8px;cursor:pointer;font-size:12px}
+.pty-chat{border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;height:200px}
+.pty-msgs{flex:1;overflow:auto;padding:8px 12px;font-size:14px}
+.pty-msg b{margin-right:4px}
+.pty-send{display:flex;gap:8px;padding:8px}
+.pty-send input{flex:1;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 12px;color:inherit;font:inherit}
+.pty-ctlbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#7c1d1d;color:#fff;padding:10px 14px;border-radius:14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.pty-ctlbar button{background:#fff;color:#7c1d1d;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer}
+.pty-cursor{position:fixed;z-index:99998;pointer-events:none;color:#7c8cff;font-size:22px;transform:translate(-4px,-4px);text-shadow:0 0 6px #000}
+@media (max-width:900px){.pty-grid{grid-template-columns:1fr}.pty-body{flex-direction:column}.pty-side{width:auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.1);max-height:34vh}.pty-chat{height:170px}}
+
+.pty-ask{flex-wrap:wrap;max-width:92vw;background:#1d3a7c}.pty-ask button{background:#fff;color:#1d3a7c}.pty-ask .pty-no{background:transparent;color:#fff;border:1px solid #fff}
