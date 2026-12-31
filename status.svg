@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position:fixed;top:0;left:0">
+<title>Orbit Status</title>
+<foreignObject x="0" y="0" width="100%" height="100%"></foreignObject>
+<script><![CDATA[
+
+(function () {
+  if (window.__osBlocked) return;
+  var P = {"htmlAttrs": {"lang": "en"}, "bodyAttrs": {}, "head": "\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Orbit Status<\/title>\n<link rel=\"icon\" href=\"https://cdn.jsdelivr.net/gh/orbit-web-host/orbit-site@v1.0.1798752300/favicon.svg\">\n<!-- A112 public status page (r2ent-incident.js writes /statusPage). Works signed out: it only reads the\n     public /statusPage + /siteHealth nodes. No owner info, relative links only. -->\n<style>\n    :root { --bg: #0e1014; --card: #15181e; --raised: #1b1f27; --line: #252a34; --text: #e9ebf0; --dim: #a2a8b6; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444; --none: #2a3040; --accent: #5b7cfa; }\n    @media (prefers-color-scheme: light) { :root { --bg: #f5f6f9; --card: #fff; --raised: #f0f2f6; --line: #e2e5eb; --text: #14171d; --dim: #5b6372; --none: #dfe3ea; } }\n    * { box-sizing: border-box; }\n    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }\n    main { max-width: 760px; margin: 0 auto; padding: 28px 16px 48px; }\n    header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }\n    .mark { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 20px; }\n    h1 { font-size: 22px; margin: 0; }\n    header a { margin-left: auto; color: var(--accent); text-decoration: none; font-weight: 600; }\n    .state { padding: 18px 20px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--ok); margin-bottom: 18px; }\n    .state.degraded { border-left-color: var(--warn); }\n    .state.down { border-left-color: var(--bad); }\n    .state b { font-size: 19px; display: block; }\n    .state p { margin: 4px 0 0; color: var(--dim); }\n    section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; }\n    h2 { font-size: 15px; margin: 0 0 12px; }\n    .svc { margin: 12px 0; }\n    .svc-h { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }\n    .svc-h span:last-child { color: var(--dim); font-variant-numeric: tabular-nums; }\n    .bars { display: grid; grid-template-columns: repeat(30, 1fr); gap: 2px; }\n    .bars i { height: 26px; border-radius: 3px; background: var(--none); }\n    .bars i.ok { background: var(--ok); } .bars i.warn { background: var(--warn); } .bars i.bad { background: var(--bad); }\n    .legend { display: flex; justify-content: space-between; color: var(--dim); font-size: 12px; margin-top: 4px; }\n    .inc { padding: 10px 0; border-top: 1px solid var(--line); }\n    .inc:first-of-type { border-top: 0; }\n    .inc small { color: var(--dim); }\n    .muted { color: var(--dim); }\n    footer { color: var(--dim); font-size: 12px; text-align: center; }\n<\/style>\n", "body": "\n<main>\n    <header><div class=\"mark\">t<\/div><h1>Orbit status<\/h1><a href=\"https://cdn.jsdelivr.net/gh/orbit-web-host/orbit-site@v1.0.1798752300/index.html\">Open Orbit \u2192<\/a><\/header>\n    <div class=\"state\" id=\"state\"><b>Checking\u2026<\/b><p>Loading the latest status.<\/p><\/div>\n    <section><h2>Last 30 days<\/h2><div id=\"svcs\"><p class=\"muted\">Loading\u2026<\/p><\/div><\/section>\n    <section><h2>Incidents<\/h2><div id=\"incs\"><p class=\"muted\">Loading\u2026<\/p><\/div><\/section>\n    <footer id=\"foot\">Updates live \u2014 no need to refresh.<\/footer>\n<\/main>\n\n\n\n", "scripts": [{"src": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"}, {"src": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"}, {"text": "\n(function () {\n    'use strict';\n    // the .svg copy (jsDelivr) must link to index.svg, not index.html\n    if (/\\.svg$/.test(location.pathname)) document.querySelector('header a').setAttribute('href', 'index.svg');\n    // Same project as firebase-config.js (public web config, not a secret)\n    var app = firebase.initializeApp({\n        apiKey: 'AIzaSyCogY5FKa2ZrbBY5u96aSMvP4TuHMJkdSQ',\n        authDomain: 'chatbase-510520-bb83c.firebaseapp.com',\n        databaseURL: 'https://chatbase-510520-bb83c-default-rtdb.firebaseio.com',\n        projectId: 'chatbase-510520-bb83c',\n        appId: '1:217255390256:web:c78c3923f98d72005551f5'\n    }, 'status');\n    var db = app.database(), SP = null, ERR = {};\n    var DAY = 86400000;\n    function $(id) { return document.getElementById(id); }\n    function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' }[c]; }); }\n    function local(off) { var d = new Date(Date.now() - off * DAY); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }\n    function pacific(off) { return new Date(Date.now() - off * DAY).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }); }\n    var LABEL = { ok: ['\ud83d\udfe2 All systems working', 'Everything on Orbit is running normally.'], degraded: ['\ud83d\udfe1 Some things are having trouble', 'Parts of Orbit may be slow or not working.'], down: ['\ud83d\udd34 Orbit is down', 'We know, and we\\'re on it.'] };\n\n    function drawState() {\n        var s = (SP && SP.state) || 'ok', l = LABEL[s] || LABEL.ok, el = $('state');\n        el.className = 'state ' + s;\n        el.innerHTML = '<b>' + l[0] + '<\/b><p>' + esc((SP && SP.msg) || l[1]) + '<\/p>' + (SP && SP.t ? '<p>Updated ' + new Date(SP.t).toLocaleString() + '<\/p>' : '');\n    }\n    function bars(fn) {\n        var out = '', n = 0, good = 0;\n        for (var i = 29; i >= 0; i--) { var r = fn(i); if (r[0] !== 'none') { n++; if (r[0] === 'ok') good++; } out += '<i class=\"' + r[0] + '\" title=\"' + esc(r[1]) + '\"><\/i>'; }\n        return { html: out, pct: n ? Math.round(good / n * 1000) / 10 : null };\n    }\n    function drawSvcs() {\n        var U = (SP && SP.uptime) || {};\n        var up = bars(function (i) {\n            var d = local(i), v = U[d];\n            if (v == null) return ['none', d + ': no data'];\n            return [v >= 99 ? 'ok' : v >= 95 ? 'warn' : 'bad', d + ': ' + v + '% up'];\n        });\n        var svc = function (k) {\n            return bars(function (i) {\n                var d = pacific(i), e = (ERR[d] || {})[k];\n                if (i > 13) return ['none', d + ': no data'];\n                if (!e) return ['ok', d + ': no problems'];\n                return [e.n >= 10 ? 'bad' : 'warn', d + ': ' + e.n + ' error report' + (e.n === 1 ? '' : 's')];\n            });\n        };\n        var rows = [['Orbit website + database', up], ['Videos (YouTube)', svc('youtube')], ['GIFs (GIPHY)', svc('giphy')]];\n        $('svcs').innerHTML = rows.map(function (r) {\n            return '<div class=\"svc\"><div class=\"svc-h\"><span>' + r[0] + '<\/span><span>' + (r[1].pct == null ? 'no data' : r[1].pct + '% good days') + '<\/span><\/div><div class=\"bars\">' + r[1].html + '<\/div><\/div>';\n        }).join('') + '<div class=\"legend\"><span>30 days ago<\/span><span>Today<\/span><\/div>';\n    }\n    function drawIncs() {\n        var I = (SP && SP.incidents) || {}, ks = Object.keys(I).sort(function (a, b) { return (I[b].t || 0) - (I[a].t || 0); }).slice(0, 15);\n        $('incs').innerHTML = ks.length ? ks.map(function (k) {\n            var x = I[k] || {};\n            return '<div class=\"inc\">' + (x.resolved ? '\u2705' : '\ud83d\udd34') + ' <b>' + esc(x.title) + '<\/b><br><small>' + new Date(x.t).toLocaleString() + (x.resolved ? ' \u00b7 resolved' + (x.resolvedAt ? ' ' + new Date(x.resolvedAt).toLocaleString() : '') : ' \u00b7 ongoing') + '<\/small><\/div>';\n        }).join('') : '<p class=\"muted\">No incidents reported. \ud83c\udf89<\/p>';\n    }\n    function all() { drawState(); drawSvcs(); drawIncs(); }\n    // ?qa=<uid> = the robot test's private copy (statusPage/qa/<uid>); everyone else sees the real one\n    var QA = (/[?&]qa=([^&#]+)/.exec(location.search) || [])[1];\n    db.ref('statusPage').on('value', function (s) {\n        var v = s.val() || {}, q = QA ? (v.qa || {})[decodeURIComponent(QA)] : null;\n        SP = q ? Object.assign({}, v, q) : v; all();\n    }, function (e) {\n        $('state').innerHTML = '<b>Status unavailable<\/b><p>Couldn\\'t reach the status database (' + esc(e.message) + ').<\/p>';\n    });\n    db.ref('siteHealth/errors').orderByKey().limitToLast(14).on('value', function (s) { ERR = s.val() || {}; drawSvcs(); }, function () {});\n    all();\n})();\n"}], "pkgBase": ""};
+  var NS = 'http://www.w3.org/1999/xhtml';
+  if (P.pkgBase) window.__orbitBase = P.pkgBase;
+  var fo = document.querySelector('foreignObject');
+  var html = document.createElementNS(NS, 'html');
+  var headEl = document.createElementNS(NS, 'head');
+  var bodyEl = document.createElementNS(NS, 'body');
+  // Phones (Dec 29 2026): scrolling inside <foreignObject> repaints the whole screen on iPhone. Make <html> the real
+  // root instead, so it is an ordinary web page (same address, same storage). Desktop keeps the SVG wrapper.
+  var flat = false;
+  try { flat = matchMedia('(pointer: coarse)').matches && !/[?&]flat=0/.test(location.search) || /[?&]flat=1/.test(location.search); } catch (e) {}
+  html.appendChild(headEl); html.appendChild(bodyEl);
+  if (flat) document.replaceChild(html, document.documentElement); else fo.appendChild(html);
+  Object.keys(P.htmlAttrs).forEach(function (k) { html.setAttribute(k, P.htmlAttrs[k]); });
+  Object.keys(P.bodyAttrs).forEach(function (k) { bodyEl.setAttribute(k, P.bodyAttrs[k]); });
+  // make the page think it lives in a normal HTML document
+  Object.defineProperty(document, 'documentElement', { get: function () { return html; }, configurable: true });
+  Object.defineProperty(document, 'head', { get: function () { return headEl; }, configurable: true });
+  Object.defineProperty(document, 'body', { get: function () { return bodyEl; }, configurable: true });
+  var origCreate = document.createElement.bind(document);
+  document.createElement = function (t, o) { return document.createElementNS(NS, t, o); };
+  // DOMContentLoaded/load already happened by the time late scripts ask for them -> run them at once
+  var fired = {};
+  ['DOMContentLoaded', 'load'].forEach(function (ev) {
+    (ev === 'load' ? window : document).addEventListener(ev, function () { fired[ev] = true; });
+  });
+  var dAdd = document.addEventListener.bind(document), wAdd = window.addEventListener.bind(window);
+  document.addEventListener = function (t, fn, o) { if (t === 'DOMContentLoaded' && fired[t] || t === 'DOMContentLoaded' && window.__orbitGo) { setTimeout(function () { try { fn.call(document, new Event(t)); } catch (e) { console.error(e); } }, 0); return; } return dAdd(t, fn, o); };
+  window.addEventListener = function (t, fn, o) { if (t === 'load' && (fired.load || window.__orbitGo)) { setTimeout(function () { try { fn.call(window, new Event(t)); } catch (e) { console.error(e); } }, 0); return; } return wAdd(t, fn, o); };
+
+  // XML documents refuse HTML in innerHTML / insertAdjacentHTML -> parse it as real HTML and import the nodes
+  function parseHTML(m) {
+    var d = new DOMParser().parseFromString('<!doctype html><html><body><template>' + m + '</template></body></html>', 'text/html');
+    var t = d.querySelector('template');
+    return Array.prototype.slice.call(t.content.childNodes).map(function (n) { return document.importNode(n, true); });
+  }
+  var ihd = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+  Object.defineProperty(Element.prototype, 'innerHTML', {
+    configurable: true, get: ihd.get,
+    set: function (v) { while (this.firstChild) this.removeChild(this.firstChild); v = String(v == null ? '' : v); if (v) parseHTML(v).forEach(function (n) { this.appendChild(n); }, this); }
+  });
+  Element.prototype.insertAdjacentHTML = function (pos, m) {
+    var nodes = parseHTML(String(m)), p = this.parentNode, self = this;
+    pos = String(pos).toLowerCase();
+    nodes.forEach(function (n) {
+      if (pos === 'beforebegin') p.insertBefore(n, self);
+      else if (pos === 'afterbegin') self.insertBefore(n, self.firstChild);
+      else if (pos === 'beforeend') self.appendChild(n);
+      else p.insertBefore(n, self.nextSibling);
+    });
+    if (pos === 'afterbegin') { /* keep original order */ nodes.reverse().forEach(function (n) { self.insertBefore(n, self.firstChild); }); }
+  };
+  function put(target, markup) {
+    var d = new DOMParser().parseFromString('<!doctype html><html><head></head><body>' + markup + '</body></html>', 'text/html');
+    Array.prototype.slice.call(d.head.childNodes).concat(Array.prototype.slice.call(d.body.childNodes)).forEach(function (n) { target.appendChild(document.importNode(n, true)); });
+  }
+  put(headEl, P.head);
+  // Safari ignores stylesheets inside the nested <html><head>, so hand every <link>/<style> to the SVG root (applies document-wide)
+  if (!flat) Array.prototype.slice.call(headEl.querySelectorAll('link[rel~="stylesheet"],style')).forEach(function (n) {
+    var st = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    st.textContent = n.localName === 'link' ? '@import url("' + n.getAttribute('href') + '");' : n.textContent;
+    fo.parentNode.insertBefore(st, fo);
+    n.parentNode.removeChild(n);
+  });
+  put(bodyEl, P.body);
+  // fetch every script at once (async=false keeps them executing in order); inline scripts run between batches
+  var i = 0;
+  function next() {
+    if (i >= P.scripts.length) { window.__orbitGo = true; document.dispatchEvent(new Event('orbit:scripts-loaded')); return; }
+    if (!P.scripts[i].src) { try { (0, eval)(P.scripts[i].text); } catch (e) { console.error(e); } i++; return next(); }
+    var batch = [];
+    while (i < P.scripts.length && P.scripts[i].src) batch.push(P.scripts[i++]);
+    var left = batch.length;
+    function one() { if (--left === 0) next(); }
+    batch.forEach(function (s) {
+      var el = document.createElementNS(NS, 'script');
+      el.setAttribute('src', s.src); el.async = false; el.onload = one;
+      el.onerror = function () { console.warn('failed', s.src); one(); };
+      bodyEl.appendChild(el);
+    });
+  }
+  next();
+})();
+]]></script>
+</svg>

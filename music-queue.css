@@ -1,0 +1,3 @@
+#music .mu-up[draggable="true"] { cursor: grab; }
+#music .mu-up.mq-drag { opacity: .4; }
+#music .mu-up.mq-over { box-shadow: 0 -3px 0 var(--mu-a, var(--neo-accent, #8ab4ff)); }

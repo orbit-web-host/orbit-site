@@ -1,0 +1,35 @@
+/* ============================================================
+   Orbit — ⏳ Countdowns Home tile (countdown.js)
+   ============================================================ */
+.neo-countdown { grid-column: span 3; }
+.cd-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.cd-emoji { font-size: 44px; line-height: 1; }
+.cd-hero > div { display: flex; flex-direction: column; min-width: 0; }
+.cd-big { font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.cd-unit { font-size: 12px; color: var(--neo-dim, rgba(235,235,245,.6)); margin-top: 2px; }
+.cd-title { font-size: 16px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-date { font-size: 12px; color: var(--neo-dim, rgba(235,235,245,.6)); }
+.cd-empty { margin: 4px 0 10px; font-size: 13.5px; color: var(--neo-dim, rgba(235,235,245,.65)); }
+.cd-list { display: flex; flex-direction: column; gap: 2px; }
+.cd-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; font-size: 13.5px; }
+.cd-row:hover { background: rgba(255,255,255,.04); }
+.cd-row b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.cd-row em { font-style: normal; font-size: 12px; }
+.cd-row small { color: var(--neo-dim, rgba(235,235,245,.6)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cd-row-top small { flex: 1; }
+.cd-del { width: 24px; height: 24px; flex: 0 0 auto; border: 0; border-radius: 50%; background: transparent; color: var(--neo-faint, rgba(235,235,245,.4)); cursor: pointer; font-size: 11px; }
+.cd-del:hover { background: rgba(255,90,122,.15); color: #ff8aa0; }
+.cd-add { margin-top: 8px; padding: 7px 14px; border-radius: 999px; border: 1px dashed var(--neo-line-hi, rgba(255,255,255,.2)); background: transparent; color: var(--neo-dim, rgba(235,235,245,.75)); font: inherit; font-size: 13px; cursor: pointer; }
+.cd-add:hover { color: #fff; border-style: solid; }
+.cd-form { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.cd-emojis { display: flex; flex-wrap: wrap; gap: 4px; }
+.cd-emojis button { width: 32px; height: 32px; border-radius: 10px; border: 1px solid transparent; background: rgba(255,255,255,.05); font-size: 17px; cursor: pointer; }
+.cd-emojis button.on { border-color: var(--neo-accent, #8ab4ff); background: rgba(138,180,255,.15); }
+.cd-in { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--neo-line-hi, rgba(255,255,255,.16)); background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: 14px; outline: none; color-scheme: dark; }
+.cd-in:focus { border-color: var(--neo-accent, #8ab4ff); }
+.cd-check { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.cd-form-row { display: flex; gap: 6px; }
+.cd-save, .cd-cancel { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--neo-line-hi, rgba(255,255,255,.16)); background: rgba(255,255,255,.07); color: #fff; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
+.cd-save { background: var(--gradient-purple, linear-gradient(120deg,#7c5cff,#5b8cff)); border-color: transparent; }
+@media (max-width: 1100px) { .neo-countdown { grid-column: span 3; } }
+@media (max-width: 900px) { .neo-countdown { grid-column: span 2 !important; } }

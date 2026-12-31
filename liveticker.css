@@ -1,0 +1,7 @@
+/* Orbit — 📰 Live Ticker (liveticker.js) */
+.tk-feed { display: flex; flex-direction: column; gap: 3px; max-height: 360px; overflow-y: auto; }
+.tk-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.03); font-size: 13px; animation: tkIn .3s ease; }
+@keyframes tkIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+.tk-ico { flex: 0 0 20px; }
+.tk-txt { flex: 1; min-width: 0; }
+.tk-ago { font-size: 11px; color: var(--neo-dim, rgba(235,235,245,.5)); }

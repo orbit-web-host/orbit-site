@@ -1,0 +1,99 @@
+/* ============================================================
+   Orbit — Kudos board (kudos.js). Loads after neo.css.
+   ============================================================ */
+
+#kudos .kd-composer {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+    background: var(--neo-ink);
+    border: 1px solid var(--neo-line-hi);
+    border-radius: 14px;
+}
+/* !important: an older layer strips every text input's background + border */
+#kudos .kd-input {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--neo-line-hi) !important;
+    border-radius: 10px !important;
+    padding: 10px 12px !important;
+    color: var(--neo-text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+#kudos .kd-input:focus { border-color: var(--neo-accent) !important; }
+
+#kudos .kd-feed {
+    display: grid;
+    gap: 12px;
+}
+.kd-card {
+    background: var(--neo-ink);
+    border: 1px solid var(--neo-line);
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+.kd-to {
+    font-size: 12px;
+    color: var(--neo-faint);
+    margin-bottom: 4px;
+}
+.kd-to b { color: var(--neo-text); }
+.kd-text {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--neo-text);
+    overflow-wrap: anywhere;
+}
+.kd-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.kd-by {
+    margin-right: auto;
+    font-size: 12px;
+    color: var(--neo-faint);
+}
+.kd-cheer {
+    appearance: none;
+    cursor: pointer;
+    font: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--neo-line);
+    color: var(--neo-dim);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.kd-cheer:hover { color: var(--neo-text); border-color: var(--neo-line-hi); }
+.kd-cheer.on { color: #000; background: var(--neo-accent); border-color: var(--neo-accent); }
+.kd-act {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--neo-faint);
+    padding: 4px 6px;
+    border-radius: 6px;
+}
+.kd-act:hover { color: var(--neo-text); background: rgba(255, 255, 255, 0.06); }
+.kd-empty {
+    padding: 40px 12px;
+    text-align: center;
+    color: var(--neo-faint);
+    font-size: 14px;
+}
